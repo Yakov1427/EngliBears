@@ -434,3 +434,199 @@
       </div>
     </section>
   </main>
+  <script>
+    const defaultWords = [
+      { en: "Bear", ru: "Медведь", learned: false },
+      { en: "Knowledge", ru: "Знание", learned: false },
+      { en: "Success", ru: "Успех", learned: false },
+      { en: "Adventure", ru: "Приключение", learned: false },
+      { en: "Freedom", ru: "Свобода", learned: false },
+      { en: "Confidence", ru: "Уверенность", learned: false },
+      { en: "Discover", ru: "Открывать, узнавать", learned: false },
+      { en: "Journey", ru: "Путешествие", learned: false },
+      { en: "Wisdom", ru: "Мудрость", learned: false },
+      { en: "Future", ru: "Будущее", learned: false }
+    ];
+
+    let words = JSON.parse(localStorage.getItem('englibears_words')) || defaultWords;
+    let currentIndex = 0;
+    let isFlipped = false;
+
+    function saveWords() {
+      localStorage.setItem('englibears_words', JSON.stringify(words));
+      updateStats();
+    }
+
+    function updateStats() {
+      const done = words.filter(w => w.learned).length;
+      document.getElementById('learnedCount').textContent = `${done} / ${words.length}`;
+    }
+
+    function renderCard() {
+      if (!words.length) return;
+      const item = words[currentIndex];
+      isFlipped = false;
+      document.getElementById('fcMain').textContent = item.en;
+      document.getElementById('fcHint').textContent = 'Нажми на карточку, чтобы увидеть перевод';
+      document.getElementById('cardProgress').textContent = `Слово ${currentIndex + 1} из ${words.length}`;
+    }
+
+    function flipCard() {
+      const item = words[currentIndex];
+      isFlipped = !isFlipped;
+      document.getElementById('fcMain').textContent = isFlipped ? item.ru : item.en;
+      document.getElementById('fcHint').textContent = isFlipped ? 'Перевод (нажми, чтобы вернуть)' : 'Нажми на карточку, чтобы увидеть перевод';
+    }
+
+    function nextCard() {
+      currentIndex = (currentIndex + 1) % words.length;
+      renderCard();
+    }
+
+    function prevCard() {
+      currentIndex = (currentIndex - 1 + words.length) % words.length;
+      renderCard();
+    }
+
+    function markLearned() {
+      words[currentIndex].learned = true;
+      saveWords();
+      nextCard();
+    }
+
+    function speakWord() {
+      if ('speechSynthesis' in window) {
+        const utter = new SpeechSynthesisUtterance(words[currentIndex].en);
+        utter.lang = 'en-US';
+        speechSynthesis.speak(utter);
+      }
+    }
+
+    function nextQuiz() {
+      const target = words[Math.floor(Math.random() * words.length)];
+      document.getElementById('quizWord').textContent = target.en;
+      let opts = [target.ru];
+      while (opts.length < Math.min(4, words.length)) {
+        const rand = words[Math.floor(Math.random() * words.length)].ru;
+        if (!opts.includes(rand)) opts.push(rand);
+      }
+      opts.sort(() => Math.random() - 0.5);
+      const box = document.getElementById('quizOptions');
+      box.innerHTML = '';
+      opts.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt';
+        btn.textContent = opt;
+        btn.onclick = () => {
+          if (opt === target.ru) {
+            btn.classList.add('correct');
+            target.learned = true;
+            saveWords();
+          } else {
+            btn.classList.add('wrong');
+          }
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    function renderDict() {
+      const list = document.getElementById('wordList');
+      list.innerHTML = '';
+      words.forEach((w, idx) => {
+        const row = document.createElement('div');
+        row.className = 'word-item';
+        row.innerHTML = `
+          <div><strong>${w.en}</strong><span>— ${w.ru}</span></div>
+          <div style="display:flex; gap:0.5rem; align-items:center;">
+            ${w.learned ? '<span class="badge-learned">Выучено</span>' : ''}
+            <button class="btn btn-outline" style="padding:0.25rem 0.6rem; font-size:0.8rem;" onclick="deleteWord(${idx})">✕</button>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function addWord(e) {
+      e.preventDefault();
+      const en = document.getElementById('newEn').value.trim();
+      const ru = document.getElementById('newRu').value.trim();
+      if (!en || !ru) return;
+      words.unshift({ en, ru, learned: false });
+      document.getElementById('newEn').value = '';
+      document.getElementById('newRu').value = '';
+      saveWords();
+      renderDict();
+    }
+
+    function deleteWord(idx) {
+      if (words.length <= 1) return;
+      words.splice(idx, 1);
+      if (currentIndex >= words.length) currentIndex = 0;
+      saveWords();
+      renderDict();
+      renderCard();
+    }
+
+    function switchTab(name) {
+      ['cards', 'quiz', 'dict', 'settings'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
+      });
+      document.querySelectorAll('.tabs .chip-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === name);
+      });
+      if (name === 'quiz') nextQuiz();
+      if (name === 'dict') renderDict();
+    }
+
+    function toggleDark() {
+      document.body.classList.toggle('dark-theme');
+    }
+
+    function setTint(tint, btn) {
+      if (['purple', 'rose', 'navy'].includes(tint)) {
+        document.body.classList.add('dark-theme');
+      } else if (tint === 'kreed') {
+        document.body.classList.remove('dark-theme');
+      }
+      if (tint) document.body.setAttribute('data-tint', tint);
+      else document.body.removeAttribute('data-tint');
+      btn.parentElement.querySelectorAll('.swatch-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function setCursor(cur, btn) {
+      if (cur) document.body.setAttribute('data-cursor', cur);
+      else document.body.removeAttribute('data-cursor');
+      btn.parentElement.querySelectorAll('.swatch-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function toggleAnim() {
+      const on = document.body.classList.toggle('smooth-ui');
+      document.getElementById('animBtn').textContent = on ? 'Включены' : 'Выключены';
+    }
+
+    function toggleSnow() {
+      const on = document.body.classList.toggle('snow-on');
+      document.getElementById('snowBtn').textContent = on ? 'Включён' : 'Выключен';
+      const layer = document.getElementById('snowLayer');
+      if (on && !layer.children.length) {
+        for (let i = 0; i < 35; i++) {
+          const flake = document.createElement('div');
+          flake.className = 'snowflake';
+          flake.textContent = '❄';
+          flake.style.left = Math.random() * 100 + 'vw';
+          flake.style.fontSize = (10 + Math.random() * 14) + 'px';
+          flake.style.animationDuration = (4 + Math.random() * 6) + 's';
+          flake.style.animationDelay = Math.random() * 5 + 's';
+          layer.appendChild(flake);
+        }
+      }
+    }
+
+    updateStats();
+    renderCard();
+  </script>
+</body>
+</html>

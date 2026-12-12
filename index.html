@@ -317,3 +317,364 @@
     .hidden { display: none !important; }
   </style>
 </head>
+<body class="smooth-ui">
+  <div id="snowLayer"></div>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="26" height="26" viewBox="0 0 100 100">
+            <circle class="bear-svg-path" cx="26" cy="31" r="15"/>
+            <circle class="bear-svg-path" cx="74" cy="31" r="15"/>
+            <path class="bear-svg-path" d="M50 26 C69 26 85 39 85 57 C85 75 70 86 50 86 C30 86 15 75 15 57 C15 39 31 26 50 26 Z"/>
+          </svg>
+        </div>
+        <span>EngliBears</span>
+      </div>
+
+      <button class="burger-btn" onclick="toggleDrawer(true)" aria-label="Меню">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="journey-banner">
+      <div>
+        <h1>Привет! Учим слова с EngliBears</h1>
+        <p>Переворачивай карточки, проходи тесты и настраивай дизайн в меню справа.</p>
+      </div>
+      <div class="stats-pill">
+        <strong id="learnedCount">0 / 10</strong>
+        <span>выучено</span>
+      </div>
+    </section>
+
+    <nav class="tabs">
+      <button class="chip-btn active" data-tab="cards" onclick="switchTab('cards')">🃏 Карточки</button>
+      <button class="chip-btn" data-tab="quiz" onclick="switchTab('quiz')">🎯 Тест</button>
+      <button class="chip-btn" data-tab="dict" onclick="switchTab('dict')">📚 Словарь</button>
+    </nav>
+
+    <section id="tab-cards" class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="fc-sub" id="cardProgress">Слово 1 из 10</span>
+        <button class="btn btn-outline" style="padding:0.35rem 0.75rem; font-size:0.85rem;" onclick="speakWord()">🔊 Озвучить</button>
+      </div>
+      <div class="flashcard-wrap">
+        <div class="flashcard" onclick="flipCard()">
+          <div class="fc-word" id="fcMain">Bear</div>
+          <div class="fc-sub" id="fcHint">Нажми на карточку, чтобы увидеть перевод</div>
+        </div>
+      </div>
+      <div class="fc-controls">
+        <button class="btn btn-outline" onclick="prevCard()">← Назад</button>
+        <button class="btn btn-success" onclick="markLearned()">✓ Выучил</button>
+        <button class="btn" onclick="nextCard()">Дальше →</button>
+      </div>
+    </section>
+
+    <section id="tab-quiz" class="card hidden">
+      <div class="fc-sub" style="text-align:center;">Выбери правильный перевод слова:</div>
+      <div class="quiz-q" id="quizWord">Apple</div>
+      <div class="quiz-grid" id="quizOptions"></div>
+      <div style="text-align:center; margin-top:1.25rem;">
+        <button class="btn" onclick="nextQuiz()">Следующий вопрос →</button>
+      </div>
+    </section>
+
+    <section id="tab-dict" class="card hidden">
+      <form class="add-form" onsubmit="addWord(event)">
+        <input type="text" id="newEn" placeholder="Английское слово (напр. Dream)" required>
+        <input type="text" id="newRu" placeholder="Перевод (напр. Мечта)" required>
+        <button type="submit" class="btn">+ Добавить</button>
+      </form>
+      <div class="word-list" id="wordList"></div>
+    </section>
+  </main>
+
+  <div id="drawerBackdrop" class="drawer-backdrop hidden" onclick="toggleDrawer(false)"></div>
+  <aside id="sideDrawer" class="side-drawer hidden">
+    <div class="drawer-head">
+      <h2>⚙️ Настройки и оформление</h2>
+      <button class="close-drawer" onclick="toggleDrawer(false)">✕</button>
+    </div>
+
+    <div class="setting-row">
+      <div style="width:100%; margin-bottom:0.4rem;">
+        <strong>Режим экрана</strong>
+        <div class="fc-sub">Выбери светлый или тёмный стиль</div>
+      </div>
+      <div class="swatches" style="width:100%;">
+        <button id="btnLightMode" class="swatch-btn active" style="flex:1; text-align:center;" onclick="setMode('light')">☀️ Светлая</button>
+        <button id="btnDarkMode" class="swatch-btn" style="flex:1; text-align:center;" onclick="setMode('dark')">🌙 Тёмная</button>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div style="width:100%; margin-bottom:0.4rem;">
+        <strong>☀️ Светлые темы</strong>
+        <div class="fc-sub">Цвета для дневного режима</div>
+      </div>
+      <div class="swatches">
+        <button class="swatch-btn active" onclick="setLightTint('', this)">Синяя</button>
+        <button class="swatch-btn" onclick="setLightTint('pink', this)">Розовая</button>
+        <button class="swatch-btn" onclick="setLightTint('blue', this)">Небесная</button>
+        <button class="swatch-btn" onclick="setLightTint('lavender', this)">Лаванда</button>
+        <button class="swatch-btn" onclick="setLightTint('kreed', this)">Егор Крид</button>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div style="width:100%; margin-bottom:0.4rem;">
+        <strong>🌙 Тёмные темы</strong>
+        <div class="fc-sub">Цвета для ночного режима</div>
+      </div>
+      <div class="swatches">
+        <button class="swatch-btn" onclick="setDarkTint('', this)">Ночной синий</button>
+        <button class="swatch-btn" onclick="setDarkTint('purple', this)">Тёмно-фиол.</button>
+        <button class="swatch-btn" onclick="setDarkTint('rose', this)">Тёмная роза</button>
+        <button class="swatch-btn" onclick="setDarkTint('navy', this)">Глубокая ночь</button>
+      </div>
+    </div>
+
+    <div class="setting-row desktop-only-item">
+      <div style="width:100%; margin-bottom:0.4rem;">
+        <strong>Курсор мыши (для ПК)</strong>
+        <div class="fc-sub">Кастомный значок вместо стрелки</div>
+      </div>
+      <div class="swatches">
+        <button class="swatch-btn active" onclick="setCursor('', this)">Обычный</button>
+        <button class="swatch-btn" onclick="setCursor('bear', this)">🐻 Мишка</button>
+        <button class="swatch-btn" onclick="setCursor('tree', this)">🎄 Ёлочка</button>
+        <button class="swatch-btn" onclick="setCursor('neon', this)">⚡ Неон</button>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <strong>Плавные анимации</strong>
+        <div class="fc-sub">Мягкие переходы кнопок</div>
+      </div>
+      <button class="btn btn-outline" id="animBtn" onclick="toggleAnim()">Включены</button>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <strong>Новогодний снег ❄️</strong>
+        <div class="fc-sub">Падающие снежинки</div>
+      </div>
+      <button class="btn btn-outline" id="snowBtn" onclick="toggleSnow()">Выключен</button>
+    </div>
+  </aside>
+  <script>
+    const defaultWords = [
+      { en: "Bear", ru: "Медведь", learned: false },
+      { en: "Knowledge", ru: "Знание", learned: false },
+      { en: "Success", ru: "Успех", learned: false },
+      { en: "Adventure", ru: "Приключение", learned: false },
+      { en: "Freedom", ru: "Свобода", learned: false },
+      { en: "Confidence", ru: "Уверенность", learned: false },
+      { en: "Discover", ru: "Открывать, узнавать", learned: false },
+      { en: "Journey", ru: "Путешествие", learned: false },
+      { en: "Wisdom", ru: "Мудрость", learned: false },
+      { en: "Future", ru: "Будущее", learned: false }
+    ];
+
+    let words = JSON.parse(localStorage.getItem('englibears_words')) || defaultWords;
+    let currentIndex = 0;
+    let isFlipped = false;
+
+    function saveWords() {
+      localStorage.setItem('englibears_words', JSON.stringify(words));
+      updateStats();
+    }
+
+    function updateStats() {
+      const done = words.filter(w => w.learned).length;
+      document.getElementById('learnedCount').textContent = `${done} / ${words.length}`;
+    }
+
+    function renderCard() {
+      if (!words.length) return;
+      const item = words[currentIndex];
+      isFlipped = false;
+      document.getElementById('fcMain').textContent = item.en;
+      document.getElementById('fcHint').textContent = 'Нажми на карточку, чтобы увидеть перевод';
+      document.getElementById('cardProgress').textContent = `Слово ${currentIndex + 1} из ${words.length}`;
+    }
+
+    function flipCard() {
+      const item = words[currentIndex];
+      isFlipped = !isFlipped;
+      document.getElementById('fcMain').textContent = isFlipped ? item.ru : item.en;
+      document.getElementById('fcHint').textContent = isFlipped ? 'Перевод (нажми, чтобы вернуть)' : 'Нажми на карточку, чтобы увидеть перевод';
+    }
+
+    function nextCard() {
+      currentIndex = (currentIndex + 1) % words.length;
+      renderCard();
+    }
+
+    function prevCard() {
+      currentIndex = (currentIndex - 1 + words.length) % words.length;
+      renderCard();
+    }
+
+    function markLearned() {
+      words[currentIndex].learned = true;
+      saveWords();
+      nextCard();
+    }
+
+    function speakWord() {
+      if ('speechSynthesis' in window) {
+        const utter = new SpeechSynthesisUtterance(words[currentIndex].en);
+        utter.lang = 'en-US';
+        speechSynthesis.speak(utter);
+      }
+    }
+
+    function nextQuiz() {
+      const target = words[Math.floor(Math.random() * words.length)];
+      document.getElementById('quizWord').textContent = target.en;
+      let opts = [target.ru];
+      while (opts.length < Math.min(4, words.length)) {
+        const rand = words[Math.floor(Math.random() * words.length)].ru;
+        if (!opts.includes(rand)) opts.push(rand);
+      }
+      opts.sort(() => Math.random() - 0.5);
+      const box = document.getElementById('quizOptions');
+      box.innerHTML = '';
+      opts.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt';
+        btn.textContent = opt;
+        btn.onclick = () => {
+          if (opt === target.ru) {
+            btn.classList.add('correct');
+            target.learned = true;
+            saveWords();
+          } else {
+            btn.classList.add('wrong');
+          }
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    function renderDict() {
+      const list = document.getElementById('wordList');
+      list.innerHTML = '';
+      words.forEach((w, idx) => {
+        const row = document.createElement('div');
+        row.className = 'word-item';
+        row.innerHTML = `<div><strong>${w.en}</strong><span>— ${w.ru}</span></div><div style="display:flex; gap:0.5rem; align-items:center;">${w.learned ? '<span class="badge-learned">Выучено</span>' : ''}<button class="btn btn-outline" style="padding:0.25rem 0.6rem; font-size:0.8rem;" onclick="deleteWord(${idx})">✕</button></div>`;
+        list.appendChild(row);
+      });
+    }
+
+    function addWord(e) {
+      e.preventDefault();
+      const en = document.getElementById('newEn').value.trim();
+      const ru = document.getElementById('newRu').value.trim();
+      if (!en || !ru) return;
+      words.unshift({ en, ru, learned: false });
+      document.getElementById('newEn').value = '';
+      document.getElementById('newRu').value = '';
+      saveWords();
+      renderDict();
+    }
+
+    function deleteWord(idx) {
+      if (words.length <= 1) return;
+      words.splice(idx, 1);
+      if (currentIndex >= words.length) currentIndex = 0;
+      saveWords();
+      renderDict();
+      renderCard();
+    }
+
+    function switchTab(name) {
+      ['cards', 'quiz', 'dict'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
+      });
+      document.querySelectorAll('.tabs .chip-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === name);
+      });
+      if (name === 'quiz') nextQuiz();
+      if (name === 'dict') renderDict();
+    }
+
+    function toggleDrawer(open) {
+      document.getElementById('sideDrawer').classList.toggle('hidden', !open);
+      document.getElementById('drawerBackdrop').classList.toggle('hidden', !open);
+    }
+
+    function clearTintActive() {
+      document.querySelectorAll('#sideDrawer .swatch-btn').forEach(b => {
+        if (b.id !== 'btnLightMode' && b.id !== 'btnDarkMode') b.classList.remove('active');
+      });
+    }
+
+    function setMode(mode) {
+      const isDark = mode === 'dark';
+      document.body.classList.toggle('dark-theme', isDark);
+      document.getElementById('btnLightMode').classList.toggle('active', !isDark);
+      document.getElementById('btnDarkMode').classList.toggle('active', isDark);
+    }
+
+    function setLightTint(tint, btn) {
+      setMode('light');
+      if (tint) document.body.setAttribute('data-tint', tint);
+      else document.body.removeAttribute('data-tint');
+      clearTintActive();
+      btn.classList.add('active');
+    }
+
+    function setDarkTint(tint, btn) {
+      setMode('dark');
+      if (tint) document.body.setAttribute('data-tint', tint);
+      else document.body.removeAttribute('data-tint');
+      clearTintActive();
+      btn.classList.add('active');
+    }
+
+    function setCursor(cur, btn) {
+      if (cur) document.body.setAttribute('data-cursor', cur);
+      else document.body.removeAttribute('data-cursor');
+      btn.parentElement.querySelectorAll('.swatch-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function toggleAnim() {
+      const on = document.body.classList.toggle('smooth-ui');
+      document.getElementById('animBtn').textContent = on ? 'Включены' : 'Выключены';
+    }
+
+    function toggleSnow() {
+      const on = document.body.classList.toggle('snow-on');
+      document.getElementById('snowBtn').textContent = on ? 'Включён' : 'Выключен';
+      const layer = document.getElementById('snowLayer');
+      if (on && !layer.children.length) {
+        for (let i = 0; i < 35; i++) {
+          const flake = document.createElement('div');
+          flake.className = 'snowflake';
+          flake.textContent = '❄';
+          flake.style.left = Math.random() * 100 + 'vw';
+          flake.style.fontSize = (10 + Math.random() * 14) + 'px';
+          flake.style.animationDuration = (4 + Math.random() * 6) + 's';
+          flake.style.animationDelay = Math.random() * 5 + 's';
+          layer.appendChild(flake);
+        }
+      }
+    }
+
+    updateStats();
+    renderCard();
+  </script>
+</body>
+</html>

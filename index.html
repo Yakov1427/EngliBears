@@ -847,3 +847,306 @@
       const grid = document.getElementById('gradesGrid'); grid.innerHTML = '';
       gradesData.forEach(item => {
         const isCur = activeGrade === item.grade, card = document.createElement('button');
+      padding: 0.35rem 0.8rem; border-radius: 999px;
+      border: 1px solid #facc15; cursor: pointer;
+    }
+    .profile-pill {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--border); padding: 0.35rem 0.75rem;
+      border-radius: 999px; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    }
+    .burger-btn {
+      background: var(--accent-bg); color: var(--primary); border: 1px solid var(--accent-border);
+      border-radius: 0.75rem; width: 40px; height: 40px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer;
+    }
+    .burger-btn span { display: block; width: 18px; height: 2.5px; background: var(--primary); border-radius: 2px; }
+
+    .container { max-width: 960px; margin: 1.25rem auto; padding: 0 1rem; }
+    .top-hero-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 1rem; margin-bottom: 1.25rem; }
+    @media (max-width: 780px) { .top-hero-grid { grid-template-columns: 1fr; } }
+
+    .journey-banner {
+      background: var(--banner-grad); color: #ffffff; border-radius: 1.35rem;
+      padding: 1.35rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      box-shadow: var(--shadow);
+    }
+    .banner-kicker { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; opacity: 0.85; margin-bottom: 0.3rem; }
+    .journey-banner h1 { font-size: 1.55rem; font-weight: 800; line-height: 1.15; margin-bottom: 0.45rem; }
+    .journey-banner p { opacity: 0.92; font-size: 0.88rem; margin-bottom: 0.8rem; }
+    .banner-pill {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      background: rgba(255, 255, 255, 0.18); padding: 0.35rem 0.85rem;
+      border-radius: 999px; font-size: 0.82rem; font-weight: 700; margin-bottom: 0.9rem;
+    }
+    .banner-level-tag { background: #bef264; color: #1a2e05; padding: 0.12rem 0.5rem; border-radius: 999px; font-weight: 900; font-size: 0.78rem; }
+    .xp-mini-bar { width: 64px; height: 7px; background: rgba(255,255,255,0.28); border-radius: 99px; overflow: hidden; }
+    .xp-mini-fill { height: 100%; background: #bef264; width: 0%; }
+    .banner-cta {
+      display: inline-flex; flex-direction: column; background: #a3e635; color: #1a2e05;
+      border: none; border-radius: 0.85rem; padding: 0.65rem 1.25rem; cursor: pointer; text-align: left;
+    }
+    .banner-cta strong { font-size: 0.98rem; font-weight: 800; }
+    .banner-cta span { font-size: 0.75rem; opacity: 0.85; font-weight: 600; }
+
+    .mascot-stage {
+      width: 138px; height: 138px; border-radius: 50%; background: rgba(255, 255, 255, 0.2);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .bear-head-bob { transform-origin: 90px 105px; animation: headTilt 3.6s ease-in-out infinite; }
+    @keyframes headTilt { 0%, 100% { transform: rotate(0deg); } 35% { transform: rotate(-3.5deg); } 70% { transform: rotate(3deg); } }
+    .bear-paw-wave { transform-origin: 58px 108px; animation: pawWave 1.8s ease-in-out infinite; }
+    @keyframes pawWave { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-16deg); } 50% { transform: rotate(8deg); } 75% { transform: rotate(-14deg); } }
+    .bear-blink { transform-origin: 90px 74px; animation: eyeBlink 4.2s infinite; }
+    @keyframes eyeBlink { 0%, 44%, 48%, 94%, 98%, 100% { transform: scaleY(1); } 46%, 96% { transform: scaleY(0.06); } }
+
+    .missions-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 1.35rem;
+      padding: 1.1rem 1.2rem; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; gap: 0.55rem;
+    }
+    .missions-head { display: flex; justify-content: space-between; align-items: center; }
+    .mission-item { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8rem; padding: 0.55rem 0.75rem; }
+    .m-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .m-bar { height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; }
+    .m-fill { height: 100%; background: var(--success); width: 0%; }
+    .m-reward { font-size: 0.74rem; font-weight: 800; padding: 0.15rem 0.45rem; border-radius: 0.5rem; background: var(--accent-bg); color: var(--primary); }
+    .m-reward.done { background: #dcfce7; color: #166534; }
+
+    .tabs { display: flex; gap: 0.45rem; margin-bottom: 1.1rem; flex-wrap: wrap; }
+    .chip-btn { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 0.5rem 1rem; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+    .chip-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.35rem; box-shadow: var(--shadow); margin-bottom: 1.25rem; }
+    .flashcard { background: var(--accent-bg); border: 2px solid var(--accent-border); border-radius: var(--radius); min-height: 190px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.75rem; text-align: center; cursor: pointer; margin: 0.9rem 0 1.1rem; }
+    .fc-word { font-size: 1.9rem; font-weight: 800; color: var(--primary); margin-bottom: 0.35rem; }
+    .fc-sub { color: var(--muted); font-size: 0.9rem; }
+    .fc-controls { display: flex; gap: 0.65rem; justify-content: center; flex-wrap: wrap; }
+    .btn { background: var(--primary); color: #ffffff; border: none; border-radius: 0.75rem; padding: 0.65rem 1.2rem; font-weight: 600; font-size: 0.92rem; cursor: pointer; }
+    .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-success { background: var(--success); }
+
+    .quiz-q { font-size: 1.55rem; font-weight: 800; text-align: center; margin: 0.65rem 0 1.1rem; }
+    .quiz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.7rem; }
+    .quiz-opt { background: var(--surface); color: var(--text); border: 2px solid var(--border); border-radius: 0.85rem; padding: 0.85rem; font-weight: 600; cursor: pointer; }
+    .quiz-opt.correct { background: #d1fae5; border-color: var(--success); color: #065f46; }
+    .quiz-opt.wrong { background: #fee2e2; border-color: var(--danger); color: #991b1b; }
+    .spell-input { width: 100%; max-width: 380px; padding: 0.8rem; font-size: 1.15rem; font-weight: 700; text-align: center; border-radius: 0.85rem; border: 2px solid var(--border); background: var(--bg); color: var(--text); margin: 0.85rem 0; }
+    .add-form { display: flex; gap: 0.55rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .add-form input { flex: 1; min-width: 130px; padding: 0.6rem 0.85rem; border-radius: 0.75rem; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+    .word-item { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 0.95rem; border-radius: 0.85rem; background: var(--bg); border: 1px solid var(--border); margin-bottom: 0.5rem; }
+    .badge-learned { font-size: 0.78rem; padding: 0.2rem 0.55rem; border-radius: 999px; background: var(--accent-bg); color: var(--primary); font-weight: 700; }
+
+    .grades-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.9rem; margin-top: 0.9rem; }
+    .grade-card { border-radius: 1.1rem; padding: 1.1rem; display: flex; align-items: center; justify-content: space-between; cursor: pointer; border: 1px solid rgba(0,0,0,0.06); color: #0f172a; text-align: left; }
+    .grade-status { display: inline-block; font-size: 0.74rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 999px; background: rgba(255,255,255,0.75); margin-top: 0.45rem; }
+    .grade-status.active { background: #2563eb; color: #fff; }
+    .module-card { background: var(--bg); border: 1px solid var(--border); border-radius: 1rem; padding: 1rem; margin-bottom: 0.8rem; }
+    .lessons-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0.55rem; margin-top: 0.65rem; }
+    .lesson-btn { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 0.8rem; padding: 0.7rem; text-align: left; cursor: pointer; }
+
+    .drawer-backdrop, .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.48); backdrop-filter: blur(3px); z-index: 60; }
+    .modal-backdrop { display: flex; align-items: center; justify-content: center; padding: 1rem; z-index: 80; }
+    .side-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(350px, 88vw); background: var(--surface); color: var(--text); border-left: 1px solid var(--border); z-index: 70; padding: 1.2rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; }
+    .profile-modal { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 1.35rem; width: min(440px, 95vw); padding: 1.35rem; display: flex; flex-direction: column; gap: 0.9rem; }
+    .setting-row { padding-bottom: 0.8rem; border-bottom: 1px solid var(--border); }
+    .swatches { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-top: 0.45rem; }
+    .swatch-btn { padding: 0.4rem 0.75rem; border-radius: 0.6rem; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .swatch-btn.active { border-color: var(--primary); background: var(--accent-bg); color: var(--primary); }
+    .stat-boxes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; text-align: center; }
+    .stat-box { background: var(--bg); border: 1px solid var(--border); border-radius: 0.85rem; padding: 0.65rem 0.3rem; }
+<body class="smooth-ui" data-tint="main">
+  <div id="snowLayer"></div>
+  <div id="snowDrift"><svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,45 C180,95 360,5 600,45 C840,85 1020,10 1200,40 L1200,120 L0,120 Z" fill="#ffffff"/></svg></div>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 100 100">
+            <circle class="bear-svg-path" cx="26" cy="31" r="15"/><circle class="bear-svg-path" cx="74" cy="31" r="15"/>
+            <path class="bear-svg-path" d="M50 26 C69 26 85 39 85 57 C85 75 70 86 50 86 C30 86 15 75 15 57 C15 39 31 26 50 26 Z"/>
+          </svg>
+        </div>
+        <span>EngliBears</span>
+        <div class="streak-pill">🔥 <span id="dailyStreak">1</span> дн.</div>
+      </div>
+      <div class="top-stats-bar">
+        <button class="gems-badge" onclick="switchTab('pets')">🧸 · 💎 <span id="gemCount">0</span></button>
+        <button class="profile-pill" onclick="openProfile()">👤 <span id="userNameBadge">Войти</span></button>
+        <button class="burger-btn" onclick="toggleDrawer(true)"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="top-hero-grid">
+      <section class="journey-banner">
+        <div>
+          <div class="banner-kicker">ENGLIBEARS · ТРЕНАЖЁР СЛОВ</div>
+          <h1 id="greetingTitle">Добрый вечер!<br>Я Мишка.</h1>
+          <p>Выбери учебник и прокачивай уровень каждый день!</p>
+          <div class="banner-pill">
+            <span class="banner-level-tag" id="levelLabel">LVL 1</span>
+            <div class="xp-mini-bar"><div id="xpFill" class="xp-mini-fill"></div></div>
+            <span id="xpText">0/50 XP</span>
+          </div>
+          <div><button class="banner-cta" onclick="scrollToGrades()"><strong>Начать учиться</strong><span>Учебники 2–11 классов</span></button></div>
+        </div>
+        <div class="mascot-stage">
+          <svg width="124" height="124" viewBox="0 0 180 180">
+            <g class="bear-paw-wave">
+              <path d="M58 112 C40 97 23 78 30 63 C37 50 55 59 68 85 Z" fill="#cf9257"/>
+              <ellipse cx="38" cy="70" rx="8" ry="6.5" transform="rotate(-26 38 70)" fill="#f7c8c8"/>
+            </g>
+            <ellipse cx="90" cy="126" rx="35" ry="32" fill="#cf9257"/>
+            <ellipse cx="90" cy="128" rx="22" ry="22" fill="#f5dab4"/>
+            <ellipse cx="63" cy="152" rx="16" ry="18" fill="#b87b42"/><ellipse cx="63" cy="155" rx="8.5" ry="7" fill="#f7c8c8"/>
+            <ellipse cx="117" cy="152" rx="16" ry="18" fill="#b87b42"/><ellipse cx="117" cy="155" rx="8.5" ry="7" fill="#f7c8c8"/>
+            <g class="bear-head-bob">
+              <circle cx="47" cy="43" r="19" fill="#cf9257"/><circle cx="47" cy="43" r="10" fill="#a86d38"/>
+              <circle cx="133" cy="43" r="19" fill="#cf9257"/><circle cx="133" cy="43" r="10" fill="#a86d38"/>
+              <ellipse cx="90" cy="74" rx="47" ry="40" fill="#cf9257"/>
+              <ellipse cx="56" cy="85" rx="8" ry="4.5" fill="#fb7185" opacity="0.35"/>
+              <ellipse cx="124" cy="85" rx="8" ry="4.5" fill="#fb7185" opacity="0.35"/>
+              <g class="bear-blink">
+                <ellipse cx="68" cy="74" rx="11" ry="12.5" fill="#2b1408"/><circle cx="64.5" cy="69" r="4" fill="#ffffff"/>
+                <ellipse cx="112" cy="74" rx="11" ry="12.5" fill="#2b1408"/><circle cx="108.5" cy="69" r="4" fill="#ffffff"/>
+              </g>
+              <ellipse cx="90" cy="89" rx="15.5" ry="11.5" fill="#f5dab4"/>
+              <path d="M85 84 Q90 82 95 84 Q93 89 90 89.5 Q87 89 85 84 Z" fill="#36180a"/>
+              <path d="M90 89.5 L90 93.5 M82.5 93 Q86.2 97 90 93.5 Q93.8 97 97.5 93" stroke="#36180a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <aside class="missions-card">
+        <div class="missions-head"><strong>🎯 Миссии дня</strong><span class="fc-sub" id="streakText">Серия: 0</span></div>
+        <div class="mission-item"><div class="m-top"><span>10 верных ответов подряд</span><span id="m1Reward" class="m-reward">+25 💎</span></div><div class="m-bar"><div id="m1Bar" class="m-fill"></div></div></div>
+        <div class="mission-item"><div class="m-top"><span>Выучить 10 слов за день</span><span id="m2Reward" class="m-reward">+30 💎</span></div><div class="m-bar"><div id="m2Bar" class="m-fill"></div></div></div>
+        <div class="mission-item"><div class="m-top"><span>5 слов в «Письме» без ошибок</span><span id="m3Reward" class="m-reward">+35 💎</span></div><div class="m-bar"><div id="m3Bar" class="m-fill"></div></div></div>
+      </aside>
+    </div>
+
+    <nav class="tabs">
+      <button class="chip-btn active" data-tab="cards" onclick="switchTab('cards')">🃏 Карточки</button>
+      <button class="chip-btn" data-tab="quiz" onclick="switchTab('quiz')">🎯 Тест</button>
+      <button class="chip-btn" data-tab="spell" onclick="switchTab('spell')">✍️ Письмо</button>
+      <button class="chip-btn" data-tab="listen" onclick="switchTab('listen')">🎧 На слух</button>
+      <button class="chip-btn" data-tab="dict" onclick="switchTab('dict')">📚 Словарь</button>
+      <button class="chip-btn" data-tab="pets" onclick="switchTab('pets')">🐾 Чудики</button>
+    </nav>
+
+    <section id="tab-cards" class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;"><span class="fc-sub" id="cardProgress">Слово 1 из 5</span><button class="btn btn-outline" style="padding:0.35rem 0.75rem;" onclick="speakWord()">🔊 Озвучить</button></div>
+      <div class="flashcard" onclick="flipCard()"><div class="fc-word" id="fcMain">Bear</div><div class="fc-sub" id="fcHint">Нажми на карточку, чтобы увидеть перевод</div></div>
+      <div class="fc-controls"><button class="btn btn-outline" onclick="prevCard()">← Назад</button><button class="btn btn-success" onclick="markLearned()">✓ Выучил</button><button class="btn" onclick="nextCard()">Дальше →</button></div>
+    </section>
+
+    <section id="tab-quiz" class="card hidden">
+      <div class="fc-sub" style="text-align:center;">Выбери правильный перевод:</div>
+      <div class="quiz-q" id="quizWord">Apple</div>
+      <div class="quiz-grid" id="quizOptions"></div>
+      <div style="text-align:center; margin-top:1rem;"><button class="btn" onclick="nextQuiz()">Следующий вопрос →</button></div>
+    </section>
+
+    <section id="tab-spell" class="card hidden" style="text-align:center;">
+      <div class="fc-sub">Напиши это слово по-английски:</div>
+      <div class="quiz-q" id="spellRu">Медведь</div>
+      <input type="text" id="spellInput" class="spell-input" placeholder="Введи слово...">
+      <div id="spellMsg" style="font-weight:700; min-height:1.4rem; margin-bottom:0.7rem;"></div>
+      <div class="fc-controls"><button class="btn btn-outline" onclick="hintSpell()">💡 Подсказка</button><button class="btn btn-success" onclick="checkSpell()">Проверить</button><button class="btn" onclick="nextSpell()">Дальше →</button></div>
+    </section>
+
+    <section id="tab-listen" class="card hidden">
+      <div style="text-align:center; margin-bottom:1rem;"><button class="btn" onclick="playListen()">🔊 Прослушать слово</button></div>
+      <div class="quiz-grid" id="listenOptions"></div>
+      <div style="text-align:center; margin-top:1rem;"><button class="btn btn-outline" onclick="nextListen()">Следующее слово →</button></div>
+    </section>
+
+    <section id="tab-dict" class="card hidden">
+      <form class="add-form" onsubmit="addWord(event)"><input type="text" id="newEn" placeholder="Английское слово" required><input type="text" id="newRu" placeholder="Перевод" required><button type="submit" class="btn">+ Добавить</button></form>
+      <div id="wordList"></div>
+    </section>
+
+    <section id="tab-pets" class="card hidden">
+      <h2 style="font-size:1.2rem; font-weight:800; margin-bottom:0.4rem;">🐾 Мои чудики</h2>
+      <div class="fc-sub">Открывай питомцев за кристаллики 💎</div>
+      <div id="petsGrid" class="grades-grid"></div>
+    </section>
+
+    <section id="bookScreen" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;"><button class="btn btn-outline" onclick="closeBookScreen()">← Все учебники</button><span id="bookStatsBadge" class="badge-learned">Выбери урок</span></div>
+      <h2 id="bookHeroTitle" style="margin-bottom:0.8rem;">2 класс · Spotlight</h2>
+      <div id="modulesContainer"></div>
+    </section>
+
+    <section id="gradesSection">
+      <h2 style="font-size:1.4rem; font-weight:800;">Выбери учебник</h2>
+      <div id="gradesGrid" class="grades-grid"></div>
+    </section>
+  </main>
+
+  <div id="drawerBackdrop" class="drawer-backdrop hidden" onclick="toggleDrawer(false)"></div>
+  <aside id="sideDrawer" class="side-drawer hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center;"><strong>⚙️ Настройки</strong><button class="btn btn-outline" style="padding:0.25rem 0.6rem;" onclick="toggleDrawer(false)">✕</button></div>
+    <div class="setting-row"><strong>Режим экрана</strong><div class="swatches"><button id="btnLightMode" class="swatch-btn active" onclick="setMode('light')">☀️ Светлая</button><button id="btnDarkMode" class="swatch-btn" onclick="setMode('dark')">🌙 Тёмная</button></div></div>
+  <script>
+    const gradesData = [
+      { grade: 2, count: "274 слова", sky: "linear-gradient(135deg, #bae6fd, #e0f2fe)", modules: [
+        { title: "Starter · Let's Go!", lessons: [{ name: "Lesson 1 · Hello!", words: [{en:"Hello",ru:"Привет"},{en:"Goodbye",ru:"Пока"},{en:"Name",ru:"Имя"},{en:"Friend",ru:"Друг"}] }, { name: "Lesson 2 · Family", words: [{en:"Mummy",ru:"Мамочка"},{en:"Daddy",ru:"Папочка"},{en:"Sister",ru:"Сестра"},{en:"Brother",ru:"Брат"}] }] },
+        { title: "Module 1 · My Home!", lessons: [{ name: "Lesson 1a · My House", words: [{en:"House",ru:"Дом"},{en:"Chair",ru:"Стул"},{en:"Table",ru:"Стол"},{en:"Bed",ru:"Кровать"}] }] }
+      ]},
+      { grade: 3, count: "436 слов", sky: "linear-gradient(135deg, #c7d2fe, #e0e7ff)", modules: [{ title: "Module 1 · School Days", lessons: [{ name: "Unit 1a · School", words: [{en:"School",ru:"Школа"},{en:"Pen",ru:"Ручка"},{en:"Pencil",ru:"Карандаш"},{en:"Ruler",ru:"Линейка"}] }] }] },
+      { grade: 4, count: "384 слова", sky: "linear-gradient(135deg, #fed7aa, #ffedd5)", modules: [{ title: "Module 1 · Family & Friends", lessons: [{ name: "Unit 1a · Appearance", words: [{en:"Tall",ru:"Высокий"},{en:"Short",ru:"Невысокий"},{en:"Kind",ru:"Добрый"},{en:"Clever",ru:"Умный"}] }] }] },
+      { grade: 5, count: "1507 слов", sky: "linear-gradient(135deg, #fecdd3, #ffe4e6)", modules: [{ title: "Module 1 · School Days", lessons: [{ name: "1a · School!", words: [{en:"Subject",ru:"Предмет"},{en:"Timetable",ru:"Расписание"},{en:"Break",ru:"Перемена"},{en:"Dictionary",ru:"Словарь"}] }] }] },
+      { grade: 6, count: "1148 слов", sky: "linear-gradient(135deg, #a7f3d0, #d1fae5)", modules: [{ title: "Module 1 · Who's Who?", lessons: [{ name: "1a · Family", words: [{en:"Relative",ru:"Родственник"},{en:"Twins",ru:"Близнецы"},{en:"Nephew",ru:"Племянник"},{en:"Niece",ru:"Племянница"}] }] }] },
+      { grade: 7, count: "1222 слова", sky: "linear-gradient(135deg, #fde68a, #fef3c7)", modules: [{ title: "Module 1 · Lifestyles", lessons: [{ name: "1a · City & Country", words: [{en:"Lifestyle",ru:"Образ жизни"},{en:"Peaceful",ru:"Спокойный"},{en:"Crowded",ru:"Многолюдный"},{en:"Convenient",ru:"Удобный"}] }] }] },
+      { grade: 8, count: "2261 слово", sky: "linear-gradient(135deg, #ddd6fe, #ede9fe)", modules: [{ title: "Module 1 · Socialising", lessons: [{ name: "1a · Character", words: [{en:"Confidence",ru:"Уверенность"},{en:"Sociable",ru:"Общительный"},{en:"Patient",ru:"Терпеливый"},{en:"Generous",ru:"Щедрый"}] }] }] },
+      { grade: 9, count: "2199 слов", sky: "linear-gradient(135deg, #99f6e4, #ccfbf1)", modules: [{ title: "Module 1 · Celebrations", lessons: [{ name: "1a · Festivals", words: [{en:"Celebration",ru:"Празднование"},{en:"Tradition",ru:"Традиция"},{en:"Fireworks",ru:"Фейерверк"},{en:"Superstition",ru:"Суеверие"}] }] }] },
+      { grade: 10, count: "2280 слов", sky: "linear-gradient(135deg, #bae6fd, #cffafe)", modules: [{ title: "Module 1 · Strong Ties", lessons: [{ name: "1a · Relationships", words: [{en:"Supportive",ru:"Поддерживающий"},{en:"Loyal",ru:"Верный"},{en:"Selfish",ru:"Эгоистичный"},{en:"Compromise",ru:"Компромисс"}] }] }] },
+      { grade: 11, count: "2450 слов", sky: "linear-gradient(135deg, #fbcfe8, #fae8ff)", modules: [{ title: "Module 1 · Relationships", lessons: [{ name: "1a · Generations", words: [{en:"Generation",ru:"Поколение"},{en:"Ancestor",ru:"Предок"},{en:"Heritage",ru:"Наследие"},{en:"Responsibility",ru:"Ответственность"}] }] }] }
+    ];
+    const petsCatalog = [
+      { id: 'bear', emoji: '🧸', name: 'Плюшевый Мишка', desc: 'Твой первый друг', price: 0, bg: 'linear-gradient(135deg, #fef3c7, #fde68a)' },
+      { id: 'fox', emoji: '🦊', name: 'Лисёнок-умник', desc: 'Помогает в тестах', price: 15, bg: 'linear-gradient(135deg, #ffedd5, #fed7aa)' },
+      { id: 'owl', emoji: '🦉', name: 'Совёнок-профессор', desc: 'Мастер сложных слов', price: 30, bg: 'linear-gradient(135deg, #e0e7ff, #c7d2fe)' },
+      { id: 'panda', emoji: '🐼', name: 'Панда-путешественник', desc: 'Любит новые темы', price: 45, bg: 'linear-gradient(135deg, #d1fae5, #a7f3d0)' },
+      { id: 'dino', emoji: '🦖', name: 'Дино-полиглот', desc: 'Знает все времена', price: 60, bg: 'linear-gradient(135deg, #ccfbf1, #99f6e4)' },
+      { id: 'unicorn', emoji: '🦄', name: 'Единорог-мечта', desc: 'Легендарный чудик', price: 100, bg: 'linear-gradient(135deg, #fae8ff, #f5d0fe)' }
+    ];
+
+    let words = JSON.parse(localStorage.getItem('englibears_words')) || [{ en: "Bear", ru: "Медведь", learned: false }, { en: "Knowledge", ru: "Знание", learned: false }, { en: "Success", ru: "Успех", learned: false }, { en: "Adventure", ru: "Приключение", learned: false }, { en: "Freedom", ru: "Свобода", learned: false }];
+    let activeGrade = Number(localStorage.getItem('englibears_grade')) || 0;
+    let currentIndex = 0, isFlipped = false, spellTarget = words[0], listenTarget = words[0];
+    let xp = Number(localStorage.getItem('englibears_xp')) || 0, gems = Number(localStorage.getItem('englibears_gems')) || 0;
+    let streak = 0, spellStreak = 0, todayLearned = Number(localStorage.getItem('eb_today_learned')) || 0;
+    let m1Done = localStorage.getItem('eb_m1') === '1', m2Done = localStorage.getItem('eb_m2') === '1', m3Done = localStorage.getItem('eb_m3') === '1';
+    let ownedPets = JSON.parse(localStorage.getItem('eb_owned_pets')) || ['bear'], activePet = localStorage.getItem('eb_active_pet') || 'bear';
+    let userName = localStorage.getItem('eb_username') || 'Войти';
+
+    function say(t) { if ('speechSynthesis' in window) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; speechSynthesis.speak(u); } }
+    function addXP(pts) { xp += pts; localStorage.setItem('englibears_xp', xp); const lvl = Math.floor(xp / 50) + 1, cur = xp % 50; document.getElementById('levelLabel').textContent = `LVL ${lvl}`; document.getElementById('xpFill').style.width = ((cur / 50) * 100) + '%'; document.getElementById('xpText').textContent = `${cur}/50 XP`; }
+    function addGems(n) { gems += n; localStorage.setItem('englibears_gems', gems); updatePetBadge(); }
+    function recordSuccess(isSpell) {
+      addXP(10); streak++; document.getElementById('streakText').textContent = `Серия: ${streak}`;
+      if (!m1Done) { document.getElementById('m1Bar').style.width = Math.min(100, streak * 10) + '%'; if (streak >= 10) { m1Done = true; localStorage.setItem('eb_m1', '1'); document.getElementById('m1Reward').textContent = '✓ +25 💎'; document.getElementById('m1Reward').classList.add('done'); addGems(25); } }
+      if (isSpell) { spellStreak++; if (!m3Done) { document.getElementById('m3Bar').style.width = Math.min(100, spellStreak * 20) + '%'; if (spellStreak >= 5) { m3Done = true; localStorage.setItem('eb_m3', '1'); document.getElementById('m3Reward').textContent = '✓ +35 💎'; document.getElementById('m3Reward').classList.add('done'); addGems(35); } } }
+    }
+    function recordFail(isSpell) { streak = 0; document.getElementById('streakText').textContent = 'Серия: 0'; if (!m1Done) document.getElementById('m1Bar').style.width = '0%'; if (isSpell) { spellStreak = 0; if (!m3Done) document.getElementById('m3Bar').style.width = '0%'; } }
+    function saveWords() { localStorage.setItem('englibears_words', JSON.stringify(words)); document.getElementById('cardProgress').textContent = `Слово ${currentIndex + 1} из ${words.length}`; }
+    function renderCard() { if (!words.length) return; isFlipped = false; document.getElementById('fcMain').textContent = words[currentIndex].en; document.getElementById('fcHint').textContent = 'Нажми на карточку, чтобы увидеть перевод'; saveWords(); }
+    function flipCard() { isFlipped = !isFlipped; document.getElementById('fcMain').textContent = isFlipped ? words[currentIndex].ru : words[currentIndex].en; document.getElementById('fcHint').textContent = isFlipped ? 'Перевод (нажми, чтобы вернуть)' : 'Нажми на карточку, чтобы увидеть перевод'; }
+    function nextCard() { currentIndex = (currentIndex + 1) % words.length; renderCard(); }
+    function prevCard() { currentIndex = (currentIndex - 1 + words.length) % words.length; renderCard(); }
+    function markLearned() { if (!words[currentIndex].learned) { words[currentIndex].learned = true; todayLearned++; localStorage.setItem('eb_today_learned', todayLearned); addXP(10); if (!m2Done) { document.getElementById('m2Bar').style.width = Math.min(100, todayLearned * 10) + '%'; if (todayLearned >= 10) { m2Done = true; localStorage.setItem('eb_m2', '1'); document.getElementById('m2Reward').textContent = '✓ +30 💎'; document.getElementById('m2Reward').classList.add('done'); addGems(30); } } } saveWords(); nextCard(); }
+    function speakWord() { say(words[currentIndex].en); }
+
+    function makeOptions(t, id) {
+      let opts = [t.ru]; while (opts.length < Math.min(4, words.length)) { const r = words[Math.floor(Math.random() * words.length)].ru; if (!opts.includes(r)) opts.push(r); }
+      opts.sort(() => Math.random() - 0.5); const box = document.getElementById(id); box.innerHTML = '';
+      opts.forEach(o => { const b = document.createElement('button'); b.className = 'quiz-opt'; b.textContent = o; b.onclick = () => { if (o === t.ru) { b.classList.add('correct'); t.learned = true; saveWords(); recordSuccess(false); } else { b.classList.add('wrong'); recordFail(false); } }; box.appendChild(b); });
+    }
+    function nextQuiz() { const t = words[Math.floor(Math.random() * words.length)]; document.getElementById('quizWord').textContent = t.en; makeOptions(t, 'quizOptions'); }
+    function nextSpell() { spellTarget = words[Math.floor(Math.random() * words.length)]; document.getElementById('spellRu').textContent = spellTarget.ru; document.getElementById('spellInput').value = ''; document.getElementById('spellMsg').textContent = ''; }
+    function hintSpell() { document.getElementById('spellMsg').textContent = `Подсказка: начинается на «${spellTarget.en[0]}...» (${spellTarget.en.length} букв)`; }

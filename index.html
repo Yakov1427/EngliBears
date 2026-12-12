@@ -7,23 +7,14 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23fef3c7'/%3E%3Ccircle cx='26' cy='31' r='15' fill='%23b46936'/%3E%3Ccircle cx='74' cy='31' r='15' fill='%23b46936'/%3E%3Cpath d='M50 26 C69 26 85 39 85 57 C85 75 70 86 50 86 C30 86 15 75 15 57 C15 39 31 26 50 26 Z' fill='%23c67d46'/%3E%3C/svg%3E">
   <style>
     :root {
-      --bg: #f5f7fa;
-      --surface: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --accent-bg: #eff6ff;
-      --accent-border: #bfdbfe;
-      --border: #e5e7eb;
+      --bg: #f5f7fa; --surface: #ffffff; --text: #111827; --muted: #6b7280;
+      --primary: #2563eb; --primary-hover: #1d4ed8; --accent-bg: #eff6ff;
+      --accent-border: #bfdbfe; --border: #e5e7eb;
       --banner-grad: linear-gradient(135deg, #2563eb, #3b82f6);
-      --success: #10b981;
-      --danger: #ef4444;
-      --radius: 1rem;
+      --success: #10b981; --danger: #ef4444; --radius: 1rem;
       --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
       --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-
     body[data-tint="pink"] {
       --bg: #fdf2f8; --surface: #ffffff; --primary: #db2777; --primary-hover: #be185d;
       --accent-bg: #fce7f3; --accent-border: #fbcfe8; --border: #f5d0fe;
@@ -78,8 +69,7 @@
     body, button, input, select { font-family: var(--font-main); }
     body {
       background-color: var(--bg); color: var(--text);
-      line-height: 1.5; padding-bottom: 4.5rem;
-      overflow-x: hidden; min-height: 100vh;
+      line-height: 1.5; padding-bottom: 4.5rem; overflow-x: hidden; min-height: 100vh;
     }
 
     html[data-cursor="bear"], html[data-cursor="bear"] * {
@@ -91,9 +81,9 @@
     html[data-cursor="neon"], html[data-cursor="neon"] * {
       cursor: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='24' height='24' viewBox='0 0 32 32'%3E%3Cpath d='M5 3 L25 15 L15 18 L11 28 Z' fill='%233b82f6' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, auto !important;
     }
-
     .desktop-only-item { display: none !important; }
     @media (hover: hover) and (pointer: fine) { .desktop-only-item { display: flex !important; } }
+
     body.smooth-ui, body.smooth-ui header, body.smooth-ui .card, body.smooth-ui .word-item,
     body.smooth-ui .btn, body.smooth-ui .chip-btn, body.smooth-ui .quiz-opt,
     body.smooth-ui .flashcard, body.smooth-ui .side-drawer, body.smooth-ui .grade-card {
@@ -338,7 +328,7 @@
           <span id="learnedCount">Скоро ты выучишь первое слово!</span>
         </div>
         <div>
-          <button class="banner-cta" onclick="switchTab('cards')">
+          <button class="banner-cta" onclick="scrollToGrades()">
             <strong>Начать учиться</strong>
             <span>Выбери свой учебник · 2–11 классы</span>
           </button>
@@ -451,7 +441,7 @@
       <div class="word-list" id="wordList"></div>
     </section>
 
-    <section class="grades-section">
+    <section id="gradesSection" class="grades-section">
       <h2 class="grades-title">Выбери учебник</h2>
       <div id="gradesGrid" class="grades-grid"></div>
     </section>
@@ -565,7 +555,6 @@
       { grade: 10, count: "2280 слов", bg: "linear-gradient(135deg, #bae6fd, #cffafe)", words: [{en:"Challenge",ru:"Вызов"},{en:"Achieve",ru:"Достигать"},{en:"Opinion",ru:"Мнение"},{en:"Benefit",ru:"Польза"},{en:"Support",ru:"Поддержка"}] },
       { grade: 11, count: "2450 слов", bg: "linear-gradient(135deg, #fbcfe8, #fae8ff)", words: [{en:"Ambition",ru:"Амбиция"},{en:"Progress",ru:"Прогресс"},{en:"Solution",ru:"Решение"},{en:"Purpose",ru:"Цель"},{en:"Wisdom",ru:"Мудрость"}] }
     ];
-
     let words = JSON.parse(localStorage.getItem('englibears_words')) || defaultWords;
     let activeGrade = Number(localStorage.getItem('englibears_grade')) || 0;
     let currentIndex = 0;
@@ -581,19 +570,16 @@
         speechSynthesis.speak(u);
       }
     }
-
     function saveWords() {
       localStorage.setItem('englibears_words', JSON.stringify(words));
       updateStats();
     }
-
     function updateStats() {
       const done = words.filter(w => w.learned).length;
       document.getElementById('learnedCount').textContent = done === 0
         ? 'Скоро ты выучишь первое слово!'
         : `Выучено слов: ${done} из ${words.length}`;
     }
-
     function renderCard() {
       if (!words.length) return;
       const item = words[currentIndex];
@@ -602,14 +588,12 @@
       document.getElementById('fcHint').textContent = 'Нажми на карточку, чтобы увидеть перевод';
       document.getElementById('cardProgress').textContent = `Слово ${currentIndex + 1} из ${words.length}`;
     }
-
     function flipCard() {
       const item = words[currentIndex];
       isFlipped = !isFlipped;
       document.getElementById('fcMain').textContent = isFlipped ? item.ru : item.en;
       document.getElementById('fcHint').textContent = isFlipped ? 'Перевод (нажми, чтобы вернуть)' : 'Нажми на карточку, чтобы увидеть перевод';
     }
-
     function nextCard() { currentIndex = (currentIndex + 1) % words.length; renderCard(); }
     function prevCard() { currentIndex = (currentIndex - 1 + words.length) % words.length; renderCard(); }
     function markLearned() { words[currentIndex].learned = true; saveWords(); nextCard(); }
@@ -635,11 +619,123 @@
         box.appendChild(btn);
       });
     }
-
     function nextQuiz() {
       const target = words[Math.floor(Math.random() * words.length)];
       document.getElementById('quizWord').textContent = target.en;
       makeOptions(target, 'quizOptions');
     }
-
     function nextSpell() {
+      spellTarget = words[Math.floor(Math.random() * words.length)];
+      document.getElementById('spellRu').textContent = spellTarget.ru;
+      document.getElementById('spellInput').value = '';
+      document.getElementById('spellMsg').textContent = '';
+    }
+    function hintSpell() {
+      document.getElementById('spellMsg').style.color = 'var(--primary)';
+      document.getElementById('spellMsg').textContent = `Подсказка: начинается на «${spellTarget.en[0]}...» (${spellTarget.en.length} букв)`;
+    }
+    function checkSpell() {
+      const val = document.getElementById('spellInput').value.trim().toLowerCase();
+      const msg = document.getElementById('spellMsg');
+      if (val === spellTarget.en.toLowerCase()) {
+        msg.style.color = 'var(--success)'; msg.textContent = '✓ Верно! Отличная работа!';
+        spellTarget.learned = true; saveWords(); say(spellTarget.en);
+      } else { msg.style.color = 'var(--danger)'; msg.textContent = `✕ Неверно. Правильно: ${spellTarget.en}`; }
+    }
+    function nextListen() {
+      listenTarget = words[Math.floor(Math.random() * words.length)];
+      makeOptions(listenTarget, 'listenOptions');
+      say(listenTarget.en);
+    }
+    function playListen() { say(listenTarget.en); }
+
+    function renderDict() {
+      const list = document.getElementById('wordList');
+      list.innerHTML = '';
+      words.forEach((w, idx) => {
+        const row = document.createElement('div');
+        row.className = 'word-item';
+        row.innerHTML = `<div><strong>${w.en}</strong><span>— ${w.ru}</span></div><div style="display:flex; gap:0.5rem; align-items:center;">${w.learned ? '<span class="badge-learned">Выучено</span>' : ''}<button class="btn btn-outline" style="padding:0.25rem 0.6rem; font-size:0.8rem;" onclick="deleteWord(${idx})">✕</button></div>`;
+        list.appendChild(row);
+      });
+    }
+    function addWord(e) {
+      e.preventDefault();
+      const en = document.getElementById('newEn').value.trim();
+      const ru = document.getElementById('newRu').value.trim();
+      if (!en || !ru) return;
+      words.unshift({ en, ru, learned: false });
+      document.getElementById('newEn').value = '';
+      document.getElementById('newRu').value = '';
+      saveWords(); renderDict();
+    }
+    function deleteWord(idx) {
+      if (words.length <= 1) return;
+      words.splice(idx, 1);
+      if (currentIndex >= words.length) currentIndex = 0;
+      saveWords(); renderDict(); renderCard();
+    }
+    function switchTab(name) {
+      ['cards', 'quiz', 'spell', 'listen', 'dict'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
+      });
+      document.querySelectorAll('.tabs .chip-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      if (name === 'quiz') nextQuiz();
+      if (name === 'spell') nextSpell();
+      if (name === 'listen') nextListen();
+      if (name === 'dict') renderDict();
+    }
+    function scrollToGrades() {
+      document.getElementById('gradesSection').scrollIntoView({ behavior: 'smooth' });
+    }
+    function selectGrade(g) {
+      const found = gradesData.find(x => x.grade === g);
+      if (!found) return;
+      activeGrade = g;
+      localStorage.setItem('englibears_grade', g);
+      words = found.words.map(w => ({ en: w.en, ru: w.ru, learned: false }));
+      currentIndex = 0;
+      saveWords(); renderCard(); renderGrades();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function renderGrades() {
+      const grid = document.getElementById('gradesGrid');
+      grid.innerHTML = '';
+      gradesData.forEach(item => {
+        const isCurrent = activeGrade === item.grade;
+        const card = document.createElement('button');
+        card.className = 'grade-card';
+        card.style.background = item.bg;
+        card.onclick = () => selectGrade(item.grade);
+        card.innerHTML = `<div class="grade-info"><h3>${item.grade} класс</h3><div class="grade-words">${item.count}</div><span class="grade-status ${isCurrent ? 'active' : ''}">${isCurrent ? '✓ Выбран' : 'Ещё не начат'}</span></div><div class="grade-art"><svg width="78" height="86" viewBox="0 0 110 120"><rect x="6" y="45" width="16" height="55" rx="3" fill="#ffffff" opacity="0.5"/><polygon points="14,32 6,45 22,45" fill="#ffffff" opacity="0.5"/><circle cx="88" cy="24" r="11" fill="#ffffff" opacity="0.55"/><circle cx="42" cy="30" r="11" fill="#b46936"/><circle cx="42" cy="30" r="6" fill="#f3d5b5"/><circle cx="76" cy="30" r="11" fill="#b46936"/><circle cx="76" cy="30" r="6" fill="#f3d5b5"/><path d="M38 68 C38 56 80 56 80 68 L83 96 C83 101 35 101 35 96 Z" fill="#3b82f6"/><ellipse cx="32" cy="78" rx="7" ry="12" transform="rotate(15 32 78)" fill="#b46936"/><ellipse cx="86" cy="78" rx="7" ry="12" transform="rotate(-15 86 78)" fill="#b46936"/><rect x="46" y="68" width="26" height="17" rx="4" fill="#1e293b"/><circle cx="59" cy="76.5" r="5.5" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5"/><ellipse cx="59" cy="44" rx="23" ry="20" fill="#c67d46"/><ellipse cx="59" cy="50" rx="11" ry="8" fill="#f3d5b5"/><ellipse cx="59" cy="46.5" rx="4" ry="2.8" fill="#3e2009"/><circle cx="50" cy="41" r="2.8" fill="#271305"/><circle cx="68" cy="41" r="2.8" fill="#271305"/><rect x="82" y="84" width="18" height="24" rx="4" fill="#ef4444"/><rect x="87" y="76" width="8" height="8" rx="1.5" fill="none" stroke="#475569" stroke-width="2"/></svg></div>`;
+        grid.appendChild(card);
+      });
+    }
+    function toggleDrawer(open) {
+      document.getElementById('sideDrawer').classList.toggle('hidden', !open);
+      document.getElementById('drawerBackdrop').classList.toggle('hidden', !open);
+    }
+    function clearTintActive() {
+      document.querySelectorAll('#sideDrawer .swatch-btn').forEach(b => {
+        if (b.id !== 'btnLightMode' && b.id !== 'btnDarkMode') b.classList.remove('active');
+      });
+    }
+    function setMode(mode) {
+      const isDark = mode === 'dark';
+      document.body.classList.toggle('dark-theme', isDark);
+      document.getElementById('btnLightMode').classList.toggle('active', !isDark);
+      document.getElementById('btnDarkMode').classList.toggle('active', isDark);
+      document.getElementById('lightThemesBox').classList.toggle('hidden', isDark);
+      document.getElementById('darkThemesBox').classList.toggle('hidden', !isDark);
+    }
+    function setLightTint(tint, btn) {
+      setMode('light');
+      if (tint) document.body.setAttribute('data-tint', tint); else document.body.removeAttribute('data-tint');
+      clearTintActive(); btn.classList.add('active');
+    }
+    function setDarkTint(tint, btn) {
+      setMode('dark');
+      if (tint) document.body.setAttribute('data-tint', tint); else document.body.removeAttribute('data-tint');
+      clearTintActive(); btn.classList.add('active');
+    }
+    function setCursor(cur, btn) {

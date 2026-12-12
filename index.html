@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+https://raw.githubusercontent.com/Yakov1427/EngliBears/refs/heads/main/index.html<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
@@ -15,7 +15,6 @@
       --shadow: 0 10px 28px rgba(0, 0, 0, 0.07); --radius: 1.2rem;
     }
 
-    /* Светлые темы */
     body[data-theme="main"]:not(.dark-mode) {
       --bg: #f4f4f5; --surface: #ffffff; --text: #09090b; --muted: #52525b;
       --primary: #18181b; --primary-hover: #000000; --accent-bg: #fef9c3;
@@ -45,7 +44,6 @@
       --banner-grad: linear-gradient(135deg, #047857 0%, #10b981 100%);
     }
 
-    /* Тёмные темы */
     body.dark-mode {
       --bg: #09090b; --surface: #141418; --text: #f8fafc; --muted: #9ca3af;
       --primary: #3b82f6; --primary-hover: #60a5fa; --accent-bg: #172554;
@@ -66,7 +64,6 @@
       --banner-grad: linear-gradient(135deg, #3b0764 0%, #581c87 100%);
     }
 
-    /* Кастомные курсоры */
     html[data-cursor="bear"], html[data-cursor="bear"] * {
       cursor: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='24' height='24' viewBox='0 0 32 32'%3E%3Ccircle cx='8' cy='9' r='5' fill='%23b46936'/%3E%3Ccircle cx='24' cy='9' r='5' fill='%23b46936'/%3E%3Ccircle cx='16' cy='18' r='11' fill='%23c67d46'/%3E%3C/svg%3E") 6 4, auto !important;
     }
@@ -82,7 +79,6 @@
     body:not(.smooth-ui) * { transition: none !important; animation: none !important; }
     .hidden { display: none !important; }
 
-    /* Шапка */
     header {
       background: var(--surface); border-bottom: 1px solid var(--border);
       padding: 0.75rem 1.25rem; position: sticky; top: 0; z-index: 40;
@@ -111,7 +107,6 @@
     }
     .burger-btn span { width: 19px; height: 2.5px; background: var(--primary); border-radius: 2px; }
 
-    /* Контейнер и баннер */
     .container { max-width: 980px; margin: 1.35rem auto; padding: 0 1rem; }
     .hero-banner {
       background: var(--banner-grad); color: #ffffff; border-radius: 1.4rem;
@@ -131,7 +126,6 @@
       display: flex; align-items: center; justify-content: center; font-size: 4rem; flex-shrink: 0;
     }
 
-    /* Карточки, кнопки, сетки */
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
       padding: 1.25rem; margin-bottom: 1.1rem; box-shadow: var(--shadow);
@@ -168,7 +162,6 @@
     }
     .mode-btn:hover { border-color: var(--primary); background: var(--accent-bg); }
 
-    /* Игровой экран и модалки */
     .game-box { text-align: center; padding: 1.2rem 0.5rem; }
     .big-word { font-size: 2rem; font-weight: 800; margin: 0.9rem 0; }
     .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; max-width: 520px; margin: 1rem auto; }
@@ -397,196 +390,6 @@
       <button class="btn btn-outline" id="snowToggleBtn" onclick="toggleSnowEffect()">Выключен</button>
     </div>
   </aside>
-
-  <script>
-    const themesCatalog = {
-      light: [
-        { id: 'main', name: 'Основная', price: 0 },
-        { id: 'blue', name: 'Синяя', price: 0 },
-        { id: 'pink', name: 'Розовая', price: 0 },
-        { id: 'lavender', name: 'Лаванда', price: 0 },
-        { id: 'gold', name: '👑 Золотой Люкс', price: 20 },
-        { id: 'emerald', name: '🌿 Изумруд', price: 30 }
-      ],
-      dark: [
-        { id: 'night', name: 'Ночной синий', price: 0 },
-        { id: 'cyberpunk', name: '⚡ Киберпанк', price: 25 },
-        { id: 'amethyst', name: '🔮 Аметист', price: 35 }
-      ]
-    };
-
-    const defaultBooksData = {
-      2: [
-        { title: "Starter Module · Let's Go!", lessons: [
-          { name: "Lesson 1 · Hello!", words: [{en:"Hello",ru:"Привет"},{en:"Goodbye",ru:"Пока"},{en:"Name",ru:"Имя"},{en:"Friend",ru:"Друг"},{en:"Nice",ru:"Приятный"}] },
-          { name: "Lesson 2 · My Family", words: [{en:"Mummy",ru:"Мамочка"},{en:"Daddy",ru:"Папочка"},{en:"Sister",ru:"Сестра"},{en:"Brother",ru:"Брат"},{en:"Grandma",ru:"Бабушка"}] },
-          { name: "Lesson 3 · Colours", words: [{en:"Red",ru:"Красный"},{en:"Blue",ru:"Синий"},{en:"Green",ru:"Зелёный"},{en:"Yellow",ru:"Жёлтый"},{en:"White",ru:"Белый"}] }
-        ]},
-        { title: "Module 1 · My Home!", lessons: [
-          { name: "Lesson 1a · My House", words: [{en:"House",ru:"Дом"},{en:"Tree house",ru:"Домик на дереве"},{en:"Chair",ru:"Стул"},{en:"Table",ru:"Стол"},{en:"Bed",ru:"Кровать"}] },
-          { name: "Lesson 2a · Rooms", words: [{en:"Kitchen",ru:"Кухня"},{en:"Bedroom",ru:"Спальня"},{en:"Garden",ru:"Сад"},{en:"Bathroom",ru:"Ванная"},{en:"Living room",ru:"Гостиная"}] }
-        ]},
-        { title: "Module 2 · My Birthday!", lessons: [
-          { name: "Lesson 4a · Yummy Chocolate!", words: [{en:"Apple",ru:"Яблоко"},{en:"Banana",ru:"Банан"},{en:"Chocolate",ru:"Шоколад"},{en:"Cake",ru:"Торт"},{en:"Milk",ru:"Молоко"}] },
-          { name: "Lesson 5a · Favourite Food", words: [{en:"Pizza",ru:"Пицца"},{en:"Juice",ru:"Сок"},{en:"Ice cream",ru:"Мороженое"},{en:"Chips",ru:"Картофель фри"},{en:"Sandwich",ru:"Бутерброд"}] }
-        ]}
-      ],
-      3: [
-        { title: "Module 1 · School Days!", lessons: [
-          { name: "Unit 1a · School Again!", words: [{en:"School",ru:"Школа"},{en:"Pen",ru:"Ручка"},{en:"Pencil",ru:"Карандаш"},{en:"Rubber",ru:"Ластик"},{en:"Ruler",ru:"Линейка"}] },
-          { name: "Unit 2a · School Subjects", words: [{en:"English",ru:"Английский"},{en:"Maths",ru:"Математика"},{en:"History",ru:"История"},{en:"Art",ru:"ИЗО"},{en:"Science",ru:"Наука"}] }
-        ]},
-        { title: "Module 2 · Family Moments!", lessons: [
-          { name: "Unit 3a · Family Tree", words: [{en:"Mother",ru:"Мама"},{en:"Father",ru:"Папа"},{en:"Grandmother",ru:"Бабушка"},{en:"Grandfather",ru:"Дедушка"},{en:"Family",ru:"Семья"}] }
-        ]}
-      ],
-      4: [
-        { title: "Module 1 · Family & Friends!", lessons: [
-          { name: "Unit 1a · One Big Happy Family", words: [{en:"Tall",ru:"Высокий"},{en:"Short",ru:"Невысокий"},{en:"Slim",ru:"Стройный"},{en:"Fair hair",ru:"Светлые волосы"},{en:"Dark hair",ru:"Тёмные волосы"}] },
-          { name: "Unit 2a · My Best Friend", words: [{en:"Kind",ru:"Добрый"},{en:"Friendly",ru:"Дружелюбный"},{en:"Clever",ru:"Умный"},{en:"Funny",ru:"Смешной"},{en:"Helpful",ru:"Отзывчивый"}] }
-        ]},
-        { title: "Module 2 · A Working Day!", lessons: [
-          { name: "Unit 3a · Professions", words: [{en:"Baker",ru:"Пекарь"},{en:"Greengrocer",ru:"Продавец овощей"},{en:"Mechanic",ru:"Механик"},{en:"Postman",ru:"Почтальон"},{en:"Waiter",ru:"Официант"}] }
-        ]}
-      ],
-      5: [
-        { title: "Module 1 · School Days", lessons: [
-          { name: "Unit 1a · School", words: [{en:"Timetable",ru:"Расписание"},{en:"Subject",ru:"Предмет"},{en:"Break",ru:"Перемена"},{en:"Secondary school",ru:"Средняя школа"},{en:"Dictionary",ru:"Словарь"}] }
-        ]}
-      ],
-      6: [
-        { title: "Module 1 · Who's who?", lessons: [
-          { name: "Unit 1a · Family Members", words: [{en:"Twins",ru:"Близнецы"},{en:"Nephew",ru:"Племянник"},{en:"Niece",ru:"Племянница"},{en:"Straight",ru:"Прямые"},{en:"Wavy",ru:"Волнистые"}] }
-        ]}
-      ],
-      7: [
-        { title: "Module 1 · Lifestyles", lessons: [
-          { name: "Unit 1a · City & Country", words: [{en:"Peaceful",ru:"Спокойный"},{en:"Crowded",ru:"Многолюдный"},{en:"Convenient",ru:"Удобный"},{en:"Pollution",ru:"Загрязнение"},{en:"Traffic",ru:"Движение транспорта"}] }
-        ]}
-      ],
-      8: [
-        { title: "Module 1 · Socialising", lessons: [
-          { name: "Unit 1a · Character", words: [{en:"Optimistic",ru:"Оптимистичный"},{en:"Sensitive",ru:"Чувствительный"},{en:"Stubborn",ru:"Упрямый"},{en:"Reliable",ru:"Надёжный"},{en:"Patient",ru:"Терпеливый"}] }
-        ]}
-      ],
-      9: [
-        { title: "Module 1 · Celebrations", lessons: [
-          { name: "Unit 1a · Festivals", words: [{en:"Superstition",ru:"Суеверие"},{en:"Fireworks",ru:"Фейерверк"},{en:"Parade",ru:"Парад"},{en:"Tradition",ru:"Традиция"},{en:"Annual",ru:"Ежегодный"}] }
-        ]}
-      ],
-      10: [
-        { title: "Module 1 · Strong Ties", lessons: [
-          { name: "Unit 1a · Relationships", words: [{en:"Supportive",ru:"Поддерживающий"},{en:"Selfish",ru:"Эгоистичный"},{en:"Trustworthy",ru:"Заслуживающий доверия"},{en:"Loyal",ru:"Верный"},{en:"Moody",ru:"Угрюмый"}] }
-        ]}
-      ],
-      11: [
-        { title: "Module 1 · Relationships & Exam Prep", lessons: [
-          { name: "Unit 1a · Generation Gap", words: [{en:"Ancestor",ru:"Предок"},{en:"Descendant",ru:"Потомок"},{en:"Upbringing",ru:"Воспитание"},{en:"Reconcile",ru:"Помириться"},{en:"Heritage",ru:"Наследие"}] }
-        ]}
-      ]
-    };
-
-    let state = JSON.parse(localStorage.getItem('englibears_full') || 'null') || {
-      gems: 30, xp: 0, streak: 1, lastVisit: new Date().toDateString(),
-      unlockedThemes: ['main', 'blue', 'pink', 'lavender', 'night'],
-      lightTheme: 'blue', darkTheme: 'night', isDark: false,
-      errors: {}, customLessons: {}
-    };
-
-    let currentGrade = 2, currentWords = [], selectedIndices = new Set();
-    let sessionWords = [], qIdx = 0, currentMode = '', timerId = null, timeLeft = 30;
-    let matchSelected = null, matchedPairs = 0, snowTimer = null;
-
-    function getBooksForGrade(g) {
-      const base = [...(defaultBooksData[g] || [])];
-      const custom = state.customLessons[g] || [];
-      if (custom.length) base.push({ title: "⭐ Мои добавленные уроки", lessons: custom });
-      return base;
-    }
-
-    function saveState() {
-      localStorage.setItem('englibears_full', JSON.stringify(state));
-      document.getElementById('gemCount').textContent = state.gems;
-      document.getElementById('streakCount').textContent = state.streak;
-      document.getElementById('lvlBadge').textContent = 'Ур. ' + (Math.floor(state.xp / 50) + 1);
-    }
-
-    function speak(text) {
-      if (!('speechSynthesis' in window)) return;
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-US';
-      speechSynthesis.speak(u);
-    }
-
-    function initGrades() {
-      const grid = document.getElementById('gradesGrid');
-      grid.innerHTML = '';
-      for (let g = 2; g <= 11; g++) {
-        const btn = document.createElement('button');
-        btn.className = 'grade-btn' + (g === currentGrade ? ' active' : '');
-        btn.textContent = g + ' класс';
-        btn.onclick = () => { currentGrade = g; initGrades(); loadModules(); };
-        grid.appendChild(btn);
-      }
-    }
-
-    function loadModules() {
-      const modSel = document.getElementById('moduleSelect');
-      const mods = getBooksForGrade(currentGrade);
-      modSel.innerHTML = mods.map((m, i) => `<option value="${i}">${m.title}</option>`).join('');
-      onModuleChange();
-    }
-
-    function onModuleChange() {
-      const mIdx = document.getElementById('moduleSelect').value || 0;
-      const mods = getBooksForGrade(currentGrade);
-      const lessons = (mods[mIdx] || { lessons: [] }).lessons;
-      const lesSel = document.getElementById('lessonSelect');
-      lesSel.innerHTML = lessons.map((l, i) => `<option value="${i}">${l.name}</option>`).join('');
-      onLessonChange();
-    }
-
-    function onLessonChange() {
-      const mIdx = document.getElementById('moduleSelect').value || 0;
-      const lIdx = document.getElementById('lessonSelect').value || 0;
-      const mods = getBooksForGrade(currentGrade);
-      currentWords = mods[mIdx].lessons[lIdx].words;
-      selectedIndices = new Set(currentWords.map((_, i) => i));
-      renderWordList();
-    }
-
-    function renderWordList() {
-      const list = document.getElementById('wordList');
-      let errCount = 0;
-      list.innerHTML = currentWords.map((w, i) => {
-        const isErr = !!state.errors[w.en];
-        if (isErr) errCount++;
-        return `
-          <label class="word-item ${isErr ? 'has-error' : ''}">
-            <span>
-              <input type="checkbox" ${selectedIndices.has(i) ? 'checked' : ''} onchange="toggleWord(${i})">
-              <b>${w.en}</b> — ${w.ru}
-            </span>
-            <button type="button" class="btn btn-outline" style="padding:0.2rem 0.5rem;" onclick="event.preventDefault(); speak('${w.en.replace(/'/g, "\\'")}')">🔊</button>
-          </label>`;
-      }).join('');
-      document.getElementById('selectedCount').textContent = selectedIndices.size;
-      document.getElementById('errorCount').textContent = errCount;
-    }
-
-    function toggleWord(i) {
-      if (selectedIndices.has(i)) selectedIndices.delete(i);
-      else selectedIndices.add(i);
-      document.getElementById('selectedCount').textContent = selectedIndices.size;
-    }
-
-    function selectAllWords(flag) {
-      selectedIndices = flag ? new Set(currentWords.map((_, i) => i)) : new Set();
-      renderWordList();
-    }
-
-    function selectErrorWords() {
     function startLessonMode(mode) {
       sessionWords = currentWords.filter((_, i) => selectedIndices.has(i));
       if (sessionWords.length < 2) return alert('Выбери минимум 2 слова для тренировки!');
@@ -768,7 +571,6 @@
         <button class="btn" onclick="exitGame()">Вернуться к уроку</button>`;
     }
 
-    /* Добавление своих уроков */
     function openCustomModal() { document.getElementById('customModal').classList.remove('hidden'); }
     function closeCustomModal() { document.getElementById('customModal').classList.add('hidden'); }
     function saveCustomLesson() {
@@ -791,8 +593,8 @@
       alert('✅ Урок сохранён в ' + currentGrade + ' класс!');
     }
 
-    /* Печатный лист A4 */
     function prepareWorksheet() {
       const words = currentWords.filter((_, i) => selectedIndices.has(i));
       if (!words.length) return alert('Выбери слова для карточки!');
       document.getElementById('setupSection').classList.add('hidden');
+      document.getElementById('modesSection').classList.add('hidden');

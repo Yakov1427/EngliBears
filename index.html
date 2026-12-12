@@ -7,23 +7,15 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23fef3c7'/%3E%3Ccircle cx='26' cy='31' r='15' fill='%23b46936'/%3E%3Ccircle cx='74' cy='31' r='15' fill='%23b46936'/%3E%3Cpath d='M50 26 C69 26 85 39 85 57 C85 75 70 86 50 86 C30 86 15 75 15 57 C15 39 31 26 50 26 Z' fill='%23c67d46'/%3E%3C/svg%3E">
   <style>
     :root {
-      --bg: #f4f5f7;
-      --surface: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --accent-bg: #eff6ff;
-      --accent-border: #bfdbfe;
-      --border: #e5e7eb;
+      --bg: #f4f5f7; --surface: #ffffff; --text: #111827; --muted: #6b7280;
+      --primary: #2563eb; --primary-hover: #1d4ed8; --accent-bg: #eff6ff;
+      --accent-border: #bfdbfe; --border: #e5e7eb;
       --banner-grad: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
-      --success: #10b981;
-      --danger: #ef4444;
-      --shadow: 0 10px 28px rgba(0, 0, 0, 0.07);
-      --radius: 1.2rem;
+      --success: #10b981; --danger: #ef4444;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.07); --radius: 1.2rem;
     }
 
-    /* Базовые светлые темы */
+    /* Светлые темы */
     body[data-theme="main"]:not(.dark-mode) {
       --bg: #f4f4f5; --surface: #ffffff; --text: #09090b; --muted: #52525b;
       --primary: #18181b; --primary-hover: #000000; --accent-bg: #fef9c3;
@@ -40,8 +32,6 @@
       --accent-bg: #ede9fe; --accent-border: #ddd6fe; --border: #e9d5ff;
       --banner-grad: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 100%);
     }
-
-    /* Платные премиум-темы (покупаются за кристаллы) */
     body[data-theme="gold"]:not(.dark-mode) {
       --bg: #fffbeb; --surface: #ffffff; --text: #451a03; --muted: #92400e;
       --primary: #d97706; --primary-hover: #b45309; --accent-bg: #fef3c7;
@@ -55,7 +45,7 @@
       --banner-grad: linear-gradient(135deg, #047857 0%, #10b981 100%);
     }
 
-    /* Тёмный режим и платные тёмные темы */
+    /* Тёмные темы */
     body.dark-mode {
       --bg: #09090b; --surface: #141418; --text: #f8fafc; --muted: #9ca3af;
       --primary: #3b82f6; --primary-hover: #60a5fa; --accent-bg: #172554;
@@ -76,7 +66,7 @@
       --banner-grad: linear-gradient(135deg, #3b0764 0%, #581c87 100%);
     }
 
-    /* Курсоры для ПК */
+    /* Кастомные курсоры */
     html[data-cursor="bear"], html[data-cursor="bear"] * {
       cursor: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='24' height='24' viewBox='0 0 32 32'%3E%3Ccircle cx='8' cy='9' r='5' fill='%23b46936'/%3E%3Ccircle cx='24' cy='9' r='5' fill='%23b46936'/%3E%3Ccircle cx='16' cy='18' r='11' fill='%23c67d46'/%3E%3C/svg%3E") 6 4, auto !important;
     }
@@ -86,12 +76,13 @@
     html[data-cursor="neon"], html[data-cursor="neon"] * {
       cursor: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='24' height='24' viewBox='0 0 32 32'%3E%3Cpath d='M5 3 L25 15 L15 18 L11 28 Z' fill='%233b82f6'/%3E%3C/svg%3E") 4 2, auto !important;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     html { font-size: 16px; scroll-behavior: smooth; }
     body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 4.5rem; overflow-x: hidden; transition: background 0.25s, color 0.25s; }
     body:not(.smooth-ui) * { transition: none !important; animation: none !important; }
-    /* Шапка сайта */
+    .hidden { display: none !important; }
+
+    /* Шапка */
     header {
       background: var(--surface); border-bottom: 1px solid var(--border);
       padding: 0.75rem 1.25rem; position: sticky; top: 0; z-index: 40;
@@ -101,11 +92,10 @@
     .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 800; font-size: 1.2rem; }
     .brand-icon {
       width: 38px; height: 38px; border-radius: 11px;
-      background: #fef3c7 !important; border: 1px solid #fde68a !important;
-      display: flex; align-items: center; justify-content: center;
+      background: #fef3c7; border: 1px solid #fde68a;
+      display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
     }
     .header-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
-
     .badge-pill {
       display: inline-flex; align-items: center; gap: 0.35rem;
       padding: 0.35rem 0.8rem; border-radius: 999px; font-weight: 800; font-size: 0.85rem;
@@ -114,330 +104,166 @@
     .badge-fire { background: #ffedd5; color: #9a3412; border-color: #fb923c; }
     .badge-lvl { background: var(--accent-bg); color: var(--primary); border-color: var(--accent-border); }
     .badge-gem { background: #fef08a; color: #713f12; border-color: #facc15; cursor: pointer; }
-
     .burger-btn {
       width: 40px; height: 40px; border-radius: 11px;
       background: var(--accent-bg); border: 1px solid var(--accent-border);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4.5px;
-      cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4.5px; cursor: pointer;
     }
     .burger-btn span { width: 19px; height: 2.5px; background: var(--primary); border-radius: 2px; }
 
-    /* Контейнер и верхний блок (Баннер + Миссии дня) */
+    /* Контейнер и баннер */
     .container { max-width: 980px; margin: 1.35rem auto; padding: 0 1rem; }
-    .hero-layout { display: grid; grid-template-columns: 1.55fr 1fr; gap: 1.1rem; margin-bottom: 1.5rem; }
-    @media (max-width: 780px) { .hero-layout { grid-template-columns: 1fr; } }
-
     .hero-banner {
       background: var(--banner-grad); color: #ffffff; border-radius: 1.4rem;
       padding: 1.5rem 1.7rem; display: flex; align-items: center; justify-content: space-between; gap: 1.2rem;
-      box-shadow: var(--shadow); position: relative; overflow: hidden;
+      box-shadow: var(--shadow); margin-bottom: 1.4rem;
     }
     @media (max-width: 560px) { .hero-banner { flex-direction: column-reverse; text-align: center; } }
     .hero-kicker { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; opacity: 0.85; margin-bottom: 0.35rem; }
-    .hero-banner h1 { font-size: 1.7rem; font-weight: 800; line-height: 1.15; margin-bottom: 0.5rem; }
-    .hero-banner p { font-size: 0.92rem; opacity: 0.92; margin-bottom: 1.1rem; }
-
+    .hero-banner h1 { font-size: 1.65rem; font-weight: 800; line-height: 1.15; margin-bottom: 0.5rem; }
     .cta-btn {
       background: #a3e635; color: #1a2e05; border: none; border-radius: 0.9rem;
       padding: 0.7rem 1.35rem; font-weight: 800; font-size: 0.98rem; cursor: pointer;
-      box-shadow: 0 6px 18px rgba(163, 230, 53, 0.35);
+      box-shadow: 0 6px 18px rgba(163, 230, 53, 0.35); margin-top: 0.8rem;
     }
-    .cta-btn:hover { background: #bef264; transform: translateY(-2px); }
-
     .mascot-box {
-      width: 142px; height: 142px; border-radius: 50%; background: rgba(255, 255, 255, 0.18);
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 120px; height: 120px; border-radius: 50%; background: rgba(255,255,255,0.16);
+      display: flex; align-items: center; justify-content: center; font-size: 4rem; flex-shrink: 0;
     }
-    .paw-wave { transform-origin: 58px 108px; animation: pawWave 1.8s ease-in-out infinite; }
-    @keyframes pawWave { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-16deg); } 50% { transform: rotate(8deg); } 75% { transform: rotate(-14deg); } }
-    .eye-blink { transform-origin: 90px 74px; animation: eyeBlink 4s infinite; }
-    @keyframes eyeBlink { 0%, 45%, 49%, 95%, 99%, 100% { transform: scaleY(1); } 47%, 97% { transform: scaleY(0.06); } }
 
-    /* Карточка миссий дня */
-    .missions-box {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 1.4rem;
-      padding: 1.2rem 1.35rem; box-shadow: var(--shadow);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 0.65rem;
+    /* Карточки, кнопки, сетки */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.25rem; margin-bottom: 1.1rem; box-shadow: var(--shadow);
     }
-    .mission-row { background: var(--bg); border: 1px solid var(--border); border-radius: 0.85rem; padding: 0.6rem 0.8rem; }
-    .mission-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; font-weight: 700; margin-bottom: 0.35rem; }
-    .mission-bar { height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; }
-    .mission-fill { height: 100%; background: var(--success); width: 0%; transition: width 0.35s ease; }
-    .reward-tag { font-size: 0.75rem; font-weight: 800; padding: 0.15rem 0.5rem; border-radius: 0.5rem; background: var(--accent-bg); color: var(--primary); }
-    .reward-tag.done { background: #dcfce7; color: #166534; }
-
-    /* Учебники и модули (как в MyLexi) */
-    .section-title { font-size: 1.45rem; font-weight: 800; margin-bottom: 0.9rem; }
-    .books-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 0.95rem; margin-bottom: 1.5rem; }
-    .book-card {
-      border-radius: 1.15rem; padding: 1.15rem 1.25rem;
-      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
-      cursor: pointer; border: 1px solid rgba(0, 0, 0, 0.06); color: #0f172a; text-align: left;
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    .section-title { font-size: 1.15rem; font-weight: 800; margin-bottom: 0.85rem; }
+    .grades-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 0.55rem; }
+    .grade-btn {
+      padding: 0.75rem 0.4rem; border-radius: 0.85rem; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-weight: 800; cursor: pointer; text-align: center;
     }
-    .book-card:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(0, 0, 0, 0.1); }
-    .book-card h3 { font-size: 1.18rem; font-weight: 800; margin-bottom: 0.15rem; }
-    .book-badge { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 999px; background: rgba(255, 255, 255, 0.75); margin-top: 0.5rem; }
-
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.35rem; box-shadow: var(--shadow); margin-bottom: 1.25rem; }
-    .module-block { background: var(--bg); border: 1px solid var(--border); border-radius: 1rem; padding: 1rem 1.15rem; margin-bottom: 0.85rem; }
-    .lessons-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 0.6rem; margin-top: 0.7rem; }
-    .lesson-card {
-      background: var(--surface); color: var(--text); border: 1px solid var(--border);
-      border-radius: 0.85rem; padding: 0.75rem 0.95rem; text-align: left; cursor: pointer;
-      display: flex; flex-direction: column; gap: 0.2rem;
+    .grade-btn.active, .grade-btn:hover { background: var(--accent-bg); border-color: var(--primary); color: var(--primary); }
+    select, textarea, input[type="text"] {
+      width: 100%; padding: 0.65rem 0.8rem; border-radius: 0.8rem; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 0.95rem;
     }
-    .lesson-card:hover { border-color: var(--primary); background: var(--accent-bg); transform: translateY(-2px); }
-    .lesson-card.completed { border-color: var(--success); background: rgba(16, 185, 129, 0.08); }
-
-    /* Кнопки и тренажёр */
-    .btn { background: var(--primary); color: #ffffff; border: none; border-radius: 0.75rem; padding: 0.65rem 1.2rem; font-weight: 600; font-size: 0.92rem; cursor: pointer; }
-    .btn:hover { background: var(--primary-hover); }
+    .btn {
+      background: var(--primary); color: #fff; border: none; border-radius: 0.8rem;
+      padding: 0.6rem 1rem; font-weight: 700; cursor: pointer; font-size: 0.9rem;
+    }
     .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
-    .btn-outline:hover { border-color: var(--primary); background: var(--accent-bg); }
-    .btn-success { background: var(--success); }
-
-    .flashcard {
-      background: var(--accent-bg); border: 2px solid var(--accent-border); border-radius: 1.1rem;
-      min-height: 195px; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 1.75rem; text-align: center; cursor: pointer; margin: 1rem 0; user-select: none;
+    .word-controls { display: flex; gap: 0.45rem; flex-wrap: wrap; margin: 0.8rem 0; }
+    .word-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.5rem; }
+    .word-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+      padding: 0.55rem 0.75rem; border: 1px solid var(--border); border-radius: 0.75rem;
     }
-    .quiz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 0.7rem; margin-top: 0.9rem; }
-    .quiz-opt { background: var(--surface); color: var(--text); border: 2px solid var(--border); border-radius: 0.85rem; padding: 0.85rem; font-weight: 600; cursor: pointer; }
-    .quiz-opt:hover { border-color: var(--primary); background: var(--accent-bg); }
-    .quiz-opt.correct { background: #d1fae5; border-color: var(--success); color: #065f46; }
-    .quiz-opt.wrong { background: #fee2e2; border-color: var(--danger); color: #991b1b; }
+    .word-item.has-error { border-color: var(--danger); background: rgba(239, 68, 68, 0.07); }
 
-    /* Всплывающие окна (Выбор режима урока, Сон в 21:00, Настройки) */
-    .overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(4px); z-index: 70; display: flex; align-items: center; justify-content: center; padding: 1rem; }
-    .modal-card {
-      background: var(--surface); color: var(--text); border: 1px solid var(--border);
-      border-radius: 1.4rem; width: min(460px, 95vw); padding: 1.4rem;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3); display: flex; flex-direction: column; gap: 0.9rem;
-    }
-    .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+    .mode-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.65rem; }
     .mode-btn {
-      background: var(--bg); color: var(--text); border: 1px solid var(--border);
-      border-radius: 0.95rem; padding: 0.85rem; text-align: left; cursor: pointer;
-      display: flex; flex-direction: column; gap: 0.2rem;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem;
+      padding: 0.95rem; border-radius: 0.95rem; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); cursor: pointer; text-align: left;
     }
     .mode-btn:hover { border-color: var(--primary); background: var(--accent-bg); }
 
-    .drawer-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 80; }
-    .side-drawer {
-      position: fixed; top: 0; right: 0; bottom: 0; width: min(350px, 88vw);
-      background: var(--surface); color: var(--text); border-left: 1px solid var(--border);
-      z-index: 90; padding: 1.25rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem;
+    /* Игровой экран и модалки */
+    .game-box { text-align: center; padding: 1.2rem 0.5rem; }
+    .big-word { font-size: 2rem; font-weight: 800; margin: 0.9rem 0; }
+    .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; max-width: 520px; margin: 1rem auto; }
+    @media (max-width: 500px) { .options-grid { grid-template-columns: 1fr; } }
+    .opt-btn {
+      padding: 0.85rem; border-radius: 0.85rem; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-weight: 700; cursor: pointer; font-size: 1rem;
     }
-    .swatches { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-top: 0.45rem; }
+    .opt-btn.correct { background: var(--success); color: #fff; border-color: var(--success); }
+    .opt-btn.wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .letter-tile {
+      display: inline-block; padding: 0.55rem 0.9rem; margin: 0.25rem; border-radius: 0.65rem;
+      background: var(--accent-bg); border: 1px solid var(--primary); font-weight: 800; cursor: pointer;
+    }
+
+    .overlay, .drawer-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+    .modal-card { background: var(--surface); border-radius: 1.2rem; padding: 1.5rem; max-width: 440px; width: 100%; display: flex; flex-direction: column; gap: 0.85rem; }
+    .side-drawer {
+      position: fixed; top: 0; right: 0; width: 310px; max-width: 88vw; height: 100%;
+      background: var(--surface); z-index: 60; padding: 1.2rem; display: flex; flex-direction: column; gap: 1rem; overflow-y: auto;
+    }
+    .swatches { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
     .swatch-btn {
-      padding: 0.4rem 0.75rem; border-radius: 0.6rem; border: 1px solid var(--border);
-      background: var(--bg); color: var(--text); font-size: 0.82rem; font-weight: 600; cursor: pointer;
+      padding: 0.45rem 0.7rem; border-radius: 0.65rem; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); cursor: pointer; font-size: 0.82rem; font-weight: 700;
     }
     .swatch-btn.active { border-color: var(--primary); background: var(--accent-bg); color: var(--primary); }
+    .snowflake { position: fixed; top: -20px; color: #93c5fd; pointer-events: none; z-index: 99; animation: fall linear forwards; }
+    @keyframes fall { to { transform: translateY(105vh); } }
 
-    /* Новогодний снег и сугроб */
-    #snowLayer { position: fixed; inset: 0; pointer-events: none; z-index: 50; display: none; }
-    body.snow-on #snowLayer { display: block; }
-<body class="smooth-ui" data-theme="main">
-  <div id="snowLayer"></div>
-  <div id="snowDrift">
-    <svg viewBox="0 0 1200 120" preserveAspectRatio="none" style="width:100%;height:100%;display:block;">
-      <path d="M0,45 C180,95 360,5 600,45 C840,85 1020,10 1200,40 L1200,120 L0,120 Z" fill="#ffffff"/>
-    </svg>
-  </div>
-
+    @media print {
+      header, .no-print { display: none !important; }
+      body { background: #fff; color: #000; padding: 0; }
+      .card { box-shadow: none; border: none; }
+    }
+  </style>
+</head>
+<body class="smooth-ui">
   <!-- Шапка сайта -->
   <header>
     <div class="brand">
-      <div class="brand-icon">
-        <svg width="24" height="24" viewBox="0 0 100 100">
-          <circle fill="#b46936" cx="26" cy="31" r="15"/>
-          <circle fill="#b46936" cx="74" cy="31" r="15"/>
-          <path fill="#b46936" d="M50 26 C69 26 85 39 85 57 C85 75 70 86 50 86 C30 86 15 75 15 57 C15 39 31 26 50 26 Z"/>
-        </svg>
-      </div>
+      <div class="brand-icon">🧸</div>
       <span>EngliBears</span>
-      <span class="badge-pill badge-fire" title="Ежедневная серия входов">🔥 <b id="streakDays">1</b> дн.</span>
     </div>
-
     <div class="header-actions">
-      <span class="badge-pill badge-lvl" id="levelBadge" title="Повышается за полное прохождение модуля">⭐ LVL 1 (0/1 мод.)</span>
-      <button class="badge-pill badge-gem" onclick="toggleDrawer(true)" title="Магазин тем в настройках">💎 <b id="gemCount">0</b></button>
-      <button class="burger-btn" onclick="toggleDrawer(true)" aria-label="Меню и настройки">
+      <span class="badge-pill badge-fire">🔥 <span id="streakCount">1</span> дн.</span>
+      <span class="badge-pill badge-lvl" id="lvlBadge">Ур. 1</span>
+      <span class="badge-pill badge-gem" onclick="toggleDrawer(true)">💎 <span id="gemCount">30</span></span>
+      <button class="burger-btn" onclick="toggleDrawer(true)" title="Настройки и магазин">
         <span></span><span></span><span></span>
       </button>
     </div>
   </header>
 
-  <main class="container">
-    <!-- Верхняя зона: Приветствие + Сложные миссии дня -->
-    <div class="hero-layout">
-      <section class="hero-banner">
-        <div>
-          <div class="hero-kicker">ENGLIBEARS · УМНЫЙ ТРЕНАЖЁР</div>
-          <h1 id="greetingTitle">Добрый вечер!<br>Я Мишка.</h1>
-          <p>Выбери учебник, проходи модули и открывай крутые темы за кристаллы!</p>
-          <button class="cta-btn" onclick="document.getElementById('booksSection').scrollIntoView({behavior:'smooth'})">Начать учиться →</button>
-        </div>
-
-        <div class="mascot-box">
-          <svg width="122" height="122" viewBox="0 0 180 180">
-            <g class="paw-wave">
-              <path d="M58 112 C40 97 23 78 30 63 C37 50 55 59 68 85 Z" fill="#cf9257"/>
-              <ellipse cx="38" cy="70" rx="8" ry="6.5" transform="rotate(-26 38 70)" fill="#f7c8c8"/>
-            </g>
-            <ellipse cx="90" cy="126" rx="35" ry="32" fill="#cf9257"/>
-            <ellipse cx="90" cy="128" rx="22" ry="22" fill="#f5dab4"/>
-            <ellipse cx="63" cy="152" rx="16" ry="18" fill="#b87b42"/>
-            <ellipse cx="63" cy="155" rx="8.5" ry="7" fill="#f7c8c8"/>
-            <ellipse cx="117" cy="152" rx="16" ry="18" fill="#b87b42"/>
-            <ellipse cx="117" cy="155" rx="8.5" ry="7" fill="#f7c8c8"/>
-            <circle cx="47" cy="43" r="19" fill="#cf9257"/>
-            <circle cx="133" cy="43" r="19" fill="#cf9257"/>
-            <ellipse cx="90" cy="74" rx="47" ry="40" fill="#cf9257"/>
-            <ellipse cx="56" cy="85" rx="8" ry="4.5" fill="#fb7185" opacity="0.35"/>
-            <ellipse cx="124" cy="85" rx="8" ry="4.5" fill="#fb7185" opacity="0.35"/>
-            <g class="eye-blink">
-              <ellipse cx="68" cy="74" rx="11" ry="12.5" fill="#2b1408"/>
-              <circle cx="64.5" cy="69" r="4" fill="#ffffff"/>
-              <ellipse cx="112" cy="74" rx="11" ry="12.5" fill="#2b1408"/>
-              <circle cx="108.5" cy="69" r="4" fill="#ffffff"/>
-            </g>
-            <ellipse cx="90" cy="89" rx="15.5" ry="11.5" fill="#f5dab4"/>
-            <path d="M85 84 Q90 82 95 84 Q93 89 90 89.5 Q87 89 85 84 Z" fill="#36180a"/>
-            <path d="M90 89.5 L90 93.5 M82.5 93 Q86.2 97 90 93.5 Q93.8 97 97.5 93" stroke="#36180a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-          </svg>
-        </div>
-      </section>
-
-      <aside class="missions-box">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <b style="font-size:1.05rem;">🎯 Миссии дня</b>
-          <span style="font-size:0.78rem; color:var(--muted); font-weight:700;" id="dailyStatsLabel">Заданий: 0</span>
-        </div>
-
-        <div class="mission-row">
-          <div class="mission-top">
-            <span>Пройди 2 полных модуля</span>
-            <span id="mModReward" class="reward-tag">+20 💎</span>
-          </div>
-          <div class="mission-bar"><div id="mModBar" class="mission-fill"></div></div>
-        </div>
-
-        <div class="mission-row">
-          <div class="mission-top">
-            <span>Выполни 15 заданий без ошибок</span>
-            <span id="mTaskReward" class="reward-tag">+25 💎</span>
-          </div>
-          <div class="mission-bar"><div id="mTaskBar" class="mission-fill"></div></div>
-        </div>
-
-        <div class="mission-row">
-          <div class="mission-top">
-            <span>Выучи 20 слов за сегодня</span>
-            <span id="mWordReward" class="reward-tag">+30 💎</span>
-          </div>
-          <div class="mission-bar"><div id="mWordBar" class="mission-fill"></div></div>
-        </div>
-      </aside>
+  <div class="container">
+    <!-- Главный баннер -->
+    <div class="hero-banner no-print">
+      <div>
+        <div class="hero-kicker">УЧЕБНИКИ · 2–11 КЛАССЫ</div>
+        <h1>Учи английские слова с Мишкой</h1>
+        <p style="font-size:0.92rem; opacity:0.92;">Выбери класс, отметь нужные слова или загрузи свой список и запусти тренировку.</p>
+        <button class="cta-btn" onclick="startLessonMode('quiz')">⚡ Тренировка дня</button>
+      </div>
+      <div class="mascot-box">🐻</div>
     </div>
-    <!-- Экран 1: Выбор учебника (Spotlight 2–11 классы) -->
-    <section id="booksSection">
-      <h2 class="section-title">Выбери учебник</h2>
-      <div id="booksGrid" class="books-grid"></div>
-    </section>
 
-    <!-- Экран 2: Модули и уроки выбранного учебника (как в MyLexi) -->
-    <section id="bookDetailsSection" class="card hidden">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem; margin-bottom:1rem; padding-bottom:0.85rem; border-bottom:1px solid var(--border);">
-        <button class="btn btn-outline" onclick="showAllBooks()">← Все учебники</button>
-        <span id="bookProgressBadge" style="font-weight:700; color:var(--primary); font-size:0.9rem;">Выбери урок</span>
-      </div>
-      <h2 id="selectedBookTitle" style="font-size:1.45rem; font-weight:800; margin-bottom:1rem;">2 класс · Spotlight 2</h2>
-      <div id="modulesListContainer"></div>
-    </section>
-
-    <!-- Экран 3: Активный тренажёр выбранного урока (5 режимов) -->
-    <section id="trainerSection" class="card hidden">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem; margin-bottom:1rem; padding-bottom:0.85rem; border-bottom:1px solid var(--border);">
-        <button class="btn btn-outline" onclick="exitTrainerToBook()">← К модулям учебника</button>
-        <div style="display:flex; align-items:center; gap:0.6rem;">
-          <span id="trainerLessonName" style="font-weight:800; color:var(--primary);">Lesson 1</span>
-          <span id="trainerStepCount" style="font-size:0.85rem; color:var(--muted); font-weight:700;">1 / 5</span>
-        </div>
+    <!-- Шаг 1: Выбор учебника, модуля и слов -->
+    <div class="card no-print" id="setupSection">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem;">
+        <div class="section-title" style="margin:0;">1. Выбери класс и урок</div>
+        <button class="btn btn-outline" onclick="openCustomModal()">➕ Добавить свой урок</button>
       </div>
 
-      <!-- Режим 1: Заучивание (Карточки) -->
-      <div id="mode-cards" class="hidden">
-        <div style="display:flex; justify-content:flex-end;">
-          <button class="btn btn-outline" style="padding:0.4rem 0.85rem; font-size:0.85rem;" onclick="speakCurrent()">🔊 Озвучить</button>
-        </div>
-        <div class="flashcard" onclick="flipFlashcard()">
-          <div id="fcMainWord" style="font-size:2rem; font-weight:800; color:var(--primary);">Hello</div>
-          <div id="fcSubHint" style="color:var(--muted); margin-top:0.4rem;">Нажми на карточку, чтобы увидеть перевод</div>
-        </div>
-        <div style="display:flex; gap:0.65rem; justify-content:center; flex-wrap:wrap;">
-          <button class="btn btn-success" onclick="completeTrainerStep(true)">✓ Запомнил, дальше →</button>
-        </div>
+      <div class="grades-grid" id="gradesGrid"></div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem; margin-top:0.9rem;">
+        <select id="moduleSelect" onchange="onModuleChange()"></select>
+        <select id="lessonSelect" onchange="onLessonChange()"></select>
       </div>
 
-      <!-- Режим 2: Тест (Выбор перевода) -->
-      <div id="mode-quiz" class="hidden">
-        <div style="text-align:center; color:var(--muted); font-size:0.9rem;">Выбери правильный перевод слова:</div>
-        <div id="quizTargetWord" style="font-size:1.75rem; font-weight:800; text-align:center; margin:0.6rem 0;">Hello</div>
-        <div id="quizOptionsBox" class="quiz-grid"></div>
-      </div>
-
-      <!-- Режим 3: Письмо (Собери слово) -->
-      <div id="mode-spell" class="hidden" style="text-align:center;">
-        <div style="color:var(--muted); font-size:0.9rem;">Напиши перевод этого слова по-английски:</div>
-        <div id="spellRuWord" style="font-size:1.65rem; font-weight:800; margin:0.6rem 0;">Привет</div>
-        <input type="text" id="spellUserInput" placeholder="Введи слово..." autocomplete="off" style="width:100%; max-width:360px; padding:0.8rem; font-size:1.15rem; font-weight:700; text-align:center; border-radius:0.85rem; border:2px solid var(--border); background:var(--bg); color:var(--text); margin-bottom:0.6rem;">
-        <div id="spellFeedback" style="font-weight:700; min-height:1.5rem; margin-bottom:0.75rem;"></div>
-        <div style="display:flex; gap:0.55rem; justify-content:center; flex-wrap:wrap;">
-          <button class="btn btn-outline" onclick="showSpellHint()">💡 Подсказка</button>
-          <button class="btn btn-success" onclick="verifySpellAnswer()">Проверить</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-top:0.9rem;">
+        <b>Слова урока (<span id="selectedCount">0</span> выбрано · ошибок: <span id="errorCount">0</span>):</b>
+        <div class="word-controls">
+          <button class="btn btn-outline" onclick="selectAllWords(true)">Все</button>
+          <button class="btn btn-outline" onclick="selectAllWords(false)">Снять</button>
+          <button class="btn btn-outline" onclick="selectErrorWords()">С ошибками</button>
+          <button class="btn btn-outline" onclick="prepareWorksheet()">🖨️ Лист A4</button>
         </div>
       </div>
+      <div class="word-list" id="wordList"></div>
+    </div>
 
-      <!-- Режим 4: Аудирование (На слух) -->
-      <div id="mode-listen" class="hidden">
-        <div style="text-align:center; margin:0.8rem 0 1.1rem;">
-          <button class="btn" style="font-size:1.05rem; padding:0.8rem 1.6rem;" onclick="speakCurrent()">🔊 Прослушать слово ещё раз</button>
-        </div>
-        <div id="listenOptionsBox" class="quiz-grid"></div>
-      </div>
-
-      <!-- Режим 5: Спринт (Правда или Ложь на время) -->
-      <div id="mode-sprint" class="hidden" style="text-align:center;">
-        <div style="font-weight:800; color:var(--danger); margin-bottom:0.5rem;">⏱ Осталось: <span id="sprintTimer">30</span> сек.</div>
-        <div style="background:var(--accent-bg); border:2px solid var(--accent-border); border-radius:1rem; padding:1.35rem; margin-bottom:1rem;">
-          <div id="sprintEnWord" style="font-size:1.7rem; font-weight:800; color:var(--primary);">Hello</div>
-          <div style="margin:0.35rem 0; color:var(--muted);">это переводится как</div>
-          <div id="sprintRuGuess" style="font-size:1.45rem; font-weight:700;">Привет</div>
-        </div>
-        <div style="display:flex; gap:0.8rem; justify-content:center;">
-          <button class="btn" style="background:var(--danger); flex:1; max-width:160px;" onclick="answerSprint(false)">✕ Неверно</button>
-          <button class="btn btn-success" style="flex:1; max-width:160px;" onclick="answerSprint(true)">✓ Верно</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Всплывающее окно выбора режима урока (как в MyLexi) -->
-  <div id="lessonModeModal" class="overlay hidden" onclick="if(event.target===this) closeModeModal()">
-    <div class="modal-card">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div>
-          <div style="font-size:0.75rem; font-weight:800; color:var(--primary); text-transform:uppercase;">Выбери способ изучения</div>
-          <h3 id="modalLessonTitle" style="font-size:1.25rem; font-weight:800;">Lesson 1 · Hello!</h3>
-        </div>
-        <button class="btn btn-outline" style="padding:0.3rem 0.65rem;" onclick="closeModeModal()">✕</button>
-      </div>
-      <div id="modalWordsPreview" style="font-size:0.84rem; color:var(--muted); background:var(--bg); padding:0.65rem 0.85rem; border-radius:0.8rem;"></div>
-
+    <!-- Шаг 2: Выбор режима тренировки -->
+    <div class="card no-print" id="modesSection">
+      <div class="section-title">2. Как потренируемся?</div>
       <div class="mode-grid">
         <button class="mode-btn" onclick="startLessonMode('cards')">
           <b>🃏 Заучивание</b>
@@ -447,19 +273,63 @@
           <b>🎯 Тест</b>
           <span style="font-size:0.78rem; color:var(--muted);">Выбор перевода из 4</span>
         </button>
-        <button class="mode-btn" onclick="startLessonMode('spell')">
-          <b>✍️ Письмо</b>
-          <span style="font-size:0.78rem; color:var(--muted);">Напиши слово сам</span>
+        <button class="mode-btn" onclick="startLessonMode('tf')">
+          <b>⚖️ Верно / Неверно</b>
+          <span style="font-size:0.78rem; color:var(--muted);">Проверь значение слова</span>
         </button>
         <button class="mode-btn" onclick="startLessonMode('listen')">
           <b>🎧 Аудирование</b>
           <span style="font-size:0.78rem; color:var(--muted);">Угадай слово на слух</span>
         </button>
-        <button class="mode-btn" style="grid-column:span 2;" onclick="startLessonMode('sprint')">
+        <button class="mode-btn" onclick="startLessonMode('builder')">
+          <b>🧩 Конструктор слов</b>
+          <span style="font-size:0.78rem; color:var(--muted);">Собери слово из букв</span>
+        </button>
+        <button class="mode-btn" onclick="startLessonMode('spell')">
+          <b>✍️ Письмо</b>
+          <span style="font-size:0.78rem; color:var(--muted);">Напиши слово сам</span>
+        </button>
+        <button class="mode-btn" onclick="startLessonMode('match')">
+          <b>🔗 Найди пару</b>
+          <span style="font-size:0.78rem; color:var(--muted);">Соедини слово и перевод</span>
+        </button>
+        <button class="mode-btn" onclick="startLessonMode('sprint')">
           <b>⚡ Спринт (30 секунд)</b>
-          <span style="font-size:0.78rem; color:var(--muted);">Быстрая проверка: верно или неверно</span>
+          <span style="font-size:0.78rem; color:var(--muted);">Быстрая проверка на время</span>
         </button>
       </div>
+    </div>
+
+    <!-- Экран тренировки -->
+    <div class="card hidden no-print" id="gameSection">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <button class="btn btn-outline" onclick="exitGame()">← К уроку</button>
+        <b id="gameProgress">1 / 5</b>
+        <span id="sprintTimer" class="badge-pill hidden">⏱ 30с</span>
+      </div>
+      <div class="game-box" id="gameContent"></div>
+    </div>
+
+    <!-- Лист для печати A4 -->
+    <div class="card hidden" id="printSection">
+      <div class="no-print" style="display:flex; justify-content:space-between; margin-bottom:1rem;">
+        <button class="btn btn-outline" onclick="closePrint()">← Назад</button>
+        <button class="btn" onclick="window.print()">🖨️ Распечатать / PDF</button>
+      </div>
+      <div id="printBody"></div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Добавление своего списка слов -->
+  <div id="customModal" class="overlay hidden">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <b>➕ Добавить свой урок</b>
+        <button class="btn btn-outline" onclick="closeCustomModal()">✕</button>
+      </div>
+      <input type="text" id="customLessonName" placeholder="Название урока (например: Мои слова 1)">
+      <textarea id="customWordsInput" rows="6" placeholder="Вставь слова построчно в формате:&#10;Apple - Яблоко&#10;Book - Книга&#10;Friend - Друг"></textarea>
+      <button class="btn" onclick="saveCustomLesson()">Сохранить в выбранный класс</button>
     </div>
   </div>
 
@@ -514,7 +384,6 @@
         <b>🔠 Размер шрифта</b>
         <b id="fontValLabel" style="color:var(--primary);">100%</b>
       </div>
-      </div>
       <input type="range" id="fontRangeSlider" min="13" max="20" value="16" style="width:100%; margin-top:0.4rem; accent-color:var(--primary); cursor:pointer;" oninput="changeFontSize(this.value)">
     </div>
 
@@ -533,315 +402,397 @@
     const themesCatalog = {
       light: [
         { id: 'main', name: 'Основная', price: 0 },
-        { id: '', name: 'Синяя', price: 0 },
+        { id: 'blue', name: 'Синяя', price: 0 },
         { id: 'pink', name: 'Розовая', price: 0 },
         { id: 'lavender', name: 'Лаванда', price: 0 },
         { id: 'gold', name: '👑 Золотой Люкс', price: 20 },
         { id: 'emerald', name: '🌿 Изумруд', price: 30 }
       ],
       dark: [
-        { id: '', name: 'Ночной синий', price: 0 },
+        { id: 'night', name: 'Ночной синий', price: 0 },
         { id: 'cyberpunk', name: '⚡ Киберпанк', price: 25 },
         { id: 'amethyst', name: '🔮 Аметист', price: 35 }
       ]
     };
 
-    const spotlightBooks = [
-      { grade: 2, wordsCount: "274 слова", bg: "linear-gradient(135deg, #bae6fd, #e0f2fe)", modules: [
-        { id: "s2_m0", title: "Starter Module · Let's Go!", lessons: [
-          { id: "s2_0_1", name: "Lesson 1 · Hello!", words: [{en:"Hello",ru:"Привет"},{en:"Goodbye",ru:"Пока"},{en:"Name",ru:"Имя"},{en:"Friend",ru:"Друг"},{en:"Nice",ru:"Приятный"}] },
-          { id: "s2_0_2", name: "Lesson 2 · My Family", words: [{en:"Mummy",ru:"Мамочка"},{en:"Daddy",ru:"Папочка"},{en:"Sister",ru:"Сестра"},{en:"Brother",ru:"Брат"},{en:"Grandma",ru:"Бабушка"}] },
-          { id: "s2_0_3", name: "Lesson 3 · Colours", words: [{en:"Red",ru:"Красный"},{en:"Blue",ru:"Синий"},{en:"Green",ru:"Зелёный"},{en:"Yellow",ru:"Жёлтый"},{en:"White",ru:"Белый"}] }
+    const defaultBooksData = {
+      2: [
+        { title: "Starter Module · Let's Go!", lessons: [
+          { name: "Lesson 1 · Hello!", words: [{en:"Hello",ru:"Привет"},{en:"Goodbye",ru:"Пока"},{en:"Name",ru:"Имя"},{en:"Friend",ru:"Друг"},{en:"Nice",ru:"Приятный"}] },
+          { name: "Lesson 2 · My Family", words: [{en:"Mummy",ru:"Мамочка"},{en:"Daddy",ru:"Папочка"},{en:"Sister",ru:"Сестра"},{en:"Brother",ru:"Брат"},{en:"Grandma",ru:"Бабушка"}] },
+          { name: "Lesson 3 · Colours", words: [{en:"Red",ru:"Красный"},{en:"Blue",ru:"Синий"},{en:"Green",ru:"Зелёный"},{en:"Yellow",ru:"Жёлтый"},{en:"White",ru:"Белый"}] }
         ]},
-        { id: "s2_m1", title: "Module 1 · My Home!", lessons: [
-          { id: "s2_1_1", name: "Lesson 1a · My House", words: [{en:"House",ru:"Дом"},{en:"Tree house",ru:"Домик на дереве"},{en:"Chair",ru:"Стул"},{en:"Table",ru:"Стол"},{en:"Bed",ru:"Кровать"}] },
-          { id: "s2_1_2", name: "Lesson 2a · Where's Chuckles?", words: [{en:"Kitchen",ru:"Кухня"},{en:"Bedroom",ru:"Спальня"},{en:"Garden",ru:"Сад"},{en:"Bathroom",ru:"Ванная"},{en:"Living room",ru:"Гостиная"}] }
+        { title: "Module 1 · My Home!", lessons: [
+          { name: "Lesson 1a · My House", words: [{en:"House",ru:"Дом"},{en:"Tree house",ru:"Домик на дереве"},{en:"Chair",ru:"Стул"},{en:"Table",ru:"Стол"},{en:"Bed",ru:"Кровать"}] },
+          { name: "Lesson 2a · Rooms", words: [{en:"Kitchen",ru:"Кухня"},{en:"Bedroom",ru:"Спальня"},{en:"Garden",ru:"Сад"},{en:"Bathroom",ru:"Ванная"},{en:"Living room",ru:"Гостиная"}] }
         ]},
-        { id: "s2_m2", title: "Module 2 · My Birthday!", lessons: [
-          { id: "s2_2_1", name: "Lesson 4a · Yummy Chocolate!", words: [{en:"Apple",ru:"Яблоко"},{en:"Banana",ru:"Банан"},{en:"Chocolate",ru:"Шоколад"},{en:"Cake",ru:"Торт"},{en:"Milk",ru:"Молоко"}] },
-          { id: "s2_2_2", name: "Lesson 5a · My Favourite Food", words: [{en:"Pizza",ru:"Пицца"},{en:"Juice",ru:"Сок"},{en:"Ice cream",ru:"Мороженое"},{en:"Chips",ru:"Картофель фри"},{en:"Sandwich",ru:"Бутерброд"}] }
+        { title: "Module 2 · My Birthday!", lessons: [
+          { name: "Lesson 4a · Yummy Chocolate!", words: [{en:"Apple",ru:"Яблоко"},{en:"Banana",ru:"Банан"},{en:"Chocolate",ru:"Шоколад"},{en:"Cake",ru:"Торт"},{en:"Milk",ru:"Молоко"}] },
+          { name: "Lesson 5a · Favourite Food", words: [{en:"Pizza",ru:"Пицца"},{en:"Juice",ru:"Сок"},{en:"Ice cream",ru:"Мороженое"},{en:"Chips",ru:"Картофель фри"},{en:"Sandwich",ru:"Бутерброд"}] }
         ]}
-      ]},
-      { grade: 3, wordsCount: "436 слов", bg: "linear-gradient(135deg, #c7d2fe, #e0e7ff)", modules: [
-        { id: "s3_m1", title: "Module 1 · School Days!", lessons: [
-          { id: "s3_1_1", name: "Unit 1a · School Again!", words: [{en:"School",ru:"Школа"},{en:"Pen",ru:"Ручка"},{en:"Pencil",ru:"Карандаш"},{en:"Rubber",ru:"Ластик"},{en:"Ruler",ru:"Линейка"}] },
-          { id: "s3_1_2", name: "Unit 2a · School Subjects", words: [{en:"English",ru:"Английский"},{en:"Maths",ru:"Математика"},{en:"History",ru:"История"},{en:"Art",ru:"ИЗО"},{en:"Science",ru:"Наука"}] }
+      ],
+      3: [
+        { title: "Module 1 · School Days!", lessons: [
+          { name: "Unit 1a · School Again!", words: [{en:"School",ru:"Школа"},{en:"Pen",ru:"Ручка"},{en:"Pencil",ru:"Карандаш"},{en:"Rubber",ru:"Ластик"},{en:"Ruler",ru:"Линейка"}] },
+          { name: "Unit 2a · School Subjects", words: [{en:"English",ru:"Английский"},{en:"Maths",ru:"Математика"},{en:"History",ru:"История"},{en:"Art",ru:"ИЗО"},{en:"Science",ru:"Наука"}] }
         ]},
-        { id: "s3_m2", title: "Module 2 · Family Moments!", lessons: [
-          { id: "s3_2_1", name: "Unit 3a · Family Tree", words: [{en:"Mother",ru:"Мама"},{en:"Father",ru:"Папа"},{en:"Grandmother",ru:"Бабушка"},{en:"Grandfather",ru:"Дедушка"},{en:"Family",ru:"Семья"}] }
+        { title: "Module 2 · Family Moments!", lessons: [
+          { name: "Unit 3a · Family Tree", words: [{en:"Mother",ru:"Мама"},{en:"Father",ru:"Папа"},{en:"Grandmother",ru:"Бабушка"},{en:"Grandfather",ru:"Дедушка"},{en:"Family",ru:"Семья"}] }
         ]}
-      ]},
-      { grade: 4, wordsCount: "384 слова", bg: "linear-gradient(135deg, #fed7aa, #ffedd5)", modules: [
-        { id: "s4_m1", title: "Module 1 · Family & Friends!", lessons: [
-          { id: "s4_1_1", name: "Unit 1a · One Big Happy Family", words: [{en:"Tall",ru:"Высокий"},{en:"Short",ru:"Невысокий"},{en:"Slim",ru:"Стройный"},{en:"Fair hair",ru:"Светлые волосы"},{en:"Dark hair",ru:"Тёмные волосы"}] },
-          { id: "s4_1_2", name: "Unit 2a · My Best Friend", words: [{en:"Kind",ru:"Добрый"},{en:"Friendly",ru:"Дружелюбный"},{en:"Clever",ru:"Умный"},{en:"Funny",ru:"Смешной"},{en:"Helpful",ru:"Отзывчивый"}] }
+      ],
+      4: [
+        { title: "Module 1 · Family & Friends!", lessons: [
+          { name: "Unit 1a · One Big Happy Family", words: [{en:"Tall",ru:"Высокий"},{en:"Short",ru:"Невысокий"},{en:"Slim",ru:"Стройный"},{en:"Fair hair",ru:"Светлые волосы"},{en:"Dark hair",ru:"Тёмные волосы"}] },
+          { name: "Unit 2a · My Best Friend", words: [{en:"Kind",ru:"Добрый"},{en:"Friendly",ru:"Дружелюбный"},{en:"Clever",ru:"Умный"},{en:"Funny",ru:"Смешной"},{en:"Helpful",ru:"Отзывчивый"}] }
         ]},
-        { id: "s4_m2", title: "Module 2 · A Working Day!", lessons: [
-          { id: "s4_2_1", name: "Unit 3a · Professions", words: [{en:"Baker",ru:"Пекарь"},{en:"Mechanic",ru:"Механик"},{en:"Postman",ru:"Почтальон"},{en:"Waiter",ru:"Официант"},{en:"Nurse",ru:"Медсестра"}] }
+        { title: "Module 2 · A Working Day!", lessons: [
+          { name: "Unit 3a · Professions", words: [{en:"Baker",ru:"Пекарь"},{en:"Greengrocer",ru:"Продавец овощей"},{en:"Mechanic",ru:"Механик"},{en:"Postman",ru:"Почтальон"},{en:"Waiter",ru:"Официант"}] }
         ]}
-      ]},
-      { grade: 5, wordsCount: "1507 слов", bg: "linear-gradient(135deg, #fecdd3, #ffe4e6)", modules: [
-        { id: "s5_m1", title: "Module 1 · School Days", lessons: [
-          { id: "s5_1_1", name: "1a · School!", words: [{en:"Subject",ru:"Предмет"},{en:"Timetable",ru:"Расписание"},{en:"Break",ru:"Перемена"},{en:"Classroom",ru:"Класс"},{en:"Dictionary",ru:"Словарь"}] },
-          { id: "s5_1_2", name: "2a · Countries", words: [{en:"Country",ru:"Страна"},{en:"Nationality",ru:"Национальность"},{en:"Capital",ru:"Столица"},{en:"Language",ru:"Язык"},{en:"Flag",ru:"Флаг"}] }
+      ],
+      5: [
+        { title: "Module 1 · School Days", lessons: [
+          { name: "Unit 1a · School", words: [{en:"Timetable",ru:"Расписание"},{en:"Subject",ru:"Предмет"},{en:"Break",ru:"Перемена"},{en:"Secondary school",ru:"Средняя школа"},{en:"Dictionary",ru:"Словарь"}] }
         ]}
-      ]},
-      { grade: 6, wordsCount: "1148 слов", bg: "linear-gradient(135deg, #a7f3d0, #d1fae5)", modules: [
-        { id: "s6_m1", title: "Module 1 · Who's Who?", lessons: [
-          { id: "s6_1_1", name: "1a · Family Members", words: [{en:"Relative",ru:"Родственник"},{en:"Twins",ru:"Близнецы"},{en:"Nephew",ru:"Племянник"},{en:"Niece",ru:"Племянница"},{en:"Cousin",ru:"Двоюродный брат"}] }
+      ],
+      6: [
+        { title: "Module 1 · Who's who?", lessons: [
+          { name: "Unit 1a · Family Members", words: [{en:"Twins",ru:"Близнецы"},{en:"Nephew",ru:"Племянник"},{en:"Niece",ru:"Племянница"},{en:"Straight",ru:"Прямые"},{en:"Wavy",ru:"Волнистые"}] }
         ]}
-      ]},
-      { grade: 7, wordsCount: "1222 слова", bg: "linear-gradient(135deg, #fde68a, #fef3c7)", modules: [
-        { id: "s7_m1", title: "Module 1 · Lifestyles", lessons: [
-          { id: "s7_1_1", name: "1a · City & Country", words: [{en:"Lifestyle",ru:"Образ жизни"},{en:"Peaceful",ru:"Спокойный"},{en:"Crowded",ru:"Многолюдный"},{en:"Convenient",ru:"Удобный"},{en:"Traffic",ru:"Движение"}] }
+      ],
+      7: [
+        { title: "Module 1 · Lifestyles", lessons: [
+          { name: "Unit 1a · City & Country", words: [{en:"Peaceful",ru:"Спокойный"},{en:"Crowded",ru:"Многолюдный"},{en:"Convenient",ru:"Удобный"},{en:"Pollution",ru:"Загрязнение"},{en:"Traffic",ru:"Движение транспорта"}] }
         ]}
-      ]},
-      { grade: 8, wordsCount: "2261 слово", bg: "linear-gradient(135deg, #ddd6fe, #ede9fe)", modules: [
-        { id: "s8_m1", title: "Module 1 · Socialising", lessons: [
-          { id: "s8_1_1", name: "1a · Breaking the Ice", words: [{en:"Confidence",ru:"Уверенность"},{en:"Sociable",ru:"Общительный"},{en:"Patient",ru:"Терпеливый"},{en:"Generous",ru:"Щедрый"},{en:"Stubborn",ru:"Упрямый"}] }
+      ],
+      8: [
+        { title: "Module 1 · Socialising", lessons: [
+          { name: "Unit 1a · Character", words: [{en:"Optimistic",ru:"Оптимистичный"},{en:"Sensitive",ru:"Чувствительный"},{en:"Stubborn",ru:"Упрямый"},{en:"Reliable",ru:"Надёжный"},{en:"Patient",ru:"Терпеливый"}] }
         ]}
-      ]},
-      { grade: 9, wordsCount: "2199 слов", bg: "linear-gradient(135deg, #99f6e4, #ccfbf1)", modules: [
-        { id: "s9_m1", title: "Module 1 · Celebrations", lessons: [
-          { id: "s9_1_1", name: "1a · Festivals", words: [{en:"Celebration",ru:"Празднование"},{en:"Tradition",ru:"Традиция"},{en:"Fireworks",ru:"Фейерверк"},{en:"Superstition",ru:"Суеверие"},{en:"Contest",ru:"Конкурс"}] }
+      ],
+      9: [
+        { title: "Module 1 · Celebrations", lessons: [
+          { name: "Unit 1a · Festivals", words: [{en:"Superstition",ru:"Суеверие"},{en:"Fireworks",ru:"Фейерверк"},{en:"Parade",ru:"Парад"},{en:"Tradition",ru:"Традиция"},{en:"Annual",ru:"Ежегодный"}] }
         ]}
-      ]},
-      { grade: 10, wordsCount: "2280 слов", bg: "linear-gradient(135deg, #bae6fd, #cffafe)", modules: [
-        { id: "s10_m1", title: "Module 1 · Strong Ties", lessons: [
-          { id: "s10_1_1", name: "1a · Relationships", words: [{en:"Supportive",ru:"Поддерживающий"},{en:"Loyal",ru:"Верный"},{en:"Selfish",ru:"Эгоистичный"},{en:"Compromise",ru:"Компромисс"},{en:"Trust",ru:"Доверие"}] }
+      ],
+      10: [
+        { title: "Module 1 · Strong Ties", lessons: [
+          { name: "Unit 1a · Relationships", words: [{en:"Supportive",ru:"Поддерживающий"},{en:"Selfish",ru:"Эгоистичный"},{en:"Trustworthy",ru:"Заслуживающий доверия"},{en:"Loyal",ru:"Верный"},{en:"Moody",ru:"Угрюмый"}] }
         ]}
-      ]},
-      { grade: 11, wordsCount: "2450 слов", bg: "linear-gradient(135deg, #fbcfe8, #fae8ff)", modules: [
-        { id: "s11_m1", title: "Module 1 · Relationships", lessons: [
-          { id: "s11_1_1", name: "1a · Generations", words: [{en:"Generation",ru:"Поколение"},{en:"Ancestor",ru:"Предок"},{en:"Heritage",ru:"Наследие"},{en:"Responsibility",ru:"Ответственность"},{en:"Harmony",ru:"Гармония"}] }
+      ],
+      11: [
+        { title: "Module 1 · Relationships & Exam Prep", lessons: [
+          { name: "Unit 1a · Generation Gap", words: [{en:"Ancestor",ru:"Предок"},{en:"Descendant",ru:"Потомок"},{en:"Upbringing",ru:"Воспитание"},{en:"Reconcile",ru:"Помириться"},{en:"Heritage",ru:"Наследие"}] }
         ]}
-      ]}
-    ];
+      ]
+    };
 
-    let gems = Number(localStorage.getItem('eb_gems')) || 0;
-    let completedLessons = JSON.parse(localStorage.getItem('eb_done_lessons')) || [];
-    let completedModules = JSON.parse(localStorage.getItem('eb_done_modules')) || [];
-    let unlockedThemes = JSON.parse(localStorage.getItem('eb_unlocked_themes')) || ['main', '', 'pink', 'lavender'];
-    let dailyTasksDone = Number(localStorage.getItem('eb_daily_tasks')) || 0;
-    let dailyWordsDone = Number(localStorage.getItem('eb_daily_words')) || 0;
-    let dailyModulesDone = Number(localStorage.getItem('eb_daily_mods')) || 0;
+    let state = JSON.parse(localStorage.getItem('englibears_full') || 'null') || {
+      gems: 30, xp: 0, streak: 1, lastVisit: new Date().toDateString(),
+      unlockedThemes: ['main', 'blue', 'pink', 'lavender', 'night'],
+      lightTheme: 'blue', darkTheme: 'night', isDark: false,
+      errors: {}, customLessons: {}
+    };
 
-    let currentBookGrade = 2;
-    let pendingLesson = null;
-    let pendingModuleId = null;
-    let activeWords = [];
-    let activeMode = 'cards';
-    let stepIndex = 0;
-    let cardFlipped = false;
-    let sprintTimerId = null;
-    let sprintSeconds = 30;
-    let sprintIsMatch = true;
+    let currentGrade = 2, currentWords = [], selectedIndices = new Set();
+    let sessionWords = [], qIdx = 0, currentMode = '', timerId = null, timeLeft = 30;
+    let matchSelected = null, matchedPairs = 0, snowTimer = null;
 
-    function speakText(txt) {
-      if ('speechSynthesis' in window) {
-        speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(txt);
-        u.lang = 'en-US';
-        speechSynthesis.speak(u);
-      }
+    function getBooksForGrade(g) {
+      const base = [...(defaultBooksData[g] || [])];
+      const custom = state.customLessons[g] || [];
+      if (custom.length) base.push({ title: "⭐ Мои добавленные уроки", lessons: custom });
+      return base;
     }
 
-    function updateTopStats() {
-      document.getElementById('gemCount').textContent = gems;
-      const lvl = Math.floor(completedModules.length / 2) + 1;
-      const modProgress = completedModules.length % 2;
-      document.getElementById('levelBadge').textContent = `⭐ LVL ${lvl} (${modProgress}/2 мод.)`;
-
-      document.getElementById('dailyStatsLabel').textContent = `Заданий: ${dailyTasksDone}`;
-      document.getElementById('mModBar').style.width = Math.min(100, (dailyModulesDone / 2) * 100) + '%';
-      if (dailyModulesDone >= 2) { document.getElementById('mModReward').textContent = '✓ +20 💎'; document.getElementById('mModReward').classList.add('done'); }
-
-      document.getElementById('mTaskBar').style.width = Math.min(100, (dailyTasksDone / 15) * 100) + '%';
-      if (dailyTasksDone >= 15) { document.getElementById('mTaskReward').textContent = '✓ +25 💎'; document.getElementById('mTaskReward').classList.add('done'); }
-
-      document.getElementById('mWordBar').style.width = Math.min(100, (dailyWordsDone / 20) * 100) + '%';
-      if (dailyWordsDone >= 20) { document.getElementById('mWordReward').textContent = '✓ +30 💎'; document.getElementById('mWordReward').classList.add('done'); }
+    function saveState() {
+      localStorage.setItem('englibears_full', JSON.stringify(state));
+      document.getElementById('gemCount').textContent = state.gems;
+      document.getElementById('streakCount').textContent = state.streak;
+      document.getElementById('lvlBadge').textContent = 'Ур. ' + (Math.floor(state.xp / 50) + 1);
     }
 
-    function awardGems(amount) {
-      gems += amount;
-      localStorage.setItem('eb_gems', gems);
-      updateTopStats();
-      renderThemeSwatches();
+    function speak(text) {
+      if (!('speechSynthesis' in window)) return;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      speechSynthesis.speak(u);
     }
 
-    function renderAllBooks() {
-      const grid = document.getElementById('booksGrid');
+    function initGrades() {
+      const grid = document.getElementById('gradesGrid');
       grid.innerHTML = '';
-      spotlightBooks.forEach(book => {
-        const card = document.createElement('button');
-        card.className = 'book-card';
-        card.style.background = book.bg;
-        card.onclick = () => openBookModules(book.grade);
-        card.innerHTML = `
-          <div>
-            <h3>${book.grade} класс</h3>
-            <div style="font-size:0.85rem; opacity:0.8;">${book.wordsCount}</div>
-            <span class="book-badge">Открыть модули →</span>
-          </div>
-          <div style="font-size:2.5rem;">🧸</div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function showAllBooks() {
-      clearInterval(sprintTimerId);
-      document.getElementById('bookDetailsSection').classList.add('hidden');
-      document.getElementById('trainerSection').classList.add('hidden');
-      document.getElementById('booksSection').classList.remove('hidden');
-    }
-
-    function openBookModules(grade) {
-      currentBookGrade = grade;
-      const book = spotlightBooks.find(b => b.grade === grade);
-      if (!book) return;
-
-      document.getElementById('booksSection').classList.add('hidden');
-      document.getElementById('trainerSection').classList.add('hidden');
-      document.getElementById('bookDetailsSection').classList.remove('hidden');
-      document.getElementById('selectedBookTitle').textContent = `${grade} класс · Spotlight ${grade}`;
-
-      const box = document.getElementById('modulesListContainer');
-      box.innerHTML = '';
-      book.modules.forEach(mod => {
-        const isModDone = completedModules.includes(mod.id);
-        const modDiv = document.createElement('div');
-        modDiv.className = 'module-block';
-        const lessonsHtml = mod.lessons.map(les => {
-          const isLesDone = completedLessons.includes(les.id);
-          return `
-            <button class="lesson-card ${isLesDone ? 'completed' : ''}" onclick="openLessonModeModal('${mod.id}', '${les.id}')">
-              <b style="font-size:0.92rem; color:var(--primary);">${isLesDone ? '✓ ' : ''}${les.name}</b>
-              <span style="font-size:0.8rem; color:var(--muted);">Слов: ${les.words.length} · Выбрать игру →</span>
-            </button>
-          `;
-        }).join('');
-
-        modDiv.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <b style="font-size:1.05rem;">📖 ${mod.title}</b>
-            <span style="font-size:0.8rem; font-weight:700; color:${isModDone ? 'var(--success)' : 'var(--muted)'};">
-              ${isModDone ? '✓ Модуль пройден' : `${mod.lessons.length} ур.`}
-            </span>
-          </div>
-          <div class="lessons-grid">${lessonsHtml}</div>
-        `;
-        box.appendChild(modDiv);
-      });
-    }
-
-    function openLessonModeModal(modId, lesId) {
-      const book = spotlightBooks.find(b => b.grade === currentBookGrade);
-      const mod = book.modules.find(m => m.id === modId);
-      const les = mod.lessons.find(l => l.id === lesId);
-      pendingModuleId = modId;
-      pendingLesson = les;
-
-      document.getElementById('modalLessonTitle').textContent = les.name;
-      document.getElementById('modalWordsPreview').textContent = 'Слова урока: ' + les.words.map(w => `${w.en} (${w.ru})`).join(', ');
-      document.getElementById('lessonModeModal').classList.remove('hidden');
-    }
-
-    function closeModeModal() {
-      document.getElementById('lessonModeModal').classList.add('hidden');
-    }
-
-    function exitTrainerToBook() {
-      clearInterval(sprintTimerId);
-      openBookModules(currentBookGrade);
-    }
-
-    function startLessonMode(mode) {
-      closeModeModal();
-      if (!pendingLesson) return;
-      activeMode = mode;
-      activeWords = [...pendingLesson.words];
-      stepIndex = 0;
-
-      document.getElementById('bookDetailsSection').classList.add('hidden');
-      document.getElementById('trainerSection').classList.remove('hidden');
-      document.getElementById('trainerLessonName').textContent = pendingLesson.name;
-
-      ['cards', 'quiz', 'spell', 'listen', 'sprint'].forEach(m => {
-        document.getElementById('mode-' + m).classList.toggle('hidden', m !== mode);
-      });
-
-      clearInterval(sprintTimerId);
-      if (mode === 'sprint') {
-        sprintSeconds = 30;
-        document.getElementById('sprintTimer').textContent = sprintSeconds;
-        sprintTimerId = setInterval(() => {
-          sprintSeconds--;
-          document.getElementById('sprintTimer').textContent = sprintSeconds;
-          if (sprintSeconds <= 0) {
-            clearInterval(sprintTimerId);
-            finishLessonSuccess();
-          }
-        }, 1000);
-      }
-      renderTrainerStep();
-    }
-
-    function renderTrainerStep() {
-      if (stepIndex >= activeWords.length) {
-        finishLessonSuccess();
-        return;
-      }
-      const cur = activeWords[stepIndex];
-      document.getElementById('trainerStepCount').textContent = `${stepIndex + 1} / ${activeWords.length}`;
-
-      if (activeMode === 'cards') {
-        cardFlipped = false;
-        document.getElementById('fcMainWord').textContent = cur.en;
-        document.getElementById('fcSubHint').textContent = 'Нажми на карточку, чтобы увидеть перевод';
-      } else if (activeMode === 'quiz') {
-        document.getElementById('quizTargetWord').textContent = cur.en;
-        buildOptions(cur, 'quizOptionsBox');
-      } else if (activeMode === 'spell') {
-        document.getElementById('spellRuWord').textContent = cur.ru;
-        document.getElementById('spellUserInput').value = '';
-        document.getElementById('spellFeedback').textContent = '';
-      } else if (activeMode === 'listen') {
-        speakText(cur.en);
-        buildOptions(cur, 'listenOptionsBox');
-      } else if (activeMode === 'sprint') {
-        sprintIsMatch = Math.random() > 0.45;
-        const randomWord = activeWords[Math.floor(Math.random() * activeWords.length)];
-        document.getElementById('sprintEnWord').textContent = cur.en;
-        document.getElementById('sprintRuGuess').textContent = sprintIsMatch ? cur.ru : randomWord.ru;
-        if (!sprintIsMatch && randomWord.ru === cur.ru) sprintIsMatch = true;
-      }
-    }
-
-    function speakCurrent() {
-      if (activeWords[stepIndex]) speakText(activeWords[stepIndex].en);
-    }
-
-    function flipFlashcard() {
-      const cur = activeWords[stepIndex];
-      cardFlipped = !cardFlipped;
-      document.getElementById('fcMainWord').textContent = cardFlipped ? cur.ru : cur.en;
-      document.getElementById('fcSubHint').textContent = cardFlipped ? 'Перевод (нажми, чтобы вернуть)' : 'Нажми на карточку, чтобы увидеть перевод';
-    }
-
-    function buildOptions(target, containerId) {
-      let opts = [target.ru];
-      const pool = spotlightBooks.flatMap(b => b.modules.flatMap(m => m.lessons.flatMap(l => l.words)));
-      while (opts.length < 4) {
-        const rand = pool[Math.floor(Math.random() * pool.length)].ru;
-        if (!opts.includes(rand)) opts.push(rand);
-      }
-      opts.sort(() => Math.random() - 0.5);
-      const box = document.getElementById(containerId);
-      box.innerHTML = '';
-      opts.forEach(opt => {
+      for (let g = 2; g <= 11; g++) {
         const btn = document.createElement('button');
-        btn.className = 'quiz-opt';
-        btn.textContent = opt;
-        btn.onclick = () => {
+        btn.className = 'grade-btn' + (g === currentGrade ? ' active' : '');
+        btn.textContent = g + ' класс';
+        btn.onclick = () => { currentGrade = g; initGrades(); loadModules(); };
+        grid.appendChild(btn);
+      }
+    }
+
+    function loadModules() {
+      const modSel = document.getElementById('moduleSelect');
+      const mods = getBooksForGrade(currentGrade);
+      modSel.innerHTML = mods.map((m, i) => `<option value="${i}">${m.title}</option>`).join('');
+      onModuleChange();
+    }
+
+    function onModuleChange() {
+      const mIdx = document.getElementById('moduleSelect').value || 0;
+      const mods = getBooksForGrade(currentGrade);
+      const lessons = (mods[mIdx] || { lessons: [] }).lessons;
+      const lesSel = document.getElementById('lessonSelect');
+      lesSel.innerHTML = lessons.map((l, i) => `<option value="${i}">${l.name}</option>`).join('');
+      onLessonChange();
+    }
+
+    function onLessonChange() {
+      const mIdx = document.getElementById('moduleSelect').value || 0;
+      const lIdx = document.getElementById('lessonSelect').value || 0;
+      const mods = getBooksForGrade(currentGrade);
+      currentWords = mods[mIdx].lessons[lIdx].words;
+      selectedIndices = new Set(currentWords.map((_, i) => i));
+      renderWordList();
+    }
+
+    function renderWordList() {
+      const list = document.getElementById('wordList');
+      let errCount = 0;
+      list.innerHTML = currentWords.map((w, i) => {
+        const isErr = !!state.errors[w.en];
+        if (isErr) errCount++;
+        return `
+          <label class="word-item ${isErr ? 'has-error' : ''}">
+            <span>
+              <input type="checkbox" ${selectedIndices.has(i) ? 'checked' : ''} onchange="toggleWord(${i})">
+              <b>${w.en}</b> — ${w.ru}
+            </span>
+            <button type="button" class="btn btn-outline" style="padding:0.2rem 0.5rem;" onclick="event.preventDefault(); speak('${w.en.replace(/'/g, "\\'")}')">🔊</button>
+          </label>`;
+      }).join('');
+      document.getElementById('selectedCount').textContent = selectedIndices.size;
+      document.getElementById('errorCount').textContent = errCount;
+    }
+
+    function toggleWord(i) {
+      if (selectedIndices.has(i)) selectedIndices.delete(i);
+      else selectedIndices.add(i);
+      document.getElementById('selectedCount').textContent = selectedIndices.size;
+    }
+
+    function selectAllWords(flag) {
+      selectedIndices = flag ? new Set(currentWords.map((_, i) => i)) : new Set();
+      renderWordList();
+    }
+
+    function selectErrorWords() {
+    function startLessonMode(mode) {
+      sessionWords = currentWords.filter((_, i) => selectedIndices.has(i));
+      if (sessionWords.length < 2) return alert('Выбери минимум 2 слова для тренировки!');
+      sessionWords = [...sessionWords].sort(() => Math.random() - 0.5);
+      currentMode = mode;
+      qIdx = 0;
+
+      document.getElementById('setupSection').classList.add('hidden');
+      document.getElementById('modesSection').classList.add('hidden');
+      document.getElementById('gameSection').classList.remove('hidden');
+
+      clearInterval(timerId);
+      const timerEl = document.getElementById('sprintTimer');
+      if (mode === 'sprint') {
+        timeLeft = 30;
+        timerEl.classList.remove('hidden');
+        timerEl.textContent = '⏱ 30с';
+        timerId = setInterval(() => {
+          timeLeft--;
+          timerEl.textContent = '⏱ ' + timeLeft + 'с';
+          if (timeLeft <= 0) { clearInterval(timerId); finishGame(); }
+        }, 1000);
+      } else {
+        timerEl.classList.add('hidden');
+      }
+      renderQuestion();
+    }
+
+    function exitGame() {
+      clearInterval(timerId);
+      document.getElementById('gameSection').classList.add('hidden');
+      document.getElementById('setupSection').classList.remove('hidden');
+      document.getElementById('modesSection').classList.remove('hidden');
+      renderWordList();
+    }
+
+    function markResult(wordObj, isCorrect) {
+      if (isCorrect) {
+        state.xp += 10;
+        delete state.errors[wordObj.en];
+      } else {
+        state.errors[wordObj.en] = true;
+      }
+      saveState();
+    }
+
+    function renderQuestion() {
+      if (currentMode !== 'sprint' && qIdx >= sessionWords.length) return finishGame();
+      const w = sessionWords[qIdx % sessionWords.length];
+      document.getElementById('gameProgress').textContent = `${(qIdx % sessionWords.length) + 1} / ${sessionWords.length}`;
+      const box = document.getElementById('gameContent');
+      const safeEn = w.en.replace(/'/g, "\\'");
+
+      if (currentMode === 'cards') {
+        box.innerHTML = `
+          <div class="big-word">${w.en} <button class="btn btn-outline" onclick="speak('${safeEn}')">🔊</button></div>
+          <div id="cardTrans" class="hidden" style="font-size:1.4rem; color:var(--primary); margin-bottom:1rem;">${w.ru}</div>
+          <button class="btn btn-outline" onclick="document.getElementById('cardTrans').classList.remove('hidden')">Показать перевод</button>
+          <div style="margin-top:1rem; display:flex; gap:0.6rem; justify-content:center;">
+            <button class="btn" style="background:var(--danger)" onclick="markResult(sessionWords[${qIdx}], false); qIdx++; renderQuestion();">Не помню</button>
+            <button class="btn" style="background:var(--success)" onclick="markResult(sessionWords[${qIdx}], true); qIdx++; renderQuestion();">Знаю!</button>
+          </div>`;
+        speak(w.en);
+      }
+      else if (currentMode === 'quiz' || currentMode === 'listen') {
+        const pool = [...currentWords].sort(() => Math.random() - 0.5).slice(0, 4);
+        if (!pool.some(x => x.en === w.en)) pool[0] = w;
+        pool.sort(() => Math.random() - 0.5);
+        if (currentMode === 'listen') speak(w.en);
+        box.innerHTML = `
+          <div class="big-word">${currentMode === 'listen' ? '🎧 Нажми чтобы послушать' : w.en}
+            <button class="btn btn-outline" onclick="speak('${safeEn}')">🔊</button>
+          </div>
+          <div class="options-grid">
+            ${pool.map(opt => `<button class="opt-btn" onclick="checkQuiz(this, ${opt.en === w.en})">${opt.ru}</button>`).join('')}
+          </div>`;
+      }
+      else if (currentMode === 'tf' || currentMode === 'sprint') {
+        const isTrue = Math.random() > 0.5;
+        const fake = currentWords[Math.floor(Math.random() * currentWords.length)];
+        const shownRu = isTrue ? w.ru : fake.ru;
+        const actualMatch = shownRu === w.ru;
+        box.innerHTML = `
+          <div class="big-word">${w.en}</div>
+          <div style="font-size:1.3rem; margin-bottom:1rem;">= <b>${shownRu}</b> ?</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkQuiz(this, ${actualMatch === true})">✅ Верно</button>
+            <button class="opt-btn" onclick="checkQuiz(this, ${actualMatch === false})">❌ Неверно</button>
+          </div>`;
+      }
+      else if (currentMode === 'spell') {
+        box.innerHTML = `
+          <div style="color:var(--muted)">Напиши по-английски:</div>
+          <div class="big-word">${w.ru}</div>
+          <input type="text" id="spellInput" placeholder="Введи слово..." autocomplete="off">
+          <div style="margin-top:0.8rem;"><button class="btn" onclick="checkSpell()">Проверить</button></div>`;
+      }
+      else if (currentMode === 'builder') {
+        const letters = w.en.split('').sort(() => Math.random() - 0.5);
+        box.innerHTML = `
+          <div class="big-word">${w.ru}</div>
+          <div id="builtWord" style="min-height:2.4rem; font-size:1.5rem; font-weight:800; letter-spacing:2px; margin-bottom:0.8rem;"></div>
+          <div>${letters.map(ch => `<span class="letter-tile" onclick="pickLetter(this, '${ch.replace(/'/g, "\\'")}')">${ch}</span>`).join('')}</div>
+          <div style="margin-top:1rem;">
+            <button class="btn btn-outline" onclick="renderQuestion()">Сбросить</button>
+            <button class="btn" onclick="checkBuilder()">Проверить</button>
+          </div>`;
+      }
+      else if (currentMode === 'match') {
+        const slice = sessionWords.slice(0, 5);
+        matchedPairs = 0; matchSelected = null;
+        const left = [...slice].sort(() => Math.random() - 0.5);
+        const right = [...slice].sort(() => Math.random() - 0.5);
+        box.innerHTML = `
+          <div style="margin-bottom:0.8rem; font-weight:700;">Соедини слово и перевод:</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem; max-width:520px; margin:0 auto;">
+            <div>${left.map(x => `<button class="opt-btn" style="width:100%; margin-bottom:0.4rem;" onclick="selectMatch(this, 'en', '${x.en.replace(/'/g, "\\'")}', ${slice.length})">${x.en}</button>`).join('')}</div>
+            <div>${right.map(x => `<button class="opt-btn" style="width:100%; margin-bottom:0.4rem;" onclick="selectMatch(this, 'ru', '${x.en.replace(/'/g, "\\'")}', ${slice.length})">${x.ru}</button>`).join('')}</div>
+          </div>`;
+      }
+    }
+
+    function checkQuiz(btn, ok) {
+      const w = sessionWords[qIdx % sessionWords.length];
+      btn.classList.add(ok ? 'correct' : 'wrong');
+      markResult(w, ok);
+      setTimeout(() => { qIdx++; renderQuestion(); }, 450);
+    }
+
+    function checkSpell() {
+      const w = sessionWords[qIdx];
+      const val = document.getElementById('spellInput').value.trim().toLowerCase();
+      const ok = val === w.en.toLowerCase();
+      markResult(w, ok);
+      alert(ok ? '✅ Верно!' : `❌ Ошибка. Правильно: ${w.en}`);
+      qIdx++; renderQuestion();
+    }
+
+    function pickLetter(el, ch) {
+      el.style.visibility = 'hidden';
+      document.getElementById('builtWord').textContent += ch;
+    }
+
+    function checkBuilder() {
+      const w = sessionWords[qIdx];
+      const val = document.getElementById('builtWord').textContent.toLowerCase();
+      const ok = val === w.en.toLowerCase();
+      markResult(w, ok);
+      alert(ok ? '✅ Отлично!' : `❌ Правильно: ${w.en}`);
+      qIdx++; renderQuestion();
+    }
+
+    function selectMatch(btn, side, key, total) {
+      if (btn.disabled) return;
+      if (!matchSelected) {
+        matchSelected = { btn, side, key };
+        btn.style.borderColor = 'var(--primary)';
+      } else {
+        if (matchSelected.side !== side && matchSelected.key === key) {
+          btn.classList.add('correct'); matchSelected.btn.classList.add('correct');
+          btn.disabled = true; matchSelected.btn.disabled = true;
+          matchedPairs++;
+          if (matchedPairs >= total) setTimeout(finishGame, 400);
+        } else {
+          matchSelected.btn.style.borderColor = 'var(--border)';
+        }
+        matchSelected = null;
+      }
+    }
+
+    function finishGame() {
+      clearInterval(timerId);
+      state.gems += 5;
+      saveState();
+      document.getElementById('gameContent').innerHTML = `
+        <div style="font-size:3rem;">🎉🐻</div>
+        <h2>Тренировка завершена!</h2>
+        <p style="margin:0.5rem 0;">Ты заработал <b>+5 💎 кристаллов</b> и опыт!</p>
+        <button class="btn" onclick="exitGame()">Вернуться к уроку</button>`;
+    }
+
+    /* Добавление своих уроков */
+    function openCustomModal() { document.getElementById('customModal').classList.remove('hidden'); }
+    function closeCustomModal() { document.getElementById('customModal').classList.add('hidden'); }
+    function saveCustomLesson() {
+      const name = document.getElementById('customLessonName').value.trim() || 'Мой урок';
+      const raw = document.getElementById('customWordsInput').value.trim();
+      const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+      const parsed = [];
+      lines.forEach(line => {
+        const parts = line.split(/[-—–=:]/);
+        if (parts.length >= 2) {
+          parsed.push({ en: parts[0].trim(), ru: parts.slice(1).join('-').trim() });
+        }
+      });
+      if (parsed.length < 2) return alert('Введи минимум 2 слова в формате: Слово - Перевод');
+      if (!state.customLessons[currentGrade]) state.customLessons[currentGrade] = [];
+      state.customLessons[currentGrade].push({ name, words: parsed });
+      saveState();
+      closeCustomModal();
+      loadModules();
+      alert('✅ Урок сохранён в ' + currentGrade + ' класс!');
+    }
+
+    /* Печатный лист A4 */
+    function prepareWorksheet() {
+      const words = currentWords.filter((_, i) => selectedIndices.has(i));
+      if (!words.length) return alert('Выбери слова для карточки!');
+      document.getElementById('setupSection').classList.add('hidden');

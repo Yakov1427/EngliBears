@@ -739,3 +739,51 @@
       clearTintActive(); btn.classList.add('active');
     }
     function setCursor(cur, btn) {
+      if (cur) { document.documentElement.setAttribute('data-cursor', cur); localStorage.setItem('englibears_cursor', cur); }
+      else { document.documentElement.removeAttribute('data-cursor'); localStorage.removeItem('englibears_cursor'); }
+      if (btn) { btn.parentElement.querySelectorAll('.swatch-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+    }
+    function setFontSize(px) {
+      document.documentElement.style.fontSize = px + 'px';
+      document.getElementById('fontSizeVal').textContent = Math.round((px / 16) * 100) + '%';
+      localStorage.setItem('englibears_fontsize', px);
+    }
+    function toggleAnim() {
+      const on = document.body.classList.toggle('smooth-ui');
+      document.getElementById('animBtn').textContent = on ? 'Включены' : 'Выключены';
+    }
+    function toggleSnow() {
+      const on = document.body.classList.toggle('snow-on');
+      document.getElementById('snowBtn').textContent = on ? 'Включён' : 'Выключен';
+      const layer = document.getElementById('snowLayer');
+      const drift = document.getElementById('snowDrift');
+      if (on) {
+        if (!layer.children.length) {
+          for (let i = 0; i < 35; i++) {
+            const flake = document.createElement('div');
+            flake.className = 'snowflake'; flake.textContent = '❄';
+            flake.style.left = Math.random() * 100 + 'vw';
+            flake.style.fontSize = (10 + Math.random() * 14) + 'px';
+            flake.style.animationDuration = (4 + Math.random() * 6) + 's';
+            flake.style.animationDelay = Math.random() * 5 + 's';
+            layer.appendChild(flake);
+          }
+        }
+        setTimeout(() => { if (document.body.classList.contains('snow-on')) drift.style.height = '65px'; }, 50);
+      } else { drift.style.height = '0px'; }
+    }
+
+    const hr = new Date().getHours();
+    const greet = hr < 6 ? 'Доброй ночи!' : hr < 12 ? 'Доброе утро!' : hr < 18 ? 'Добрый день!' : 'Добрый вечер!';
+    document.getElementById('greetingTitle').innerHTML = `${greet}<br>Я Мишка.`;
+    const savedCur = localStorage.getItem('englibears_cursor');
+    if (savedCur) document.documentElement.setAttribute('data-cursor', savedCur);
+    const savedFont = localStorage.getItem('englibears_fontsize');
+    if (savedFont) { document.getElementById('fontSlider').value = savedFont; setFontSize(savedFont); }
+
+    updateStats();
+    renderCard();
+    renderGrades();
+  </script>
+</body>
+</html>

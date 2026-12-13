@@ -1,4 +1,4 @@
-https://raw.githubusercontent.com/Yakov1427/EngliBears/refs/heads/main/index.html<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
@@ -15,6 +15,7 @@ https://raw.githubusercontent.com/Yakov1427/EngliBears/refs/heads/main/index.htm
       --shadow: 0 10px 28px rgba(0, 0, 0, 0.07); --radius: 1.2rem;
     }
 
+    /* Светлые темы */
     body[data-theme="main"]:not(.dark-mode) {
       --bg: #f4f4f5; --surface: #ffffff; --text: #09090b; --muted: #52525b;
       --primary: #18181b; --primary-hover: #000000; --accent-bg: #fef9c3;
@@ -44,6 +45,7 @@ https://raw.githubusercontent.com/Yakov1427/EngliBears/refs/heads/main/index.htm
       --banner-grad: linear-gradient(135deg, #047857 0%, #10b981 100%);
     }
 
+    /* Тёмные темы */
     body.dark-mode {
       --bg: #09090b; --surface: #141418; --text: #f8fafc; --muted: #9ca3af;
       --primary: #3b82f6; --primary-hover: #60a5fa; --accent-bg: #172554;
@@ -58,12 +60,12 @@ https://raw.githubusercontent.com/Yakov1427/EngliBears/refs/heads/main/index.htm
       --banner-grad: linear-gradient(135deg, #701a75 0%, #2563eb 100%);
     }
     body.dark-mode[data-theme="amethyst"] {
-      --bg: #0d0717; --surface: #180e29; --muted: #b3a4cc;
+      --bg: #0d0717; --surface: #180e29; --text: #f3e8ff; --muted: #b3a4cc;
       --primary: #a855f7; --primary-hover: #9333ea; --accent-bg: #2a1647;
       --accent-border: #581c87; --border: #321c52;
       --banner-grad: linear-gradient(135deg, #3b0764 0%, #581c87 100%);
     }
-
+    /* Кастомные курсоры (исправлен xmlns) */
     html[data-cursor="bear"], html[data-cursor="bear"] * {
       cursor: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='24' height='24' viewBox='0 0 32 32'%3E%3Ccircle cx='8' cy='9' r='5' fill='%23b46936'/%3E%3Ccircle cx='24' cy='9' r='5' fill='%23b46936'/%3E%3Ccircle cx='16' cy='18' r='11' fill='%23c67d46'/%3E%3C/svg%3E") 6 4, auto !important;
     }
@@ -73,12 +75,14 @@ https://raw.githubusercontent.com/Yakov1427/EngliBears/refs/heads/main/index.htm
     html[data-cursor="neon"], html[data-cursor="neon"] * {
       cursor: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='24' height='24' viewBox='0 0 32 32'%3E%3Cpath d='M5 3 L25 15 L15 18 L11 28 Z' fill='%233b82f6'/%3E%3C/svg%3E") 4 2, auto !important;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     html { font-size: 16px; scroll-behavior: smooth; }
     body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 4.5rem; overflow-x: hidden; transition: background 0.25s, color 0.25s; }
-    body:not(.smooth-ui) * { transition: none !important; animation: none !important; }
+    body:not(.smooth-ui) *:not(.snowflake) { transition: none !important; animation: none !important; }
     .hidden { display: none !important; }
 
+    /* Шапка */
     header {
       background: var(--surface); border-bottom: 1px solid var(--border);
       padding: 0.75rem 1.25rem; position: sticky; top: 0; z-index: 40;
@@ -107,6 +111,7 @@ https://raw.githubusercontent.com/Yakov1427/EngliBears/refs/heads/main/index.htm
     }
     .burger-btn span { width: 19px; height: 2.5px; background: var(--primary); border-radius: 2px; }
 
+    /* Контейнер и баннер */
     .container { max-width: 980px; margin: 1.35rem auto; padding: 0 1rem; }
     .hero-banner {
       background: var(--banner-grad); color: #ffffff; border-radius: 1.4rem;
@@ -119,13 +124,15 @@ https://raw.githubusercontent.com/Yakov1427/EngliBears/refs/heads/main/index.htm
     .cta-btn {
       background: #a3e635; color: #1a2e05; border: none; border-radius: 0.9rem;
       padding: 0.7rem 1.35rem; font-weight: 800; font-size: 0.98rem; cursor: pointer;
-      box-shadow: 0 6px 18px rgba(163, 230, 53, 0.35); margin-top: 0.8rem;
+      box-shadow: 0 6px 18px rgba(163, 230, 53, 0.35); margin-top: 0.8rem; transition: transform 0.15s;
     }
+    .cta-btn:hover { transform: translateY(-2px); }
     .mascot-box {
       width: 120px; height: 120px; border-radius: 50%; background: rgba(255,255,255,0.16);
       display: flex; align-items: center; justify-content: center; font-size: 4rem; flex-shrink: 0;
     }
 
+    /* Карточки, кнопки, сетки */
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
       padding: 1.25rem; margin-bottom: 1.1rem; box-shadow: var(--shadow);
@@ -135,6 +142,7 @@ https://raw.githubusercontent.com/Yakov1427/EngliBears/refs/heads/main/index.htm
     .grade-btn {
       padding: 0.75rem 0.4rem; border-radius: 0.85rem; border: 1px solid var(--border);
       background: var(--surface); color: var(--text); font-weight: 800; cursor: pointer; text-align: center;
+      transition: all 0.15s;
     }
     .grade-btn.active, .grade-btn:hover { background: var(--accent-bg); border-color: var(--primary); color: var(--primary); }
     select, textarea, input[type="text"] {
@@ -143,14 +151,16 @@ https://raw.githubusercontent.com/Yakov1427/EngliBears/refs/heads/main/index.htm
     }
     .btn {
       background: var(--primary); color: #fff; border: none; border-radius: 0.8rem;
-      padding: 0.6rem 1rem; font-weight: 700; cursor: pointer; font-size: 0.9rem;
+      padding: 0.6rem 1rem; font-weight: 700; cursor: pointer; font-size: 0.9rem; transition: background 0.15s;
     }
+    .btn:hover { background: var(--primary-hover); }
     .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: var(--accent-bg); border-color: var(--primary); color: var(--primary); }
     .word-controls { display: flex; gap: 0.45rem; flex-wrap: wrap; margin: 0.8rem 0; }
     .word-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.5rem; }
     .word-item {
       display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
-      padding: 0.55rem 0.75rem; border: 1px solid var(--border); border-radius: 0.75rem;
+      padding: 0.55rem 0.75rem; border: 1px solid var(--border); border-radius: 0.75rem; font-size: 0.92rem;
     }
     .word-item.has-error { border-color: var(--danger); background: rgba(239, 68, 68, 0.07); }
 
@@ -158,10 +168,11 @@ https://raw.githubusercontent.com/Yakov1427/EngliBears/refs/heads/main/index.htm
     .mode-btn {
       display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem;
       padding: 0.95rem; border-radius: 0.95rem; border: 1px solid var(--border);
-      background: var(--surface); color: var(--text); cursor: pointer; text-align: left;
+      background: var(--surface); color: var(--text); cursor: pointer; text-align: left; transition: all 0.15s;
     }
     .mode-btn:hover { border-color: var(--primary); background: var(--accent-bg); }
 
+    /* Игровой экран и модалки */
     .game-box { text-align: center; padding: 1.2rem 0.5rem; }
     .big-word { font-size: 2rem; font-weight: 800; margin: 0.9rem 0; }
     .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; max-width: 520px; margin: 1rem auto; }
@@ -169,19 +180,24 @@ https://raw.githubusercontent.com/Yakov1427/EngliBears/refs/heads/main/index.htm
     .opt-btn {
       padding: 0.85rem; border-radius: 0.85rem; border: 1px solid var(--border);
       background: var(--surface); color: var(--text); font-weight: 700; cursor: pointer; font-size: 1rem;
+      transition: all 0.15s;
     }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--accent-bg); }
     .opt-btn.correct { background: var(--success); color: #fff; border-color: var(--success); }
     .opt-btn.wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
     .letter-tile {
       display: inline-block; padding: 0.55rem 0.9rem; margin: 0.25rem; border-radius: 0.65rem;
       background: var(--accent-bg); border: 1px solid var(--primary); font-weight: 800; cursor: pointer;
+      user-select: none;
     }
+    .letter-tile.used { opacity: 0.35; pointer-events: none; }
 
     .overlay, .drawer-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 1rem; }
-    .modal-card { background: var(--surface); border-radius: 1.2rem; padding: 1.5rem; max-width: 440px; width: 100%; display: flex; flex-direction: column; gap: 0.85rem; }
+    .modal-card { background: var(--surface); border-radius: 1.2rem; padding: 1.5rem; max-width: 440px; width: 100%; display: flex; flex-direction: column; gap: 0.85rem; box-shadow: var(--shadow); }
     .side-drawer {
       position: fixed; top: 0; right: 0; width: 310px; max-width: 88vw; height: 100%;
       background: var(--surface); z-index: 60; padding: 1.2rem; display: flex; flex-direction: column; gap: 1rem; overflow-y: auto;
+      box-shadow: -8px 0 24px rgba(0,0,0,0.15);
     }
     .swatches { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
     .swatch-btn {
@@ -200,401 +216,597 @@ https://raw.githubusercontent.com/Yakov1427/EngliBears/refs/heads/main/index.htm
   </style>
 </head>
 <body class="smooth-ui">
-  <!-- Шапка сайта -->
+  <!-- Шапка -->
   <header>
     <div class="brand">
-      <div class="brand-icon">🧸</div>
+      <div class="brand-icon">🐻</div>
       <span>EngliBears</span>
     </div>
     <div class="header-actions">
-      <span class="badge-pill badge-fire">🔥 <span id="streakCount">1</span> дн.</span>
-      <span class="badge-pill badge-lvl" id="lvlBadge">Ур. 1</span>
-      <span class="badge-pill badge-gem" onclick="toggleDrawer(true)">💎 <span id="gemCount">30</span></span>
-      <button class="burger-btn" onclick="toggleDrawer(true)" title="Настройки и магазин">
+      <div class="badge-pill badge-fire" title="Ударный режим (дней подряд)">🔥 <span id="streakCount">1</span></div>
+      <div class="badge-pill badge-lvl" title="Ваш уровень">⭐ Ур. <span id="lvlCount">1</span></div>
+      <div class="badge-pill badge-gem" id="openShopBtn" title="Нажмите, чтобы открыть магазин тем">🍯 <span id="gemCount">50</span></div>
+      <button class="burger-btn" id="openDrawerBtn" aria-label="Меню настроек">
         <span></span><span></span><span></span>
       </button>
     </div>
   </header>
 
-  <div class="container">
+  <main class="container">
     <!-- Главный баннер -->
-    <div class="hero-banner no-print">
+    <section class="hero-banner no-print">
       <div>
-        <div class="hero-kicker">УЧЕБНИКИ · 2–11 КЛАССЫ</div>
-        <h1>Учи английские слова с Мишкой</h1>
-        <p style="font-size:0.92rem; opacity:0.92;">Выбери класс, отметь нужные слова или загрузи свой список и запусти тренировку.</p>
-        <button class="cta-btn" onclick="startLessonMode('quiz')">⚡ Тренировка дня</button>
+        <div class="hero-kicker">УМНЫЙ ТРЕНАЖЁР АНГЛИЙСКИХ СЛОВ</div>
+        <h1>Учи слова легко вместе с EngliBears!</h1>
+        <p style="opacity: 0.9; font-size: 0.95rem;">Выбирай класс, тренируйся в мини-играх и собирай баночки мёда за правильные ответы.</p>
+        <button class="cta-btn" id="quickStartBtn">🚀 Начать тренировку</button>
       </div>
-      <div class="mascot-box">🐻</div>
-    </div>
+      <div class="mascot-box" id="mascotDisplay">🐻</div>
+    </section>
 
-    <!-- Шаг 1: Выбор учебника, модуля и слов -->
-    <div class="card no-print" id="setupSection">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem;">
-        <div class="section-title" style="margin:0;">1. Выбери класс и урок</div>
-        <button class="btn btn-outline" onclick="openCustomModal()">➕ Добавить свой урок</button>
-      </div>
-
+    <!-- Выбор класса и темы -->
+    <section class="card no-print">
+      <div class="section-title">1. Выбери класс и модуль</div>
       <div class="grades-grid" id="gradesGrid"></div>
-
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem; margin-top:0.9rem;">
-        <select id="moduleSelect" onchange="onModuleChange()"></select>
-        <select id="lessonSelect" onchange="onLessonChange()"></select>
+      <div style="margin-top: 0.9rem;">
+        <select id="moduleSelect" aria-label="Выбор модуля"></select>
       </div>
+    </section>
 
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-top:0.9rem;">
-        <b>Слова урока (<span id="selectedCount">0</span> выбрано · ошибок: <span id="errorCount">0</span>):</b>
-        <div class="word-controls">
-          <button class="btn btn-outline" onclick="selectAllWords(true)">Все</button>
-          <button class="btn btn-outline" onclick="selectAllWords(false)">Снять</button>
-          <button class="btn btn-outline" onclick="selectErrorWords()">С ошибками</button>
-          <button class="btn btn-outline" onclick="prepareWorksheet()">🖨️ Лист A4</button>
+    <!-- Словарь -->
+    <section class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+        <div class="section-title" style="margin-bottom: 0;">2. Словарь модуля (<span id="wordCounter">0</span>)</div>
+        <div class="word-controls no-print" style="margin: 0;">
+          <button class="btn btn-outline" id="toggleImportBtn">➕ Свои слова</button>
+          <button class="btn btn-outline" id="errorsOnlyBtn">⚠️ Ошибки (<span id="errCounter">0</span>)</button>
+          <button class="btn btn-outline" onclick="window.print()">🖨️ Печать</button>
         </div>
       </div>
-      <div class="word-list" id="wordList"></div>
-    </div>
 
-    <!-- Шаг 2: Выбор режима тренировки -->
-    <div class="card no-print" id="modesSection">
-      <div class="section-title">2. Как потренируемся?</div>
+      <!-- Блок добавления своих слов -->
+      <div id="importBox" class="hidden no-print" style="margin-top: 0.85rem; padding-top: 0.85rem; border-top: 1px solid var(--border);">
+        <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 0.4rem;">Введи пары слов с новой строки через тире (например: <b>apple - яблоко</b>):</p>
+        <textarea id="customWordsInput" rows="3" placeholder="bear - медведь&#10;forest - лес"></textarea>
+        <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+          <button class="btn" id="saveCustomWordsBtn">Сохранить в текущий модуль</button>
+          <button class="btn btn-outline" id="cancelImportBtn">Отмена</button>
+        </div>
+      </div>
+
+      <div class="word-list" id="wordList" style="margin-top: 0.9rem;"></div>
+    </section>
+    <!-- Выбор режима игры -->
+    <section class="card no-print" id="modesSection">
+      <div class="section-title">3. Выбери режим тренировки</div>
       <div class="mode-grid">
-        <button class="mode-btn" onclick="startLessonMode('cards')">
-          <b>🃏 Заучивание</b>
-          <span style="font-size:0.78rem; color:var(--muted);">Карточки с озвучкой</span>
+        <button class="mode-btn" data-mode="en-ru">
+          <span style="font-size: 1.4rem;">🇬🇧 → 🇷🇺</span>
+          <strong>Выбор перевода</strong>
+          <span style="font-size: 0.82rem; color: var(--muted);">Выбери верный перевод из 4 вариантов</span>
         </button>
-        <button class="mode-btn" onclick="startLessonMode('quiz')">
-          <b>🎯 Тест</b>
-          <span style="font-size:0.78rem; color:var(--muted);">Выбор перевода из 4</span>
+        <button class="mode-btn" data-mode="ru-en">
+          <span style="font-size: 1.4rem;">🇷🇺 → 🇬🇧</span>
+          <strong>Обратный перевод</strong>
+          <span style="font-size: 0.82rem; color: var(--muted);">Найди английское слово по русскому</span>
         </button>
-        <button class="mode-btn" onclick="startLessonMode('tf')">
-          <b>⚖️ Верно / Неверно</b>
-          <span style="font-size:0.78rem; color:var(--muted);">Проверь значение слова</span>
+        <button class="mode-btn" data-mode="tiles">
+          <span style="font-size: 1.4rem;">🧩</span>
+          <strong>Собери по буквам</strong>
+          <span style="font-size: 0.82rem; color: var(--muted);">Составь слово из перемешанных букв</span>
         </button>
-        <button class="mode-btn" onclick="startLessonMode('listen')">
-          <b>🎧 Аудирование</b>
-          <span style="font-size:0.78rem; color:var(--muted);">Угадай слово на слух</span>
-        </button>
-        <button class="mode-btn" onclick="startLessonMode('builder')">
-          <b>🧩 Конструктор слов</b>
-          <span style="font-size:0.78rem; color:var(--muted);">Собери слово из букв</span>
-        </button>
-        <button class="mode-btn" onclick="startLessonMode('spell')">
-          <b>✍️ Письмо</b>
-          <span style="font-size:0.78rem; color:var(--muted);">Напиши слово сам</span>
-        </button>
-        <button class="mode-btn" onclick="startLessonMode('match')">
-          <b>🔗 Найди пару</b>
-          <span style="font-size:0.78rem; color:var(--muted);">Соедини слово и перевод</span>
-        </button>
-        <button class="mode-btn" onclick="startLessonMode('sprint')">
-          <b>⚡ Спринт (30 секунд)</b>
-          <span style="font-size:0.78rem; color:var(--muted);">Быстрая проверка на время</span>
+        <button class="mode-btn" data-mode="write">
+          <span style="font-size: 1.4rem;">⌨️</span>
+          <strong>Правописание</strong>
+          <span style="font-size: 0.82rem; color: var(--muted);">Напиши английское слово с клавиатуры</span>
         </button>
       </div>
-    </div>
+    </section>
 
-    <!-- Экран тренировки -->
-    <div class="card hidden no-print" id="gameSection">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <button class="btn btn-outline" onclick="exitGame()">← К уроку</button>
-        <b id="gameProgress">1 / 5</b>
-        <span id="sprintTimer" class="badge-pill hidden">⏱ 30с</span>
+    <!-- Игровой экран -->
+    <section class="card hidden no-print" id="gameSection">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+        <span style="font-weight: 700; color: var(--muted);" id="gameProgress">Вопрос 1 из 5</span>
+        <button class="btn btn-outline" id="exitGameBtn" style="padding: 0.4rem 0.8rem; font-size: 0.82rem;">✕ Завершить</button>
       </div>
-      <div class="game-box" id="gameContent"></div>
-    </div>
+      <div class="game-box">
+        <div style="font-size: 0.85rem; color: var(--muted);" id="gamePrompt">Переведи слово:</div>
+        <div class="big-word" id="gameWord">Word</div>
+        <button class="btn btn-outline" id="speakWordBtn" style="margin-bottom: 0.5rem; font-size: 0.82rem;">🔊 Озвучить</button>
 
-    <!-- Лист для печати A4 -->
-    <div class="card hidden" id="printSection">
-      <div class="no-print" style="display:flex; justify-content:space-between; margin-bottom:1rem;">
-        <button class="btn btn-outline" onclick="closePrint()">← Назад</button>
-        <button class="btn" onclick="window.print()">🖨️ Распечатать / PDF</button>
+        <!-- Контейнер для вариантов (тест) -->
+        <div class="options-grid hidden" id="optionsGrid"></div>
+
+        <!-- Контейнер для плиток букв -->
+        <div class="hidden" id="tilesArea" style="margin: 1rem auto; max-width: 520px;">
+          <div id="builtWordBox" style="min-height: 46px; padding: 0.5rem; border-bottom: 2px solid var(--primary); font-size: 1.4rem; font-weight: 800; letter-spacing: 0.12em; margin-bottom: 0.8rem;"></div>
+          <div id="letterTilesPool"></div>
+          <div style="margin-top: 0.8rem; display: flex; gap: 0.5rem; justify-content: center;">
+            <button class="btn btn-outline" id="clearTilesBtn">Очистить</button>
+            <button class="btn" id="checkTilesBtn">Проверить</button>
+          </div>
+        </div>
+
+        <!-- Контейнер для ручного ввода -->
+        <div class="hidden" id="writeArea" style="margin: 1rem auto; max-width: 380px;">
+          <input type="text" id="writeInput" placeholder="Введи слово на английском..." autocomplete="off" style="text-align: center; font-weight: 700; font-size: 1.1rem;">
+          <button class="btn" id="checkWriteBtn" style="margin-top: 0.75rem; width: 100%;">Ответить</button>
+        </div>
+
+        <div id="gameFeedback" style="margin-top: 0.85rem; font-weight: 800; min-height: 24px;"></div>
       </div>
-      <div id="printBody"></div>
-    </div>
-  </div>
+    </section>
+  </main>
 
-  <!-- Модальное окно: Добавление своего списка слов -->
-  <div id="customModal" class="overlay hidden">
+  <!-- Модальное окно (итоги / магазин) -->
+  <div class="overlay hidden" id="modalOverlay">
     <div class="modal-card">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <b>➕ Добавить свой урок</b>
-        <button class="btn btn-outline" onclick="closeCustomModal()">✕</button>
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h3 id="modalTitle" style="font-size: 1.2rem; font-weight: 800;">Заголовок</h3>
+        <button class="btn btn-outline" id="closeModalBtn" style="padding: 0.3rem 0.65rem;">✕</button>
       </div>
-      <input type="text" id="customLessonName" placeholder="Название урока (например: Мои слова 1)">
-      <textarea id="customWordsInput" rows="6" placeholder="Вставь слова построчно в формате:&#10;Apple - Яблоко&#10;Book - Книга&#10;Friend - Друг"></textarea>
-      <button class="btn" onclick="saveCustomLesson()">Сохранить в выбранный класс</button>
+      <div id="modalBody" style="font-size: 0.95rem; line-height: 1.5;"></div>
+      <button class="btn" id="modalOkBtn">Отлично!</button>
     </div>
   </div>
 
-  <!-- Всплывающее окно в 21:00: Пора спать -->
-  <div id="sleepModal" class="overlay hidden">
-    <div class="modal-card" style="text-align:center;">
-      <div style="font-size:3.5rem;">🌙🧸</div>
-      <h2 style="font-size:1.45rem; font-weight:800;">Уже 21:00 — пора спать!</h2>
-      <p style="color:var(--muted); font-size:0.95rem;">Мишка говорит, что хороший сон помогает мозгу лучше запомнить все выученные сегодня английские слова. Отдыхай, увидимся завтра!</p>
-      <button class="btn" style="width:100%; padding:0.8rem;" onclick="dismissSleepModal()">Хорошо, иду спать 💤</button>
-    </div>
-  </div>
-
-  <!-- Боковая шторка настроек и магазина тем -->
-  <div id="drawerBackdrop" class="drawer-bg hidden" onclick="toggleDrawer(false)"></div>
-  <aside id="sideDrawer" class="side-drawer hidden">
-    <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:0.75rem; border-bottom:1px solid var(--border);">
-      <b style="font-size:1.1rem;">⚙️ Настройки и Магазин</b>
-      <button class="btn btn-outline" style="padding:0.25rem 0.65rem;" onclick="toggleDrawer(false)">✕</button>
+  <!-- Боковая панель настроек -->
+  <div class="drawer-bg hidden" id="drawerBg"></div>
+  <aside class="side-drawer hidden" id="sideDrawer">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <strong style="font-size: 1.1rem;">⚙️ Настройки EngliBears</strong>
+      <button class="btn btn-outline" id="closeDrawerBtn" style="padding: 0.3rem 0.65rem;">✕</button>
     </div>
 
     <div>
-      <b>Режим экрана</b>
+      <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 0.4rem;">Режим экрана</div>
       <div class="swatches">
-        <button id="btnLightMode" class="swatch-btn active" style="flex:1;" onclick="setScreenMode('light')">☀️ Светлая</button>
-        <button id="btnDarkMode" class="swatch-btn" style="flex:1;" onclick="setScreenMode('dark')">🌙 Тёмная</button>
-      </div>
-    </div>
-
-    <div id="lightThemesPanel">
-      <b>☀️ Светлые темы</b>
-      <div class="swatches" id="lightSwatches"></div>
-    </div>
-
-    <div id="darkThemesPanel" class="hidden">
-      <b>🌙 Тёмные темы</b>
-      <div class="swatches" id="darkSwatches"></div>
-    </div>
-
-    <div>
-      <b>Курсор мыши (для ПК)</b>
-      <div class="swatches">
-        <button class="swatch-btn active" onclick="setCursorStyle('', this)">Обычный</button>
-        <button class="swatch-btn" onclick="setCursorStyle('bear', this)">🐻 Мишка</button>
-        <button class="swatch-btn" onclick="setCursorStyle('tree', this)">🎄 Ёлочка</button>
-        <button class="swatch-btn" onclick="setCursorStyle('neon', this)">⚡ Неон</button>
+        <button class="swatch-btn active" id="lightModeBtn">☀️ Светлый</button>
+        <button class="swatch-btn" id="darkModeBtn">🌙 Тёмный</button>
       </div>
     </div>
 
     <div>
-      <div style="display:flex; justify-content:space-between;">
-        <b>🔠 Размер шрифта</b>
-        <b id="fontValLabel" style="color:var(--primary);">100%</b>
+      <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 0.4rem;">Цветовая тема</div>
+      <div class="swatches" id="themeSwatches">
+        <button class="swatch-btn active" data-t="default">Синяя</button>
+        <button class="swatch-btn" data-t="main">Строгая</button>
+        <button class="swatch-btn" data-t="pink">Розовая</button>
+        <button class="swatch-btn" data-t="lavender">Лаванда</button>
+        <button class="swatch-btn" data-t="gold">Золотая</button>
+        <button class="swatch-btn" data-t="emerald">Изумруд</button>
+        <button class="swatch-btn" data-t="cyberpunk">Киберпанк (тёмн.)</button>
+        <button class="swatch-btn" data-t="amethyst">Аметист (тёмн.)</button>
       </div>
-      <input type="range" id="fontRangeSlider" min="13" max="20" value="16" style="width:100%; margin-top:0.4rem; accent-color:var(--primary); cursor:pointer;" oninput="changeFontSize(this.value)">
     </div>
 
-    <div style="display:flex; justify-content:space-between; align-items:center;">
-      <b>Плавные анимации</b>
-      <button class="btn btn-outline" id="animToggleBtn" onclick="toggleAnimations()">Включены</button>
+    <div>
+      <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 0.4rem;">Курсор мыши</div>
+      <div class="swatches" id="cursorSwatches">
+        <button class="swatch-btn active" data-c="default">Обычный</button>
+        <button class="swatch-btn" data-c="bear">🐻 Мишка</button>
+        <button class="swatch-btn" data-c="tree">🌲 Ёлочка</button>
+        <button class="swatch-btn" data-c="neon">⚡ Неон</button>
+      </div>
     </div>
 
-    <div style="display:flex; justify-content:space-between; align-items:center;">
-      <b>Новогодний снег ❄️</b>
-      <button class="btn btn-outline" id="snowToggleBtn" onclick="toggleSnowEffect()">Выключен</button>
+    <div style="display: flex; flex-direction: column; gap: 0.5rem; border-top: 1px solid var(--border); padding-top: 0.8rem;">
+      <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; cursor: pointer;">
+        <input type="checkbox" id="smoothUiToggle" checked> Плавные анимации
+      </label>
+      <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; cursor: pointer;">
+        <input type="checkbox" id="snowToggle"> ❄️ Зимний снегопад
+      </label>
     </div>
   </aside>
-    function startLessonMode(mode) {
-      sessionWords = currentWords.filter((_, i) => selectedIndices.has(i));
-      if (sessionWords.length < 2) return alert('Выбери минимум 2 слова для тренировки!');
-      sessionWords = [...sessionWords].sort(() => Math.random() - 0.5);
-      currentMode = mode;
-      qIdx = 0;
 
-      document.getElementById('setupSection').classList.add('hidden');
-      document.getElementById('modesSection').classList.add('hidden');
-      document.getElementById('gameSection').classList.remove('hidden');
-
-      clearInterval(timerId);
-      const timerEl = document.getElementById('sprintTimer');
-      if (mode === 'sprint') {
-        timeLeft = 30;
-        timerEl.classList.remove('hidden');
-        timerEl.textContent = '⏱ 30с';
-        timerId = setInterval(() => {
-          timeLeft--;
-          timerEl.textContent = '⏱ ' + timeLeft + 'с';
-          if (timeLeft <= 0) { clearInterval(timerId); finishGame(); }
-        }, 1000);
-      } else {
-        timerEl.classList.add('hidden');
+  <script>
+    // База слов по классам и модулям
+    const WORDS_DB = {
+      "2 класс": {
+        "Модуль 1: Семья и животные": [
+          { en: "bear", ru: "медведь" }, { en: "cat", ru: "кот" }, { en: "dog", ru: "собака" },
+          { en: "family", ru: "семья" }, { en: "mother", ru: "мама" }, { en: "father", ru: "папа" }
+        ],
+        "Модуль 2: Цвета и числа": [
+          { en: "red", ru: "красный" }, { en: "blue", ru: "синий" }, { en: "green", ru: "зелёный" },
+          { en: "yellow", ru: "жёлтый" }, { en: "one", ru: "один" }, { en: "five", ru: "пять" }
+        ]
+      },
+      "3 класс": {
+        "Модуль 1: Школа": [
+          { en: "school", ru: "школа" }, { en: "book", ru: "книга" }, { en: "pen", ru: "ручка" },
+          { en: "pencil", ru: "карандаш" }, { en: "desk", ru: "парта" }, { en: "teacher", ru: "учитель" }
+        ],
+        "Модуль 2: Еда": [
+          { en: "apple", ru: "яблоко" }, { en: "milk", ru: "молоко" }, { en: "bread", ru: "хлеб" },
+          { en: "cheese", ru: "сыр" }, { en: "honey", ru: "мёд" }, { en: "water", ru: "вода" }
+        ]
+      },
+      "4 класс": {
+        "Модуль 1: Профессии и город": [
+          { en: "doctor", ru: "врач" }, { en: "baker", ru: "пекарь" }, { en: "hospital", ru: "больница" },
+          { en: "station", ru: "станция" }, { en: "street", ru: "улица" }, { en: "cinema", ru: "кинотеатр" }
+        ]
+      },
+      "5 класс": {
+        "Модуль 1: Путешествия и природа": [
+          { en: "forest", ru: "лес" }, { en: "mountain", ru: "гора" }, { en: "island", ru: "остров" },
+          { en: "journey", ru: "путешествие" }, { en: "weather", ru: "погода" }, { en: "adventure", ru: "приключение" }
+        ]
       }
-      renderQuestion();
+    };
+
+    // Состояние приложения
+    let state = JSON.parse(localStorage.getItem("englibears_state")) || {
+      grade: "2 класс",
+      module: "Модуль 1: Семья и животные",
+      gems: 50,
+      xp: 0,
+      streak: 1,
+      errors: [],
+      customWords: {},
+      theme: "default",
+      dark: false,
+      cursor: "default",
+      smooth: true,
+      snow: false,
+      mascot: "🐻"
+    };
+
+    let showErrorsOnly = false;
+    let snowInterval = null;
+
+    function saveState() {
+      localStorage.setItem("englibears_state", JSON.stringify(state));
+      updateHeaderUI();
     }
 
-    function exitGame() {
-      clearInterval(timerId);
-      document.getElementById('gameSection').classList.add('hidden');
-      document.getElementById('setupSection').classList.remove('hidden');
-      document.getElementById('modesSection').classList.remove('hidden');
-      renderWordList();
+    function updateHeaderUI() {
+      document.getElementById("gemCount").textContent = state.gems;
+      document.getElementById("streakCount").textContent = state.streak;
+      document.getElementById("lvlCount").textContent = Math.floor(state.xp / 50) + 1;
+      document.getElementById("mascotDisplay").textContent = state.mascot;
     }
 
-    function markResult(wordObj, isCorrect) {
+    // Озвучка английского слова
+    function speakWord(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // Получение слов текущего модуля
+    function getCurrentWords() {
+      const base = (WORDS_DB[state.grade] && WORDS_DB[state.grade][state.module]) || [];
+      const key = `${state.grade}|${state.module}`;
+      const extra = state.customWords[key] || [];
+      return [...base, ...extra];
+    }
+
+    // Отрисовка кнопок классов и списка модулей
+    function renderGradesAndModules() {
+      const gradesGrid = document.getElementById("gradesGrid");
+      const moduleSelect = document.getElementById("moduleSelect");
+      gradesGrid.innerHTML = "";
+
+      Object.keys(WORDS_DB).forEach(grade => {
+        const btn = document.createElement("button");
+        btn.className = "grade-btn" + (state.grade === grade ? " active" : "");
+        btn.textContent = grade;
+        btn.onclick = () => {
+          state.grade = grade;
+          state.module = Object.keys(WORDS_DB[grade])[0];
+          saveState();
+          renderGradesAndModules();
+          renderWords();
+        };
+        gradesGrid.appendChild(btn);
+      });
+
+      moduleSelect.innerHTML = "";
+      const modules = Object.keys(WORDS_DB[state.grade]);
+      if (!modules.includes(state.module)) state.module = modules[0];
+
+      modules.forEach(mod => {
+        const opt = document.createElement("option");
+        opt.value = mod;
+        opt.textContent = mod;
+        if (mod === state.module) opt.selected = true;
+        moduleSelect.appendChild(opt);
+      });
+
+      moduleSelect.onchange = (e) => {
+        state.module = e.target.value;
+        saveState();
+        renderWords();
+      };
+    }
+
+    // Отрисовка списка слов
+    function renderWords() {
+      const list = document.getElementById("wordList");
+      let words = getCurrentWords();
+      document.getElementById("wordCounter").textContent = words.length;
+
+      const moduleErrors = words.filter(w => state.errors.includes(w.en));
+      document.getElementById("errCounter").textContent = moduleErrors.length;
+
+      if (showErrorsOnly) words = moduleErrors;
+      list.innerHTML = "";
+
+      if (words.length === 0) {
+        list.innerHTML = `<p style="color: var(--muted); font-size: 0.9rem;">Список пуст. Добавьте слова или отключите фильтр ошибок.</p>`;
+        return;
+      }
+
+      words.forEach(w => {
+        const isErr = state.errors.includes(w.en);
+        const item = document.createElement("div");
+        item.className = "word-item" + (isErr ? " has-error" : "");
+        item.innerHTML = `
+          <div>
+            <strong>${w.en}</strong> — <span style="color: var(--muted);">${w.ru}</span>
+          </div>
+          <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" title="Озвучить">🔊</button>
+        `;
+        item.querySelector("button").onclick = () => speakWord(w.en);
+        list.appendChild(item);
+      });
+    }
+    // Игровая логика
+    let game = { mode: null, queue: [], index: 0, score: 0, locked: false, builtLetters: [] };
+
+    function startGame(mode) {
+      let pool = getCurrentWords();
+      if (showErrorsOnly) {
+        const errPool = pool.filter(w => state.errors.includes(w.en));
+        if (errPool.length > 0) pool = errPool;
+      }
+      if (pool.length < 2) {
+        showModal("Мало слов", "Для начала тренировки в модуле должно быть хотя бы 2 слова.");
+        return;
+      }
+
+      game.mode = mode;
+      game.queue = [...pool].sort(() => Math.random() - 0.5).slice(0, 8);
+      game.index = 0;
+      game.score = 0;
+
+      document.getElementById("modesSection").classList.add("hidden");
+      document.getElementById("gameSection").classList.remove("hidden");
+      nextQuestion();
+    }
+
+    function nextQuestion() {
+      if (game.index >= game.queue.length) {
+        finishGame();
+        return;
+      }
+
+      game.locked = false;
+      const current = game.queue[game.index];
+      document.getElementById("gameProgress").textContent = `Вопрос ${game.index + 1} из ${game.queue.length}`;
+      document.getElementById("gameFeedback").textContent = "";
+
+      const optionsGrid = document.getElementById("optionsGrid");
+      const tilesArea = document.getElementById("tilesArea");
+      const writeArea = document.getElementById("writeArea");
+      optionsGrid.classList.add("hidden");
+      tilesArea.classList.add("hidden");
+      writeArea.classList.add("hidden");
+
+      const speakBtn = document.getElementById("speakWordBtn");
+      speakBtn.onclick = () => speakWord(current.en);
+
+      if (game.mode === "en-ru" || game.mode === "ru-en") {
+        optionsGrid.classList.remove("hidden");
+        optionsGrid.innerHTML = "";
+        const isEnRu = game.mode === "en-ru";
+
+        document.getElementById("gamePrompt").textContent = isEnRu ? "Выбери перевод слова:" : "Как это будет по-английски?";
+        document.getElementById("gameWord").textContent = isEnRu ? current.en : current.ru;
+        speakBtn.classList.toggle("hidden", !isEnRu);
+        if (isEnRu) speakWord(current.en);
+
+        const allWords = getCurrentWords();
+        const distractors = allWords.filter(w => w.en !== current.en).sort(() => Math.random() - 0.5).slice(0, 3);
+        const variants = [current, ...distractors].sort(() => Math.random() - 0.5);
+
+        variants.forEach(v => {
+          const btn = document.createElement("button");
+          btn.className = "opt-btn";
+          btn.textContent = isEnRu ? v.ru : v.en;
+          btn.onclick = () => handleOptionAnswer(btn, v.en === current.en, current);
+          optionsGrid.appendChild(btn);
+        });
+      } else if (game.mode === "tiles") {
+        tilesArea.classList.remove("hidden");
+        speakBtn.classList.add("hidden");
+        document.getElementById("gamePrompt").textContent = "Собери английское слово по буквам:";
+        document.getElementById("gameWord").textContent = current.ru;
+
+        game.builtLetters = [];
+        document.getElementById("builtWordBox").textContent = "";
+        const poolBox = document.getElementById("letterTilesPool");
+        poolBox.innerHTML = "";
+
+        const letters = current.en.toLowerCase().split("").sort(() => Math.random() - 0.5);
+        letters.forEach((ch, idx) => {
+          const tile = document.createElement("span");
+          tile.className = "letter-tile";
+          tile.textContent = ch;
+          tile.dataset.idx = idx;
+          tile.onclick = () => {
+            if (game.locked || tile.classList.contains("used")) return;
+            tile.classList.add("used");
+            game.builtLetters.push(ch);
+            document.getElementById("builtWordBox").textContent = game.builtLetters.join("");
+          };
+          poolBox.appendChild(tile);
+        });
+      } else if (game.mode === "write") {
+        writeArea.classList.remove("hidden");
+        speakBtn.classList.add("hidden");
+        document.getElementById("gamePrompt").textContent = "Напиши слово на английском:";
+        document.getElementById("gameWord").textContent = current.ru;
+        const inp = document.getElementById("writeInput");
+        inp.value = "";
+        inp.focus();
+      }
+    }
+
+    function handleOptionAnswer(btn, isCorrect, wordObj) {
+      if (game.locked) return;
+      game.locked = true;
+      const fb = document.getElementById("gameFeedback");
+
       if (isCorrect) {
-        state.xp += 10;
-        delete state.errors[wordObj.en];
+        btn.classList.add("correct");
+        fb.style.color = "var(--success)";
+        fb.textContent = "✅ Верно! +5 🍯";
+        recordResult(wordObj, true);
       } else {
-        state.errors[wordObj.en] = true;
+        btn.classList.add("wrong");
+        fb.style.color = "var(--danger)";
+        fb.textContent = `❌ Ошибка! Правильно: ${wordObj.en} — ${wordObj.ru}`;
+        recordResult(wordObj, false);
+      }
+
+      speakWord(wordObj.en);
+      setTimeout(() => { game.index++; nextQuestion(); }, 1300);
+    }
+
+    function checkTextResult(userStr) {
+      if (game.locked) return;
+      game.locked = true;
+      const current = game.queue[game.index];
+      const fb = document.getElementById("gameFeedback");
+      const clean = userStr.trim().toLowerCase();
+      const target = current.en.trim().toLowerCase();
+
+      if (clean === target) {
+        fb.style.color = "var(--success)";
+        fb.textContent = "✅ Отлично! +5 🍯";
+        recordResult(current, true);
+      } else {
+        fb.style.color = "var(--danger)";
+        fb.textContent = `❌ Неверно! Правильно: ${current.en}`;
+        recordResult(current, false);
+      }
+
+      speakWord(current.en);
+      setTimeout(() => { game.index++; nextQuestion(); }, 1400);
+    }
+
+    function recordResult(wordObj, isCorrect) {
+      if (isCorrect) {
+        game.score++;
+        state.gems += 5;
+        state.xp += 10;
+        state.errors = state.errors.filter(e => e !== wordObj.en);
+      } else {
+        if (!state.errors.includes(wordObj.en)) state.errors.push(wordObj.en);
       }
       saveState();
-    }
-
-    function renderQuestion() {
-      if (currentMode !== 'sprint' && qIdx >= sessionWords.length) return finishGame();
-      const w = sessionWords[qIdx % sessionWords.length];
-      document.getElementById('gameProgress').textContent = `${(qIdx % sessionWords.length) + 1} / ${sessionWords.length}`;
-      const box = document.getElementById('gameContent');
-      const safeEn = w.en.replace(/'/g, "\\'");
-
-      if (currentMode === 'cards') {
-        box.innerHTML = `
-          <div class="big-word">${w.en} <button class="btn btn-outline" onclick="speak('${safeEn}')">🔊</button></div>
-          <div id="cardTrans" class="hidden" style="font-size:1.4rem; color:var(--primary); margin-bottom:1rem;">${w.ru}</div>
-          <button class="btn btn-outline" onclick="document.getElementById('cardTrans').classList.remove('hidden')">Показать перевод</button>
-          <div style="margin-top:1rem; display:flex; gap:0.6rem; justify-content:center;">
-            <button class="btn" style="background:var(--danger)" onclick="markResult(sessionWords[${qIdx}], false); qIdx++; renderQuestion();">Не помню</button>
-            <button class="btn" style="background:var(--success)" onclick="markResult(sessionWords[${qIdx}], true); qIdx++; renderQuestion();">Знаю!</button>
-          </div>`;
-        speak(w.en);
-      }
-      else if (currentMode === 'quiz' || currentMode === 'listen') {
-        const pool = [...currentWords].sort(() => Math.random() - 0.5).slice(0, 4);
-        if (!pool.some(x => x.en === w.en)) pool[0] = w;
-        pool.sort(() => Math.random() - 0.5);
-        if (currentMode === 'listen') speak(w.en);
-        box.innerHTML = `
-          <div class="big-word">${currentMode === 'listen' ? '🎧 Нажми чтобы послушать' : w.en}
-            <button class="btn btn-outline" onclick="speak('${safeEn}')">🔊</button>
-          </div>
-          <div class="options-grid">
-            ${pool.map(opt => `<button class="opt-btn" onclick="checkQuiz(this, ${opt.en === w.en})">${opt.ru}</button>`).join('')}
-          </div>`;
-      }
-      else if (currentMode === 'tf' || currentMode === 'sprint') {
-        const isTrue = Math.random() > 0.5;
-        const fake = currentWords[Math.floor(Math.random() * currentWords.length)];
-        const shownRu = isTrue ? w.ru : fake.ru;
-        const actualMatch = shownRu === w.ru;
-        box.innerHTML = `
-          <div class="big-word">${w.en}</div>
-          <div style="font-size:1.3rem; margin-bottom:1rem;">= <b>${shownRu}</b> ?</div>
-          <div class="options-grid">
-            <button class="opt-btn" onclick="checkQuiz(this, ${actualMatch === true})">✅ Верно</button>
-            <button class="opt-btn" onclick="checkQuiz(this, ${actualMatch === false})">❌ Неверно</button>
-          </div>`;
-      }
-      else if (currentMode === 'spell') {
-        box.innerHTML = `
-          <div style="color:var(--muted)">Напиши по-английски:</div>
-          <div class="big-word">${w.ru}</div>
-          <input type="text" id="spellInput" placeholder="Введи слово..." autocomplete="off">
-          <div style="margin-top:0.8rem;"><button class="btn" onclick="checkSpell()">Проверить</button></div>`;
-      }
-      else if (currentMode === 'builder') {
-        const letters = w.en.split('').sort(() => Math.random() - 0.5);
-        box.innerHTML = `
-          <div class="big-word">${w.ru}</div>
-          <div id="builtWord" style="min-height:2.4rem; font-size:1.5rem; font-weight:800; letter-spacing:2px; margin-bottom:0.8rem;"></div>
-          <div>${letters.map(ch => `<span class="letter-tile" onclick="pickLetter(this, '${ch.replace(/'/g, "\\'")}')">${ch}</span>`).join('')}</div>
-          <div style="margin-top:1rem;">
-            <button class="btn btn-outline" onclick="renderQuestion()">Сбросить</button>
-            <button class="btn" onclick="checkBuilder()">Проверить</button>
-          </div>`;
-      }
-      else if (currentMode === 'match') {
-        const slice = sessionWords.slice(0, 5);
-        matchedPairs = 0; matchSelected = null;
-        const left = [...slice].sort(() => Math.random() - 0.5);
-        const right = [...slice].sort(() => Math.random() - 0.5);
-        box.innerHTML = `
-          <div style="margin-bottom:0.8rem; font-weight:700;">Соедини слово и перевод:</div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem; max-width:520px; margin:0 auto;">
-            <div>${left.map(x => `<button class="opt-btn" style="width:100%; margin-bottom:0.4rem;" onclick="selectMatch(this, 'en', '${x.en.replace(/'/g, "\\'")}', ${slice.length})">${x.en}</button>`).join('')}</div>
-            <div>${right.map(x => `<button class="opt-btn" style="width:100%; margin-bottom:0.4rem;" onclick="selectMatch(this, 'ru', '${x.en.replace(/'/g, "\\'")}', ${slice.length})">${x.ru}</button>`).join('')}</div>
-          </div>`;
-      }
-    }
-
-    function checkQuiz(btn, ok) {
-      const w = sessionWords[qIdx % sessionWords.length];
-      btn.classList.add(ok ? 'correct' : 'wrong');
-      markResult(w, ok);
-      setTimeout(() => { qIdx++; renderQuestion(); }, 450);
-    }
-
-    function checkSpell() {
-      const w = sessionWords[qIdx];
-      const val = document.getElementById('spellInput').value.trim().toLowerCase();
-      const ok = val === w.en.toLowerCase();
-      markResult(w, ok);
-      alert(ok ? '✅ Верно!' : `❌ Ошибка. Правильно: ${w.en}`);
-      qIdx++; renderQuestion();
-    }
-
-    function pickLetter(el, ch) {
-      el.style.visibility = 'hidden';
-      document.getElementById('builtWord').textContent += ch;
-    }
-
-    function checkBuilder() {
-      const w = sessionWords[qIdx];
-      const val = document.getElementById('builtWord').textContent.toLowerCase();
-      const ok = val === w.en.toLowerCase();
-      markResult(w, ok);
-      alert(ok ? '✅ Отлично!' : `❌ Правильно: ${w.en}`);
-      qIdx++; renderQuestion();
-    }
-
-    function selectMatch(btn, side, key, total) {
-      if (btn.disabled) return;
-      if (!matchSelected) {
-        matchSelected = { btn, side, key };
-        btn.style.borderColor = 'var(--primary)';
-      } else {
-        if (matchSelected.side !== side && matchSelected.key === key) {
-          btn.classList.add('correct'); matchSelected.btn.classList.add('correct');
-          btn.disabled = true; matchSelected.btn.disabled = true;
-          matchedPairs++;
-          if (matchedPairs >= total) setTimeout(finishGame, 400);
-        } else {
-          matchSelected.btn.style.borderColor = 'var(--border)';
-        }
-        matchSelected = null;
-      }
+      renderWords();
     }
 
     function finishGame() {
-      clearInterval(timerId);
-      state.gems += 5;
-      saveState();
-      document.getElementById('gameContent').innerHTML = `
-        <div style="font-size:3rem;">🎉🐻</div>
-        <h2>Тренировка завершена!</h2>
-        <p style="margin:0.5rem 0;">Ты заработал <b>+5 💎 кристаллов</b> и опыт!</p>
-        <button class="btn" onclick="exitGame()">Вернуться к уроку</button>`;
+      document.getElementById("gameSection").classList.add("hidden");
+      document.getElementById("modesSection").classList.remove("hidden");
+      showModal(
+        "Тренировка завершена! 🎉",
+        `<p>Правильных ответов: <b>${game.score} из ${game.queue.length}</b></p>
+         <p>Заработано мёда: <b>+${game.score * 5} 🍯</b></p>`
+      );
     }
 
-    function openCustomModal() { document.getElementById('customModal').classList.remove('hidden'); }
-    function closeCustomModal() { document.getElementById('customModal').classList.add('hidden'); }
-    function saveCustomLesson() {
-      const name = document.getElementById('customLessonName').value.trim() || 'Мой урок';
-      const raw = document.getElementById('customWordsInput').value.trim();
-      const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
-      const parsed = [];
-      lines.forEach(line => {
-        const parts = line.split(/[-—–=:]/);
-        if (parts.length >= 2) {
-          parsed.push({ en: parts[0].trim(), ru: parts.slice(1).join('-').trim() });
-        }
+    // Модальное окно и магазин маскотов
+    function showModal(title, htmlContent) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").innerHTML = htmlContent;
+      document.getElementById("modalOverlay").classList.remove("hidden");
+    }
+
+    function openMascotShop() {
+      const pets = [
+        { icon: "🐻", name: "Бурый мишка", price: 0 },
+        { icon: "🐼", name: "Панда", price: 30 },
+        { icon: "🐨", name: "Коала", price: 50 },
+        { icon: "🦊", name: "Лисёнок", price: 80 },
+        { icon: "🦁", name: "Львёнок", price: 120 }
+      ];
+
+      let html = `<p style="margin-bottom: 0.6rem;">Твой баланс: <b>${state.gems} 🍯</b>. Выбери помощника на баннер:</p><div style="display: grid; gap: 0.45rem;">`;
+      pets.forEach(p => {
+        const active = state.mascot === p.icon;
+        html += `
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: 0.75rem;">
+            <span><b style="font-size: 1.3rem;">${p.icon}</b> ${p.name}</span>
+            <button class="btn ${active ? 'btn-outline' : ''}" onclick="buyMascot('${p.icon}', ${p.price})">
+              ${active ? "Выбран" : (p.price === 0 ? "Бесплатно" : p.price + " 🍯")}
+            </button>
+          </div>`;
       });
-      if (parsed.length < 2) return alert('Введи минимум 2 слова в формате: Слово - Перевод');
-      if (!state.customLessons[currentGrade]) state.customLessons[currentGrade] = [];
-      state.customLessons[currentGrade].push({ name, words: parsed });
-      saveState();
-      closeCustomModal();
-      loadModules();
-      alert('✅ Урок сохранён в ' + currentGrade + ' класс!');
+      html += `</div>`;
+      showModal("Магазин маскотов 🏪", html);
     }
 
-    function prepareWorksheet() {
-      const words = currentWords.filter((_, i) => selectedIndices.has(i));
-      if (!words.length) return alert('Выбери слова для карточки!');
-      document.getElementById('setupSection').classList.add('hidden');
-      document.getElementById('modesSection').classList.add('hidden');
+    window.buyMascot = function(icon, price) {
+      if (state.mascot === icon) return;
+      if (state.gems < price) {
+        alert("Недостаточно баночек мёда! Решай задания, чтобы заработать больше.");
+        return;
+      }
+      state.gems -= price;
+      state.mascot = icon;
+      saveState();
+      openMascotShop();
+    };
+
+    // Настройки: темы, курсоры, снег
+    function applyVisualSettings() {
+      document.body.classList.toggle("dark-mode", state.dark);
+      if (state.theme === "default") document.body.removeAttribute("data-theme");
+      else document.body.setAttribute("data-theme", state.theme);
+
+      if (state.cursor === "default") document.documentElement.removeAttribute("data-cursor");
+      else document.documentElement.setAttribute("data-cursor", state.cursor);
+
+      document.body.classList.toggle("smooth-ui", state.smooth);
+      document.getElementById("smoothUiToggle").checked = state.smooth;
+      document.getElementById("snowToggle").checked = state.snow;
+
+      document.getElementById("lightModeBtn").classList.toggle("active", !state.dark);
+      document.getElementById("darkModeBtn").classList.toggle("active", state.dark);
+
+      document.querySelectorAll("#themeSwatches .swatch-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.t === state.theme);
+      });
+      document.querySelectorAll("#cursorSwatches .swatch-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.c === state.cursor);
+      });
+
+      toggleSnowEffect(state.snow);
+    }
+
+    function toggleSnowEffect(enable) {
+      if (snowInterval) clearInterval(snowInterval);
+      if (!enable) return;
+      snowInterval = setInterval(() => {
+        const flake = document.createElement("div");
+        flake.className = "snowflake";
+        flake.textContent = "❄";
+        flake.style.left = Math.random() * 100 + "vw";
+        flake.style.fontSize = (Math.random() * 10 + 10) + "px";
+        flake.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(flake);
+        setTimeout(() => flake.remove(), 6000);
+      }, 350);
+    }
+
+    // Привязка событий

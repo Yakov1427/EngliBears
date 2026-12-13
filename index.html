@@ -7,23 +7,14 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23fef3c7'/%3E%3Ccircle cx='26' cy='31' r='15' fill='%23b46936'/%3E%3Ccircle cx='74' cy='31' r='15' fill='%23b46936'/%3E%3Cpath d='M50 26 C69 26 85 39 85 57 C85 75 70 86 50 86 C30 86 15 75 15 57 C15 39 31 26 50 26 Z' fill='%23c67d46'/%3E%3C/svg%3E">
   <style>
     :root {
-      --bg: #f5f7fa;
-      --surface: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --accent-bg: #eff6ff;
-      --accent-border: #bfdbfe;
-      --border: #e5e7eb;
+      --bg: #f5f7fa; --surface: #ffffff; --text: #111827; --muted: #6b7280;
+      --primary: #2563eb; --primary-hover: #1d4ed8; --accent-bg: #eff6ff;
+      --accent-border: #bfdbfe; --border: #e5e7eb;
       --banner-grad: linear-gradient(135deg, #2563eb, #3b82f6);
-      --success: #10b981;
-      --danger: #ef4444;
-      --radius: 1rem;
+      --success: #10b981; --danger: #ef4444; --radius: 1rem;
       --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
       --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-
     body[data-tint="pink"] {
       --bg: #fdf2f8; --surface: #ffffff; --primary: #db2777; --primary-hover: #be185d;
       --accent-bg: #fce7f3; --accent-border: #fbcfe8; --border: #f5d0fe;
@@ -39,16 +30,17 @@
       --accent-bg: #ede9fe; --accent-border: #ddd6fe; --border: #e9d5ff;
       --banner-grad: linear-gradient(135deg, #7c3aed, #8b5cf6);
     }
-    body:not(.dark-theme)[data-tint="kreed"] {
-      --bg: #f4f4f5; --surface: rgba(255, 255, 255, 0.88);
+    body:not(.dark-theme)[data-tint="main"] {
+      --bg: #f4f4f5; --surface: rgba(255, 255, 255, 0.9);
       --text: #09090b; --muted: #3f3f46; --primary: #18181b; --primary-hover: #000000;
       --accent-bg: rgba(254, 240, 138, 0.78); --accent-border: #eab308; --border: #d4d4d8;
       --banner-grad: linear-gradient(135deg, #18181b, #3f3f46);
-      background-image: radial-gradient(circle at 20% 20%, rgba(250, 204, 21, 0.25), transparent 50%),
-                        radial-gradient(circle at 80% 80%, rgba(24, 24, 27, 0.12), transparent 50%);
+      background-image: radial-gradient(circle at 20% 20%, rgba(250, 204, 21, 0.22), transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(24, 24, 27, 0.1), transparent 50%);
     }
-    body:not(.dark-theme)[data-tint="kreed"] .card,
-    body:not(.dark-theme)[data-tint="kreed"] header { backdrop-filter: blur(8px); }
+    body:not(.dark-theme)[data-tint="main"] .card,
+    body:not(.dark-theme)[data-tint="main"] .missions-card,
+    body:not(.dark-theme)[data-tint="main"] header { backdrop-filter: blur(8px); }
 
     body.dark-theme {
       --bg: #07060b; --surface: #12101a; --text: #f8fafc; --muted: #9ca3af;
@@ -78,8 +70,7 @@
     body, button, input, select { font-family: var(--font-main); }
     body {
       background-color: var(--bg); color: var(--text);
-      line-height: 1.5; padding-bottom: 4.5rem;
-      overflow-x: hidden; min-height: 100vh;
+      line-height: 1.5; padding-bottom: 4.5rem; overflow-x: hidden; min-height: 100vh;
     }
 
     html[data-cursor="bear"], html[data-cursor="bear"] * {
@@ -91,13 +82,13 @@
     html[data-cursor="neon"], html[data-cursor="neon"] * {
       cursor: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='24' height='24' viewBox='0 0 32 32'%3E%3Cpath d='M5 3 L25 15 L15 18 L11 28 Z' fill='%233b82f6' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, auto !important;
     }
-
     .desktop-only-item { display: none !important; }
     @media (hover: hover) and (pointer: fine) { .desktop-only-item { display: flex !important; } }
-    body.smooth-ui, body.smooth-ui header, body.smooth-ui .card, body.smooth-ui .word-item,
-    body.smooth-ui .btn, body.smooth-ui .chip-btn, body.smooth-ui .quiz-opt,
-    body.smooth-ui .flashcard, body.smooth-ui .side-drawer, body.smooth-ui .grade-card {
-      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+
+    body.smooth-ui, body.smooth-ui header, body.smooth-ui .card, body.smooth-ui .missions-card,
+    body.smooth-ui .word-item, body.smooth-ui .btn, body.smooth-ui .chip-btn, body.smooth-ui .quiz-opt,
+    body.smooth-ui .flashcard, body.smooth-ui .side-drawer, body.smooth-ui .grade-card, body.smooth-ui .lesson-btn {
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
     body:not(.smooth-ui) * { transition: none !important; animation: none !important; }
 
@@ -120,188 +111,150 @@
 
     header {
       background: var(--surface); border-bottom: 1px solid var(--border);
-      padding: 0.85rem 1.5rem; position: sticky; top: 0; z-index: 30;
+      padding: 0.75rem 1.25rem; position: sticky; top: 0; z-index: 30;
       box-shadow: 0 2px 12px rgba(0,0,0,0.03); width: 100%;
     }
-    .header-inner { width: 100%; display: flex; align-items: center; justify-content: space-between; }
-    .brand { display: flex; align-items: center; gap: 0.75rem; font-weight: 800; font-size: 1.25rem; }
+    .header-inner { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .brand { display: flex; align-items: center; gap: 0.65rem; font-weight: 800; font-size: 1.2rem; }
     .brand-icon {
-      width: 40px; height: 40px; border-radius: 12px;
+      width: 38px; height: 38px; border-radius: 11px;
       background: #fef3c7 !important; border: 1px solid #fde68a !important;
-      display: flex; align-items: center; justify-content: center;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .bear-svg-path { fill: #b46936 !important; }
+
+    .streak-pill {
+      display: inline-flex; align-items: center; gap: 0.25rem;
+      background: linear-gradient(135deg, #ffedd5, #fed7aa);
+      color: #9a3412; border: 1px solid #fb923c;
+      padding: 0.25rem 0.65rem; border-radius: 999px;
+      font-weight: 800; font-size: 0.82rem; white-space: nowrap;
+    }
+
+    .top-stats-bar { display: flex; align-items: center; gap: 0.5rem; }
+    .gems-badge {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      background: linear-gradient(135deg, #fef08a, #fde047);
+      color: #713f12; font-weight: 800; font-size: 0.88rem;
+      padding: 0.38rem 0.75rem; border-radius: 999px;
+      border: 1px solid #facc15; cursor: pointer; white-space: nowrap;
+    }
+    .profile-pill {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      background: var(--primary); color: #ffffff;
+      border: none; padding: 0.42rem 0.9rem;
+      border-radius: 999px; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    }
+    .profile-pill:hover { background: var(--primary-hover); }
 
     .burger-btn {
       background: var(--accent-bg); color: var(--primary);
       border: 1px solid var(--accent-border);
-      border-radius: 0.75rem; width: 42px; height: 42px;
+      border-radius: 0.75rem; width: 40px; height: 40px;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
-      cursor: pointer;
+      cursor: pointer; flex-shrink: 0;
     }
-    .burger-btn span { display: block; width: 20px; height: 2.5px; background: var(--primary); border-radius: 2px; }
+    .burger-btn span { display: block; width: 19px; height: 2.5px; background: var(--primary); border-radius: 2px; }
 
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(3px); z-index: 60; }
     .side-drawer {
-      position: fixed; top: 0; right: 0; bottom: 0; width: min(360px, 88vw);
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(350px, 88vw);
       background: var(--surface); color: var(--text); border-left: 1px solid var(--border);
       box-shadow: -10px 0 35px rgba(0, 0, 0, 0.2); z-index: 70; padding: 1.25rem;
-      overflow-y: auto; display: flex; flex-direction: column; gap: 1.1rem;
+      overflow-y: auto; display: flex; flex-direction: column; gap: 1rem;
     }
-    .drawer-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 0.85rem; border-bottom: 1px solid var(--border); }
-    .drawer-head h2 { font-size: 1.15rem; font-weight: 800; }
-    .close-drawer { background: var(--bg); color: var(--text); border: 1px solid var(--border); width: 34px; height: 34px; border-radius: 0.6rem; font-size: 1rem; cursor: pointer; }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
+    .drawer-head h2 { font-size: 1.1rem; font-weight: 800; }
+    .close-drawer { background: var(--bg); color: var(--text); border: 1px solid var(--border); width: 32px; height: 32px; border-radius: 0.6rem; font-size: 1rem; cursor: pointer; }
 
-    .container { max-width: 860px; margin: 1.5rem auto; padding: 0 1rem; }
+    .container { max-width: 960px; margin: 1.25rem auto; padding: 0 1rem; }
+
+    .top-hero-grid {
+      display: grid; grid-template-columns: 1.45fr 1fr; gap: 1rem;
+      margin-bottom: 1.35rem; align-items: stretch;
+    }
+    @media (max-width: 760px) { .top-hero-grid { grid-template-columns: 1fr; } }
 
     .journey-banner {
-      background: var(--banner-grad); color: #ffffff; border-radius: 1.5rem;
-      padding: 1.75rem 2rem; margin-bottom: 1.5rem;
-      display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+      background: var(--banner-grad); color: #ffffff; border-radius: 1.35rem;
+      padding: 1.35rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
       box-shadow: var(--shadow); position: relative; overflow: hidden;
     }
-    .banner-left { max-width: 450px; z-index: 2; }
-    .banner-kicker { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; margin-bottom: 0.45rem; }
-    .journey-banner h1 { font-size: 1.85rem; font-weight: 800; line-height: 1.15; margin-bottom: 0.6rem; }
-    .journey-banner p { opacity: 0.92; font-size: 0.95rem; margin-bottom: 1rem; }
+    .banner-left { max-width: 310px; z-index: 2; }
+    .banner-kicker { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; margin-bottom: 0.35rem; }
+    .journey-banner h1 { font-size: 1.55rem; font-weight: 800; line-height: 1.15; margin-bottom: 0.45rem; }
+    .journey-banner p { opacity: 0.92; font-size: 0.86rem; margin-bottom: 0.8rem; }
+
     .banner-pill {
       display: inline-flex; align-items: center; gap: 0.5rem;
-      background: rgba(255, 255, 255, 0.16); padding: 0.4rem 0.9rem;
-      border-radius: 999px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1.1rem; backdrop-filter: blur(4px);
+      background: rgba(255, 255, 255, 0.18); padding: 0.35rem 0.75rem;
+      border-radius: 999px; font-size: 0.82rem; font-weight: 700; margin-bottom: 0.9rem; backdrop-filter: blur(4px);
     }
-    .banner-pill-dot {
-      width: 20px; height: 20px; border-radius: 50%; background: #bef264; color: #1a2e05;
-      display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.85rem;
+    .banner-level-tag {
+      background: #bef264; color: #1a2e05; padding: 0.12rem 0.5rem;
+      border-radius: 999px; font-weight: 900; font-size: 0.76rem;
     }
+    .xp-mini-bar { width: 58px; height: 6px; background: rgba(255,255,255,0.3); border-radius: 99px; overflow: hidden; }
+    .xp-mini-fill { height: 100%; background: #bef264; width: 0%; transition: width 0.35s ease; }
+
     .banner-cta {
       display: inline-flex; flex-direction: column; align-items: flex-start;
-      background: #a3e635; color: #1a2e05; border: none; border-radius: 0.95rem;
-      padding: 0.75rem 1.4rem; cursor: pointer; text-align: left;
-      box-shadow: 0 6px 18px rgba(163, 230, 53, 0.35);
+      background: #a3e635; color: #1a2e05; border: none; border-radius: 0.85rem;
+      padding: 0.65rem 1.2rem; cursor: pointer; text-align: left;
+      box-shadow: 0 6px 16px rgba(163, 230, 53, 0.35);
     }
     .banner-cta:hover { background: #bef264; transform: translateY(-2px); }
-    .banner-cta strong { font-size: 1.05rem; font-weight: 800; line-height: 1.2; }
-    .banner-cta span { font-size: 0.78rem; opacity: 0.85; font-weight: 600; }
+    .banner-cta strong { font-size: 0.98rem; font-weight: 800; line-height: 1.2; }
+    .banner-cta span { font-size: 0.74rem; opacity: 0.85; font-weight: 600; }
 
     .mascot-stage {
-      width: 155px; height: 155px; border-radius: 50%; background: rgba(255, 255, 255, 0.14);
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0; position: relative;
+      width: 142px; height: 142px; border-radius: 50%; background: rgba(255, 255, 255, 0.2);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .mascot-wave { transform-origin: 78% 68%; animation: bearWave 2.2s ease-in-out infinite; }
-    @keyframes bearWave {
-      0%, 100% { transform: rotate(0deg); }
-      20% { transform: rotate(18deg); }
-      40% { transform: rotate(-10deg); }
-      60% { transform: rotate(16deg); }
-      80% { transform: rotate(-4deg); }
+    .bear-head-bob { transform-origin: 90px 105px; animation: headTilt 3.6s ease-in-out infinite; }
+    @keyframes headTilt { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(-3.5deg); } 70% { transform: rotate(3deg); } }
+    .bear-paw-wave { transform-origin: 58px 108px; animation: pawWave 1.8s ease-in-out infinite; }
+    @keyframes pawWave { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-16deg); } 50% { transform: rotate(8deg); } 75% { transform: rotate(-14deg); } }
+    .bear-blink { transform-origin: 90px 74px; animation: eyeBlink 4.2s infinite; }
+    @keyframes eyeBlink { 0%, 44%, 48%, 94%, 98%, 100% { transform: scaleY(1); } 46%, 96% { transform: scaleY(0.06); } }
+    .petal-float { animation: petalDrift 3.2s ease-in-out infinite; }
+    @keyframes petalDrift { 0%, 100% { transform: translate(0, 0); opacity: 0.9; } 50% { transform: translate(-4px, 6px); opacity: 0.55; } }
+
+    .missions-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 1.35rem; padding: 1.15rem 1.2rem;
+      box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; gap: 0.6rem;
     }
-    @media (max-width: 600px) {
-      .journey-banner { flex-direction: column-reverse; text-align: center; padding: 1.5rem 1.2rem; }
-      .banner-cta { align-items: center; width: 100%; }
-      .mascot-stage { width: 120px; height: 120px; }
+    .missions-head { display: flex; justify-content: space-between; align-items: center; }
+    .missions-head h3 { font-size: 1rem; font-weight: 800; }
+    .mission-item {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 0.8rem; padding: 0.55rem 0.75rem;
     }
-    .tabs { display: flex; gap: 0.5rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+    .m-top { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; font-size: 0.8rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .m-bar { height: 5px; background: var(--border); border-radius: 99px; overflow: hidden; }
+    .m-fill { height: 100%; background: var(--success); width: 0%; transition: width 0.35s ease; }
+    .m-reward { font-size: 0.72rem; font-weight: 800; padding: 0.15rem 0.5rem; border-radius: 999px; background: var(--accent-bg); color: var(--primary); white-space: nowrap; }
+    .m-reward.done { background: #dcfce7; color: #166534; }
+
+    .tabs { display: flex; gap: 0.45rem; margin-bottom: 1.1rem; flex-wrap: wrap; }
     .chip-btn {
       background: var(--surface); color: var(--text); border: 1px solid var(--border);
-      border-radius: 999px; padding: 0.55rem 1.05rem; font-weight: 600; font-size: 0.92rem; cursor: pointer;
+      border-radius: 999px; padding: 0.5rem 0.95rem; font-weight: 600; font-size: 0.88rem; cursor: pointer;
     }
     .chip-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
 
     .card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow); margin-bottom: 1.25rem;
+      border-radius: var(--radius); padding: 1.35rem; box-shadow: var(--shadow); margin-bottom: 1.25rem;
     }
-
-    .flashcard-wrap { perspective: 1000px; margin: 1rem 0 1.25rem; }
+    .flashcard-wrap { perspective: 1000px; margin: 0.9rem 0 1.1rem; }
     .flashcard {
       background: var(--accent-bg); border: 2px solid var(--accent-border);
-      border-radius: var(--radius); min-height: 200px;
+      border-radius: var(--radius); min-height: 190px;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 2rem; text-align: center; cursor: pointer; user-select: none;
-    }
-    .flashcard:hover { transform: translateY(-3px); }
-    .fc-word { font-size: 2rem; font-weight: 800; color: var(--primary); margin-bottom: 0.4rem; }
-    .fc-sub { color: var(--muted); font-size: 0.95rem; }
-    .fc-controls { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
-
-    .btn {
-      background: var(--primary); color: #ffffff; border: none;
-      border-radius: 0.75rem; padding: 0.7rem 1.3rem; font-weight: 600; font-size: 0.95rem; cursor: pointer;
-    }
-    .btn:hover { background: var(--primary-hover); }
-    .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
-    .btn-outline:hover { background: var(--accent-bg); border-color: var(--primary); }
-    .btn-success { background: var(--success); }
-
-    .quiz-q { font-size: 1.65rem; font-weight: 800; text-align: center; margin: 0.75rem 0 1.25rem; }
-    .quiz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; }
-    .quiz-opt {
-      background: var(--surface); color: var(--text); border: 2px solid var(--border);
-      border-radius: 0.85rem; padding: 0.9rem 1rem; font-weight: 600; font-size: 1rem; cursor: pointer; text-align: center;
-    }
-    .quiz-opt:hover { border-color: var(--primary); background: var(--accent-bg); }
-    .quiz-opt.correct { background: #d1fae5; border-color: var(--success); color: #065f46; }
-    .quiz-opt.wrong { background: #fee2e2; border-color: var(--danger); color: #991b1b; }
-
-    .spell-box { max-width: 420px; margin: 0 auto; text-align: center; }
-    .spell-input {
-      width: 100%; padding: 0.85rem 1rem; font-size: 1.2rem; font-weight: 700;
-      text-align: center; border-radius: 0.85rem; border: 2px solid var(--border);
-      background: var(--bg); color: var(--text); margin: 1rem 0;
-    }
-    .spell-msg { font-weight: 700; min-height: 1.5rem; margin-bottom: 0.85rem; }
-
-    .add-form { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
-    .add-form input {
-      flex: 1; min-width: 140px; padding: 0.65rem 0.9rem;
-      border-radius: 0.75rem; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.95rem;
-    }
-    .word-list { display: flex; flex-direction: column; gap: 0.6rem; }
-    .word-item {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0.8rem 1rem; border-radius: 0.85rem; background: var(--bg); border: 1px solid var(--border);
-    }
-    .word-item strong { color: var(--primary); font-size: 1.05rem; }
-    .word-item span { color: var(--muted); margin-left: 0.5rem; }
-    .badge-learned { font-size: 0.8rem; padding: 0.25rem 0.6rem; border-radius: 999px; background: var(--accent-bg); color: var(--primary); font-weight: 600; }
-
-    .setting-row {
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 0.75rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--border);
-    }
-    .setting-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .swatches { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-    .swatch-btn {
-      padding: 0.45rem 0.85rem; border-radius: 0.65rem; border: 1px solid var(--border);
-      background: var(--bg); color: var(--text); font-size: 0.85rem; font-weight: 600; cursor: pointer;
-    }
-    .swatch-btn.active { border-color: var(--primary); background: var(--accent-bg); color: var(--primary); }
-
-    .grades-section { margin-top: 2.25rem; }
-    .grades-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem; color: var(--text); }
-    .grades-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 1rem; }
-    .grade-card {
-      border-radius: 1.15rem; padding: 1.15rem 1.25rem;
-      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
-      cursor: pointer; border: 1px solid rgba(0, 0, 0, 0.06);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06); position: relative; overflow: hidden; min-height: 124px;
-      color: #111827; text-align: left;
-    }
-    .grade-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12); }
-    .grade-info { z-index: 2; }
-    .grade-info h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 0.15rem; color: #0f172a; }
-    .grade-words { font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 0.65rem; }
-    .grade-status {
-      display: inline-block; font-size: 0.75rem; font-weight: 700;
-      padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(255, 255, 255, 0.72); color: #334155;
-    }
-    .grade-status.active { background: #2563eb; color: #ffffff; }
-    .grade-art { flex-shrink: 0; z-index: 2; }
-
-    .hidden { display: none !important; }
-  </style>
-</head>
-<body class="smooth-ui">
+<body class="smooth-ui" data-tint="main">
   <div id="snowLayer"></div>
   <div id="snowDrift">
     <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
@@ -320,67 +273,119 @@
           </svg>
         </div>
         <span>EngliBears</span>
+        <div class="streak-pill" title="Дней подряд на сайте">🔥 <span id="dailyStreak">1</span> дн.</div>
       </div>
-      <button class="burger-btn" onclick="toggleDrawer(true)" aria-label="Меню">
-        <span></span><span></span><span></span>
-      </button>
+
+      <div class="top-stats-bar">
+        <button class="gems-badge" onclick="switchTab('pets')" title="Мои чудики">🧸 · 💎 <span id="gemCount">0</span></button>
+        <button class="profile-pill" onclick="openProfile()">👤 <span id="userNameBadge">Войти</span></button>
+        <button class="burger-btn" onclick="toggleDrawer(true)" aria-label="Меню">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="journey-banner">
-      <div class="banner-left">
-        <div class="banner-kicker">ENGLIBEARS · УЧИМ АНГЛИЙСКИЙ ВМЕСТЕ</div>
-        <h1 id="greetingTitle">Добрый вечер!<br>Я Мишка.</h1>
-        <p>Я помогу выучить английские слова. Выбери свой учебник — и начнём!</p>
-        <div class="banner-pill">
-          <span class="banner-pill-dot">+</span>
-          <span id="learnedCount">Скоро ты выучишь первое слово!</span>
+    <div class="top-hero-grid">
+      <section class="journey-banner">
+        <div class="banner-left">
+          <div class="banner-kicker">ENGLIBEARS · ТРЕНАЖЁР СЛОВ</div>
+          <h1 id="greetingTitle">Добрый вечер!<br>Я Мишка.</h1>
+          <p>Выбери свой учебник и прокачивай уровень каждый день!</p>
+          <div class="banner-pill">
+            <span class="banner-level-tag" id="levelLabel">LVL 1</span>
+            <div class="xp-mini-bar"><div id="xpFill" class="xp-mini-fill"></div></div>
+            <span id="xpText" style="font-size:0.78rem;">0 / 50 XP</span>
+          </div>
+          <div>
+            <button class="banner-cta" onclick="scrollToGrades()">
+              <strong>Начать учиться</strong>
+              <span>Учебники 2–11 классов</span>
+            </button>
+          </div>
         </div>
-        <div>
-          <button class="banner-cta" onclick="switchTab('cards')">
-            <strong>Начать учиться</strong>
-            <span>Выбери свой учебник · 2–11 классы</span>
-          </button>
-        </div>
-      </div>
 
-      <div class="mascot-stage">
-        <svg width="124" height="124" viewBox="0 0 140 140">
-          <circle cx="41" cy="36" r="16" fill="#b46936"/>
-          <circle cx="41" cy="36" r="9" fill="#f3d5b5"/>
-          <circle cx="99" cy="36" r="16" fill="#b46936"/>
-          <circle cx="99" cy="36" r="9" fill="#f3d5b5"/>
-          <path d="M40 90 C40 74 100 74 100 90 L105 126 C105 133 35 133 35 126 Z" fill="#c67d46"/>
-          <ellipse cx="70" cy="109" rx="20" ry="16" fill="#f3d5b5"/>
-          <path d="M70 95 L70 123" stroke="#9c5627" stroke-width="1.5" stroke-dasharray="3 3"/>
-          <g transform="rotate(18 33 105)">
-            <ellipse cx="33" cy="105" rx="11" ry="17" fill="#b46936"/>
-            <ellipse cx="33" cy="112" rx="6" ry="7" fill="#f3d5b5"/>
-          </g>
-          <g class="mascot-wave">
-            <g transform="rotate(-35 108 82)">
-              <ellipse cx="108" cy="82" rx="11" ry="18" fill="#b46936"/>
-              <ellipse cx="108" cy="73" rx="6" ry="7" fill="#f3d5b5"/>
+        <div class="mascot-stage">
+          <svg width="132" height="132" viewBox="0 0 180 180">
+            <defs>
+              <radialGradient id="furMain" cx="42%" cy="32%" r="68%">
+                <stop offset="0%" stop-color="#ecc08d"/>
+                <stop offset="55%" stop-color="#cf9257"/>
+                <stop offset="100%" stop-color="#9e622d"/>
+              </radialGradient>
+              <radialGradient id="furShade" cx="50%" cy="60%" r="60%">
+                <stop offset="0%" stop-color="#c98b50"/>
+                <stop offset="100%" stop-color="#8c5322"/>
+              </radialGradient>
+              <radialGradient id="creamFur" cx="50%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#fffaf0"/>
+                <stop offset="75%" stop-color="#f5dab4"/>
+                <stop offset="100%" stop-color="#e3be8e"/>
+              </radialGradient>
+              <radialGradient id="irisGrad" cx="50%" cy="65%" r="55%">
+                <stop offset="0%" stop-color="#7c3f1d"/>
+                <stop offset="70%" stop-color="#3b1908"/>
+                <stop offset="100%" stop-color="#1a0902"/>
+              </radialGradient>
+            </defs>
+            <g class="petal-float">
+              <ellipse cx="148" cy="30" rx="6.5" ry="3.8" transform="rotate(-28 148 30)" fill="#fce7f3"/>
+              <ellipse cx="161" cy="46" rx="5.5" ry="3.2" transform="rotate(18 161 46)" fill="#fbcfe8"/>
             </g>
-          </g>
-          <polygon points="70,84 58,78 58,90" fill="#ef4444"/>
-          <polygon points="70,84 82,78 82,90" fill="#ef4444"/>
-          <circle cx="70" cy="84" r="3.5" fill="#b91c1c"/>
-          <ellipse cx="70" cy="57" rx="34" ry="29" fill="#c67d46"/>
-          <path d="M70 30 L70 43" stroke="#9c5627" stroke-width="1.5" stroke-dasharray="2.5 2.5"/>
-          <ellipse cx="70" cy="65" rx="16" ry="12" fill="#f3d5b5"/>
-          <ellipse cx="70" cy="60" rx="6" ry="4.2" fill="#3e2009"/>
-          <path d="M63 68 Q70 74 77 68" stroke="#3e2009" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-          <circle cx="56" cy="53" r="4.2" fill="#271305"/>
-          <circle cx="57.5" cy="51.5" r="1.5" fill="#ffffff"/>
-          <circle cx="84" cy="53" r="4.2" fill="#271305"/>
-          <circle cx="85.5" cy="51.5" r="1.5" fill="#ffffff"/>
-          <ellipse cx="49" cy="61" rx="5.5" ry="3.2" fill="#f87171" opacity="0.55"/>
-          <ellipse cx="91" cy="61" rx="5.5" ry="3.2" fill="#f87171" opacity="0.55"/>
-        </svg>
-      </div>
-    </section>
+            <ellipse cx="90" cy="164" rx="48" ry="8" fill="#5c3312" opacity="0.25"/>
+            <g class="bear-paw-wave">
+              <path d="M58 112 C40 97 23 78 30 63 C37 50 55 59 68 85 Z" fill="url(#furMain)"/>
+              <ellipse cx="38" cy="70" rx="8.5" ry="6.8" transform="rotate(-26 38 70)" fill="#f7c8c8"/>
+              <circle cx="30" cy="61" r="2.7" fill="#f7c8c8"/><circle cx="36" cy="57" r="2.9" fill="#f7c8c8"/>
+              <circle cx="43" cy="58" r="2.9" fill="#f7c8c8"/><circle cx="49" cy="63" r="2.6" fill="#f7c8c8"/>
+            </g>
+            <ellipse cx="90" cy="126" rx="35" ry="32" fill="url(#furMain)"/>
+            <ellipse cx="90" cy="128" rx="22" ry="22" fill="url(#creamFur)"/>
+            <path d="M119 103 C136 111 138 131 121 135 C110 137 104 128 112 121" fill="url(#furMain)"/>
+            <ellipse cx="63" cy="152" rx="16.5" ry="18.5" transform="rotate(-12 63 152)" fill="url(#furShade)"/>
+            <ellipse cx="63" cy="155" rx="8.8" ry="7.2" fill="#f7c8c8"/>
+            <ellipse cx="117" cy="152" rx="16.5" ry="18.5" transform="rotate(12 117 152)" fill="url(#furShade)"/>
+            <ellipse cx="117" cy="155" rx="8.8" ry="7.2" fill="#f7c8c8"/>
+            <g class="bear-head-bob">
+              <circle cx="47" cy="43" r="19.5" fill="url(#furMain)"/><circle cx="47" cy="43" r="11" fill="url(#furShade)"/>
+              <circle cx="133" cy="43" r="19.5" fill="url(#furMain)"/><circle cx="133" cy="43" r="11" fill="url(#furShade)"/>
+              <ellipse cx="90" cy="74" rx="47" ry="40" fill="url(#furMain)"/>
+              <ellipse cx="56" cy="85" rx="8.5" ry="4.8" fill="#fb7185" opacity="0.34"/>
+              <ellipse cx="124" cy="85" rx="8.5" ry="4.8" fill="#fb7185" opacity="0.34"/>
+              <g class="bear-blink">
+                <ellipse cx="68" cy="74" rx="11" ry="12.5" fill="url(#irisGrad)"/>
+                <circle cx="64.5" cy="69" r="4.2" fill="#ffffff"/>
+                <ellipse cx="112" cy="74" rx="11" ry="12.5" fill="url(#irisGrad)"/>
+                <circle cx="108.5" cy="69" r="4.2" fill="#ffffff"/>
+              </g>
+              <ellipse cx="90" cy="89" rx="15.5" ry="11.5" fill="url(#creamFur)"/>
+              <path d="M85.2 84 Q90 82.3 94.8 84 Q93.2 89 90 89.5 Q86.8 89 85.2 84 Z" fill="#36180a"/>
+              <path d="M90 89.5 L90 93.5 M82.5 93 Q86.2 97.2 90 93.5 Q93.8 97.2 97.5 93" stroke="#36180a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <aside class="missions-card">
+        <div class="missions-head">
+          <h3>🎯 Миссии дня</h3>
+          <span class="fc-sub" id="streakText" style="font-size:0.78rem; font-weight:700;">Серия: 0</span>
+        </div>
+        <div class="mission-item">
+          <div class="m-top"><span>10 верных ответов подряд</span><span id="m1Reward" class="m-reward">+25 💎</span></div>
+          <div class="m-bar"><div id="m1Bar" class="m-fill"></div></div>
+        </div>
+        <div class="mission-item">
+          <div class="m-top"><span>Выучить 10 слов за день</span><span id="m2Reward" class="m-reward">+30 💎</span></div>
+          <div class="m-bar"><div id="m2Bar" class="m-fill"></div></div>
+        </div>
+        <div class="mission-item">
+          <div class="m-top"><span>5 слов в «Письме» без ошибок</span><span id="m3Reward" class="m-reward">+35 💎</span></div>
+          <div class="m-bar"><div id="m3Bar" class="m-fill"></div></div>
+        </div>
+      </aside>
+    </div>
 
     <nav class="tabs">
       <button class="chip-btn active" data-tab="cards" onclick="switchTab('cards')">🃏 Карточки</button>
@@ -388,11 +393,11 @@
       <button class="chip-btn" data-tab="spell" onclick="switchTab('spell')">✍️ Письмо</button>
       <button class="chip-btn" data-tab="listen" onclick="switchTab('listen')">🎧 На слух</button>
       <button class="chip-btn" data-tab="dict" onclick="switchTab('dict')">📚 Словарь</button>
+      <button class="chip-btn" data-tab="pets" onclick="switchTab('pets')">🐾 Чудики</button>
     </nav>
-
     <section id="tab-cards" class="card">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span class="fc-sub" id="cardProgress">Слово 1 из 10</span>
+        <span class="fc-sub" id="cardProgress">Слово 1 из 5</span>
         <button class="btn btn-outline" style="padding:0.35rem 0.75rem; font-size:0.85rem;" onclick="speakWord()">🔊 Озвучить</button>
       </div>
       <div class="flashcard-wrap">
@@ -434,7 +439,7 @@
     <section id="tab-listen" class="card hidden">
       <div class="fc-sub" style="text-align:center;">Послушай слово и выбери его перевод:</div>
       <div style="text-align:center; margin:1.25rem 0;">
-        <button class="btn" style="font-size:1.15rem; padding:0.9rem 1.8rem;" onclick="playListen()">🔊 Прослушать слово</button>
+        <button class="btn" style="font-size:1.1rem; padding:0.85rem 1.6rem;" onclick="playListen()">🔊 Прослушать слово</button>
       </div>
       <div class="quiz-grid" id="listenOptions"></div>
       <div style="text-align:center; margin-top:1.25rem;">
@@ -451,22 +456,48 @@
       <div class="word-list" id="wordList"></div>
     </section>
 
-    <section class="grades-section">
+    <section id="tab-pets" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+        <div>
+          <h2 style="font-size:1.25rem; font-weight:800;">🐾 Мои чудики</h2>
+          <div class="fc-sub">Открывай питомцев за кристаллики 💎</div>
+        </div>
+      </div>
+      <div id="petsGrid" class="grades-grid"></div>
+    </section>
+
+    <section id="bookScreen" class="book-view hidden">
+      <div class="book-topbar">
+        <button class="btn btn-outline" onclick="closeBookScreen()">← Все учебники</button>
+        <span id="bookStatsBadge" class="badge-learned">Выбери любой урок ниже</span>
+      </div>
+      <div id="bookHeroBanner" class="book-hero">
+        <div>
+          <div style="font-size:0.75rem; font-weight:800; text-transform:uppercase; opacity:0.75;">Учебник Spotlight</div>
+          <h2 id="bookHeroTitle">2 класс</h2>
+          <div id="bookHeroSub" style="font-size:0.9rem; font-weight:600; opacity:0.85;">Все модули и уроки</div>
+        </div>
+        <div style="font-size:2.6rem;">🧸📚</div>
+      </div>
+      <div id="modulesContainer"></div>
+    </section>
+
+    <section id="gradesSection" class="grades-section">
       <h2 class="grades-title">Выбери учебник</h2>
       <div id="gradesGrid" class="grades-grid"></div>
     </section>
   </main>
+
   <div id="drawerBackdrop" class="drawer-backdrop hidden" onclick="toggleDrawer(false)"></div>
   <aside id="sideDrawer" class="side-drawer hidden">
     <div class="drawer-head">
-      <h2>⚙️ Настройки и оформление</h2>
+      <h2>⚙️ Настройки</h2>
       <button class="close-drawer" onclick="toggleDrawer(false)">✕</button>
     </div>
 
     <div class="setting-row">
       <div style="width:100%; margin-bottom:0.4rem;">
         <strong>Режим экрана</strong>
-        <div class="fc-sub">Выбери светлый или тёмный стиль</div>
       </div>
       <div class="swatches" style="width:100%;">
         <button id="btnLightMode" class="swatch-btn active" style="flex:1; text-align:center;" onclick="setMode('light')">☀️ Светлая</button>
@@ -477,21 +508,19 @@
     <div id="lightThemesBox" class="setting-row">
       <div style="width:100%; margin-bottom:0.4rem;">
         <strong>☀️ Светлые темы</strong>
-        <div class="fc-sub">Цвета для дневного режима</div>
       </div>
       <div class="swatches">
-        <button class="swatch-btn active" onclick="setLightTint('', this)">Синяя</button>
+        <button class="swatch-btn active" onclick="setLightTint('main', this)">Основная</button>
         <button class="swatch-btn" onclick="setLightTint('pink', this)">Розовая</button>
         <button class="swatch-btn" onclick="setLightTint('blue', this)">Небесная</button>
         <button class="swatch-btn" onclick="setLightTint('lavender', this)">Лаванда</button>
-        <button class="swatch-btn" onclick="setLightTint('kreed', this)">Егор Крид</button>
+        <button class="swatch-btn" onclick="setLightTint('', this)">Синяя</button>
       </div>
     </div>
 
     <div id="darkThemesBox" class="setting-row hidden">
       <div style="width:100%; margin-bottom:0.4rem;">
         <strong>🌙 Тёмные темы</strong>
-        <div class="fc-sub">Цвета для ночного режима</div>
       </div>
       <div class="swatches">
         <button class="swatch-btn" onclick="setDarkTint('', this)">Ночной синий</button>
@@ -504,7 +533,6 @@
     <div class="setting-row desktop-only-item">
       <div style="width:100%; margin-bottom:0.4rem;">
         <strong>Курсор мыши (для ПК)</strong>
-        <div class="fc-sub">Работает на странице сайта</div>
       </div>
       <div class="swatches">
         <button class="swatch-btn active" onclick="setCursor('', this)">Обычный</button>
@@ -523,96 +551,216 @@
     </div>
 
     <div class="setting-row">
-      <div>
-        <strong>Плавные анимации</strong>
-        <div class="fc-sub">Мягкие переходы кнопок</div>
-      </div>
+      <div><strong>Плавные анимации</strong></div>
       <button class="btn btn-outline" id="animBtn" onclick="toggleAnim()">Включены</button>
     </div>
 
     <div class="setting-row">
-      <div>
-        <strong>Новогодний снег ❄️</strong>
-        <div class="fc-sub">Снежинки и сугроб за 30 сек</div>
-      </div>
+      <div><strong>Новогодний снег ❄️</strong></div>
       <button class="btn btn-outline" id="snowBtn" onclick="toggleSnow()">Выключен</button>
     </div>
   </aside>
 
-  <script>
-    const defaultWords = [
-      { en: "Bear", ru: "Медведь", learned: false },
-      { en: "Knowledge", ru: "Знание", learned: false },
-      { en: "Success", ru: "Успех", learned: false },
-      { en: "Adventure", ru: "Приключение", learned: false },
-      { en: "Freedom", ru: "Свобода", learned: false },
-      { en: "Confidence", ru: "Уверенность", learned: false },
-      { en: "Discover", ru: "Открывать, узнавать", learned: false },
-      { en: "Journey", ru: "Путешествие", learned: false },
-      { en: "Wisdom", ru: "Мудрость", learned: false },
-      { en: "Future", ru: "Будущее", learned: false }
-    ];
-
+  <div id="profileModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeProfile()">
+    <div class="profile-modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="font-size:1.2rem; font-weight:800;">👤 Мой аккаунт EngliBears</h2>
+        <button class="close-drawer" onclick="closeProfile()">✕</button>
+      </div>
+      <div style="display:flex; gap:0.5rem;">
+        <input type="text" id="usernameInput" placeholder="Введи своё имя..." style="flex:1; padding:0.65rem 0.9rem; border-radius:0.75rem; border:1px solid var(--border); background:var(--bg); color:var(--text); font-weight:600;">
+        <button class="btn" onclick="saveUsername()">Войти</button>
+      </div>
+      <div class="stat-boxes">
+        <div class="stat-box"><strong id="pLvl">LVL 1</strong><span>Уровень</span></div>
+        <div class="stat-box"><strong id="pStreak">🔥 1</strong><span>Дней подряд</span></div>
+        <div class="stat-box"><strong id="pGems">💎 0</strong><span>Кристаллы</span></div>
+      </div>
+      <div style="background:var(--accent-bg); border:1px solid var(--accent-border); border-radius:1rem; padding:0.85rem;">
+        <strong style="font-size:0.88rem; display:block; margin-bottom:0.3rem;">☁️ Код сохранения прогресса</strong>
+        <textarea id="saveCodeBox" class="save-code-area" readonly></textarea>
+        <div style="display:flex; gap:0.5rem; margin-top:0.5rem;">
+          <button class="btn btn-outline" style="flex:1; padding:0.45rem; font-size:0.8rem;" onclick="copySaveCode()">📋 Скопировать</button>
+          <button class="btn btn-success" style="flex:1; padding:0.45rem; font-size:0.8rem;" onclick="importSaveCode()">📥 Загрузить</button>
+        </div>
+      </div>
+    </div>
+  </div>
     const gradesData = [
-      { grade: 2, count: "274 слова", bg: "linear-gradient(135deg, #bae6fd, #e0f2fe)", words: [{en:"Cat",ru:"Кот"},{en:"Dog",ru:"Собака"},{en:"Sun",ru:"Солнце"},{en:"Red",ru:"Красный"},{en:"Book",ru:"Книга"}] },
-      { grade: 3, count: "436 слов", bg: "linear-gradient(135deg, #c7d2fe, #e0e7ff)", words: [{en:"Family",ru:"Семья"},{en:"School",ru:"Школа"},{en:"Friend",ru:"Друг"},{en:"Apple",ru:"Яблоко"},{en:"Water",ru:"Вода"}] },
-      { grade: 4, count: "384 слова", bg: "linear-gradient(135deg, #fed7aa, #ffedd5)", words: [{en:"Weather",ru:"Погода"},{en:"Season",ru:"Время года"},{en:"Winter",ru:"Зима"},{en:"Summer",ru:"Лето"},{en:"Travel",ru:"Путешествовать"}] },
-      { grade: 5, count: "1507 слов", bg: "linear-gradient(135deg, #fecdd3, #ffe4e6)", words: [{en:"Subject",ru:"Предмет"},{en:"History",ru:"История"},{en:"Language",ru:"Язык"},{en:"Country",ru:"Страна"},{en:"Capital",ru:"Столица"}] },
-      { grade: 6, count: "1148 слов", bg: "linear-gradient(135deg, #a7f3d0, #d1fae5)", words: [{en:"Nature",ru:"Природа"},{en:"Forest",ru:"Лес"},{en:"Mountain",ru:"Гора"},{en:"Island",ru:"Остров"},{en:"Protect",ru:"Защищать"}] },
-      { grade: 7, count: "1222 слова", bg: "linear-gradient(135deg, #fde68a, #fef3c7)", words: [{en:"Victory",ru:"Победа"},{en:"Contest",ru:"Соревнование"},{en:"Healthy",ru:"Здоровый"},{en:"Advice",ru:"Совет"},{en:"Success",ru:"Успех"}] },
-      { grade: 8, count: "2261 слово", bg: "linear-gradient(135deg, #ddd6fe, #ede9fe)", words: [{en:"Science",ru:"Наука"},{en:"Invention",ru:"Изобретение"},{en:"Society",ru:"Общество"},{en:"Culture",ru:"Культура"},{en:"Freedom",ru:"Свобода"}] },
-      { grade: 9, count: "2199 слов", bg: "linear-gradient(135deg, #99f6e4, #ccfbf1)", words: [{en:"Future",ru:"Будущее"},{en:"Career",ru:"Карьера"},{en:"Choice",ru:"Выбор"},{en:"Respect",ru:"Уважение"},{en:"Memory",ru:"Память"}] },
-      { grade: 10, count: "2280 слов", bg: "linear-gradient(135deg, #bae6fd, #cffafe)", words: [{en:"Challenge",ru:"Вызов"},{en:"Achieve",ru:"Достигать"},{en:"Opinion",ru:"Мнение"},{en:"Benefit",ru:"Польза"},{en:"Support",ru:"Поддержка"}] },
-      { grade: 11, count: "2450 слов", bg: "linear-gradient(135deg, #fbcfe8, #fae8ff)", words: [{en:"Ambition",ru:"Амбиция"},{en:"Progress",ru:"Прогресс"},{en:"Solution",ru:"Решение"},{en:"Purpose",ru:"Цель"},{en:"Wisdom",ru:"Мудрость"}] }
+      { grade: 2, count: "274 слова", sky: "linear-gradient(135deg, #bae6fd, #e0f2fe)", modules: [
+        { title: "Starter Module · Let's Go!", lessons: [
+          { name: "Lesson 1 · Hello!", words: [{en:"Hello",ru:"Привет"},{en:"Goodbye",ru:"Пока"},{en:"Name",ru:"Имя"},{en:"Friend",ru:"Друг"}] },
+          { name: "Lesson 2 · My Family", words: [{en:"Mummy",ru:"Мамочка"},{en:"Daddy",ru:"Папочка"},{en:"Sister",ru:"Сестра"},{en:"Brother",ru:"Брат"},{en:"Grandma",ru:"Бабушка"}] },
+          { name: "Lesson 3 · Colours", words: [{en:"Red",ru:"Красный"},{en:"Blue",ru:"Синий"},{en:"Green",ru:"Зелёный"},{en:"Yellow",ru:"Жёлтый"}] }
+        ]},
+        { title: "Module 1 · My Home!", lessons: [
+          { name: "Lesson 1a · My House", words: [{en:"House",ru:"Дом"},{en:"Chair",ru:"Стул"},{en:"Table",ru:"Стол"},{en:"Bed",ru:"Кровать"},{en:"Garden",ru:"Сад"}] },
+          { name: "Lesson 2a · Rooms", words: [{en:"Kitchen",ru:"Кухня"},{en:"Bedroom",ru:"Спальня"},{en:"Bathroom",ru:"Ванная"},{en:"Living room",ru:"Гостиная"}] }
+        ]},
+        { title: "Module 2 · My Birthday!", lessons: [
+          { name: "Lesson 4a · Yummy Chocolate!", words: [{en:"Apple",ru:"Яблоко"},{en:"Banana",ru:"Банан"},{en:"Chocolate",ru:"Шоколад"},{en:"Cake",ru:"Торт"},{en:"Milk",ru:"Молоко"}] }
+        ]},
+        { title: "Module 3 · My Animals!", lessons: [
+          { name: "Lesson 7a · Animals", words: [{en:"Cat",ru:"Кот"},{en:"Dog",ru:"Собака"},{en:"Fish",ru:"Рыба"},{en:"Frog",ru:"Лягушка"},{en:"Chimp",ru:"Шимпанзе"}] }
+        ]}
+      ]},
+      { grade: 3, count: "436 слов", sky: "linear-gradient(135deg, #c7d2fe, #e0e7ff)", modules: [
+        { title: "Module 1 · School Days!", lessons: [
+          { name: "Unit 1a · School Again!", words: [{en:"School",ru:"Школа"},{en:"Pen",ru:"Ручка"},{en:"Pencil",ru:"Карандаш"},{en:"Rubber",ru:"Ластик"},{en:"Ruler",ru:"Линейка"}] },
+          { name: "Unit 2a · Subjects", words: [{en:"English",ru:"Английский"},{en:"Maths",ru:"Математика"},{en:"History",ru:"История"},{en:"Art",ru:"ИЗО"}] }
+        ]},
+        { title: "Module 2 · Family Moments!", lessons: [
+          { name: "Unit 3a · Family Tree", words: [{en:"Mother",ru:"Мама"},{en:"Father",ru:"Папа"},{en:"Grandmother",ru:"Бабушка"},{en:"Grandfather",ru:"Дедушка"}] }
+        ]}
+      ]},
+      { grade: 4, count: "384 слова", sky: "linear-gradient(135deg, #fed7aa, #ffedd5)", modules: [
+        { title: "Module 1 · Family & Friends!", lessons: [
+          { name: "Unit 1a · Appearance", words: [{en:"Tall",ru:"Высокий"},{en:"Short",ru:"Невысокий"},{en:"Slim",ru:"Стройный"},{en:"Kind",ru:"Добрый"},{en:"Clever",ru:"Умный"}] }
+        ]},
+        { title: "Module 2 · A Working Day!", lessons: [
+          { name: "Unit 3a · Professions", words: [{en:"Baker",ru:"Пекарь"},{en:"Mechanic",ru:"Механик"},{en:"Postman",ru:"Почтальон"},{en:"Waiter",ru:"Официант"}] }
+        ]}
+      ]},
+      { grade: 5, count: "1507 слов", sky: "linear-gradient(135deg, #fecdd3, #ffe4e6)", modules: [
+        { title: "Module 1 · School Days", lessons: [
+          { name: "1a · School!", words: [{en:"Subject",ru:"Предмет"},{en:"Timetable",ru:"Расписание"},{en:"Break",ru:"Перемена"},{en:"Dictionary",ru:"Словарь"}] }
+        ]},
+        { title: "Module 2 · That's Me!", lessons: [
+          { name: "2a · Countries", words: [{en:"Country",ru:"Страна"},{en:"Nationality",ru:"Национальность"},{en:"Capital",ru:"Столица"},{en:"Language",ru:"Язык"}] }
+        ]}
+      ]},
+      { grade: 6, count: "1148 слов", sky: "linear-gradient(135deg, #a7f3d0, #d1fae5)", modules: [
+        { title: "Module 1 · Who's Who?", lessons: [
+          { name: "1a · Family Members", words: [{en:"Relative",ru:"Родственник"},{en:"Twins",ru:"Близнецы"},{en:"Nephew",ru:"Племянник"},{en:"Niece",ru:"Племянница"}] }
+        ]}
+      ]},
+      { grade: 7, count: "1222 слова", sky: "linear-gradient(135deg, #fde68a, #fef3c7)", modules: [
+        { title: "Module 1 · Lifestyles", lessons: [
+          { name: "1a · City & Country", words: [{en:"Lifestyle",ru:"Образ жизни"},{en:"Peaceful",ru:"Спокойный"},{en:"Crowded",ru:"Многолюдный"},{en:"Convenient",ru:"Удобный"}] }
+        ]}
+      ]},
+      { grade: 8, count: "2261 слово", sky: "linear-gradient(135deg, #ddd6fe, #ede9fe)", modules: [
+        { title: "Module 1 · Socialising", lessons: [
+          { name: "1a · Character", words: [{en:"Confidence",ru:"Уверенность"},{en:"Sociable",ru:"Общительный"},{en:"Patient",ru:"Терпеливый"},{en:"Generous",ru:"Щедрый"}] }
+        ]}
+      ]},
+      { grade: 9, count: "2199 слов", sky: "linear-gradient(135deg, #99f6e4, #ccfbf1)", modules: [
+        { title: "Module 1 · Celebrations", lessons: [
+          { name: "1a · Festivals", words: [{en:"Celebration",ru:"Празднование"},{en:"Tradition",ru:"Традиция"},{en:"Fireworks",ru:"Фейерверк"},{en:"Superstition",ru:"Суеверие"}] }
+        ]}
+      ]},
+      { grade: 10, count: "2280 слов", sky: "linear-gradient(135deg, #bae6fd, #cffafe)", modules: [
+        { title: "Module 1 · Strong Ties", lessons: [
+          { name: "1a · Relationships", words: [{en:"Supportive",ru:"Поддерживающий"},{en:"Loyal",ru:"Верный"},{en:"Selfish",ru:"Эгоистичный"},{en:"Compromise",ru:"Компромисс"}] }
+        ]}
+      ]},
+      { grade: 11, count: "2450 слов", sky: "linear-gradient(135deg, #fbcfe8, #fae8ff)", modules: [
+        { title: "Module 1 · Relationships", lessons: [
+          { name: "1a · Generations", words: [{en:"Generation",ru:"Поколение"},{en:"Ancestor",ru:"Предок"},{en:"Heritage",ru:"Наследие"},{en:"Responsibility",ru:"Ответственность"}] }
+        ]}
+      ]}
     ];
 
-    let words = JSON.parse(localStorage.getItem('englibears_words')) || defaultWords;
-    let activeGrade = Number(localStorage.getItem('englibears_grade')) || 0;
-    let currentIndex = 0;
-    let isFlipped = false;
-    let spellTarget = words[0];
-    let listenTarget = words[0];
+    const petsCatalog = [
+      { id: 'bear', emoji: '🧸', name: 'Плюшевый Мишка', desc: 'Твой первый друг', price: 0, bg: 'linear-gradient(135deg, #fef3c7, #fde68a)' },
+      { id: 'fox', emoji: '🦊', name: 'Лисёнок-умник', desc: 'Помогает в тестах', price: 15, bg: 'linear-gradient(135deg, #ffedd5, #fed7aa)' },
+      { id: 'owl', emoji: '🦉', name: 'Совёнок-профессор', desc: 'Мастер сложных слов', price: 30, bg: 'linear-gradient(135deg, #e0e7ff, #c7d2fe)' },
+      { id: 'panda', emoji: '🐼', name: 'Панда-путешественник', desc: 'Любит новые темы', price: 45, bg: 'linear-gradient(135deg, #d1fae5, #a7f3d0)' },
+      { id: 'dino', emoji: '🦖', name: 'Дино-полиглот', desc: 'Знает все времена', price: 60, bg: 'linear-gradient(135deg, #ccfbf1, #99f6e4)' },
+      { id: 'unicorn', emoji: '🦄', name: 'Единорог-мечта', desc: 'Легендарный чудик', price: 100, bg: 'linear-gradient(135deg, #fae8ff, #f5d0fe)' }
+    ];
 
+    let words = JSON.parse(localStorage.getItem('englibears_words')) || [
+      { en: "Bear", ru: "Медведь", learned: false }, { en: "Knowledge", ru: "Знание", learned: false },
+      { en: "Success", ru: "Успех", learned: false }, { en: "Adventure", ru: "Приключение", learned: false },
+      { en: "Freedom", ru: "Свобода", learned: false }
+    ];
+    let activeGrade = Number(localStorage.getItem('englibears_grade')) || 0;
+    let currentIndex = 0, isFlipped = false;
+    let spellTarget = words[0], listenTarget = words[0];
+    let xp = Number(localStorage.getItem('englibears_xp')) || 0;
+    let gems = Number(localStorage.getItem('englibears_gems')) || 0;
+    let streak = 0, spellStreak = 0, todayLearned = Number(localStorage.getItem('eb_today_learned')) || 0;
+    let m1Done = localStorage.getItem('eb_m1') === '1', m2Done = localStorage.getItem('eb_m2') === '1', m3Done = localStorage.getItem('eb_m3') === '1';
+    let ownedPets = JSON.parse(localStorage.getItem('eb_owned_pets')) || ['bear'];
+    let activePet = localStorage.getItem('eb_active_pet') || 'bear';
+    let userName = localStorage.getItem('eb_username') || 'Войти';
     function say(text) {
       if ('speechSynthesis' in window) {
         speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'en-US';
-        speechSynthesis.speak(u);
+        const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; speechSynthesis.speak(u);
       }
     }
-
-    function saveWords() {
-      localStorage.setItem('englibears_words', JSON.stringify(words));
-      updateStats();
+    function addXP(pts) {
+      xp += pts; localStorage.setItem('englibears_xp', xp);
+      const lvl = Math.floor(xp / 50) + 1, cur = xp % 50;
+      document.getElementById('levelLabel').textContent = `LVL ${lvl}`;
+      document.getElementById('xpFill').style.width = ((cur / 50) * 100) + '%';
+      document.getElementById('xpText').textContent = `${cur} / 50 XP`;
     }
-
+    function addGems(n) {
+      gems += n; localStorage.setItem('englibears_gems', gems); updatePetBadge();
+    }
+    function recordSuccess(isSpell) {
+      addXP(10); streak++;
+      document.getElementById('streakText').textContent = `Серия: ${streak}`;
+      if (!m1Done) {
+        document.getElementById('m1Bar').style.width = Math.min(100, (streak / 10) * 100) + '%';
+        if (streak >= 10) {
+          m1Done = true; localStorage.setItem('eb_m1', '1');
+          document.getElementById('m1Reward').textContent = '✓ +25 💎';
+          document.getElementById('m1Reward').classList.add('done'); addGems(25);
+        }
+      }
+      if (isSpell) {
+        spellStreak++;
+        if (!m3Done) {
+          document.getElementById('m3Bar').style.width = Math.min(100, (spellStreak / 5) * 100) + '%';
+          if (spellStreak >= 5) {
+            m3Done = true; localStorage.setItem('eb_m3', '1');
+            document.getElementById('m3Reward').textContent = '✓ +35 💎';
+            document.getElementById('m3Reward').classList.add('done'); addGems(35);
+          }
+        }
+      }
+    }
+    function recordFail(isSpell) {
+      streak = 0; document.getElementById('streakText').textContent = 'Серия: 0';
+      if (!m1Done) document.getElementById('m1Bar').style.width = '0%';
+      if (isSpell) { spellStreak = 0; if (!m3Done) document.getElementById('m3Bar').style.width = '0%'; }
+    }
+    function saveWords() { localStorage.setItem('englibears_words', JSON.stringify(words)); updateStats(); }
     function updateStats() {
-      const done = words.filter(w => w.learned).length;
-      document.getElementById('learnedCount').textContent = done === 0
-        ? 'Скоро ты выучишь первое слово!'
-        : `Выучено слов: ${done} из ${words.length}`;
-    }
-
-    function renderCard() {
-      if (!words.length) return;
-      const item = words[currentIndex];
-      isFlipped = false;
-      document.getElementById('fcMain').textContent = item.en;
-      document.getElementById('fcHint').textContent = 'Нажми на карточку, чтобы увидеть перевод';
       document.getElementById('cardProgress').textContent = `Слово ${currentIndex + 1} из ${words.length}`;
     }
-
+    function renderCard() {
+      if (!words.length) return;
+      const item = words[currentIndex]; isFlipped = false;
+      document.getElementById('fcMain').textContent = item.en;
+      document.getElementById('fcHint').textContent = 'Нажми на карточку, чтобы увидеть перевод';
+      updateStats();
+    }
     function flipCard() {
-      const item = words[currentIndex];
-      isFlipped = !isFlipped;
+      const item = words[currentIndex]; isFlipped = !isFlipped;
       document.getElementById('fcMain').textContent = isFlipped ? item.ru : item.en;
       document.getElementById('fcHint').textContent = isFlipped ? 'Перевод (нажми, чтобы вернуть)' : 'Нажми на карточку, чтобы увидеть перевод';
     }
-
     function nextCard() { currentIndex = (currentIndex + 1) % words.length; renderCard(); }
     function prevCard() { currentIndex = (currentIndex - 1 + words.length) % words.length; renderCard(); }
-    function markLearned() { words[currentIndex].learned = true; saveWords(); nextCard(); }
+    function markLearned() {
+      if (!words[currentIndex].learned) {
+        words[currentIndex].learned = true; todayLearned++; localStorage.setItem('eb_today_learned', todayLearned); addXP(10);
+        if (!m2Done) {
+          document.getElementById('m2Bar').style.width = Math.min(100, (todayLearned / 10) * 100) + '%';
+          if (todayLearned >= 10) {
+            m2Done = true; localStorage.setItem('eb_m2', '1');
+            document.getElementById('m2Reward').textContent = '✓ +30 💎';
+            document.getElementById('m2Reward').classList.add('done'); addGems(30);
+          }
+        }
+      }
+      saveWords(); nextCard();
+    }
     function speakWord() { say(words[currentIndex].en); }
 
     function makeOptions(target, containerId) {
@@ -622,24 +770,80 @@
         if (!opts.includes(rand)) opts.push(rand);
       }
       opts.sort(() => Math.random() - 0.5);
-      const box = document.getElementById(containerId);
-      box.innerHTML = '';
+      const box = document.getElementById(containerId); box.innerHTML = '';
       opts.forEach(opt => {
-        const btn = document.createElement('button');
-        btn.className = 'quiz-opt';
-        btn.textContent = opt;
+        const btn = document.createElement('button'); btn.className = 'quiz-opt'; btn.textContent = opt;
         btn.onclick = () => {
-          if (opt === target.ru) { btn.classList.add('correct'); target.learned = true; saveWords(); }
-          else { btn.classList.add('wrong'); }
+          if (opt === target.ru) { btn.classList.add('correct'); target.learned = true; saveWords(); recordSuccess(false); }
+          else { btn.classList.add('wrong'); recordFail(false); }
         };
         box.appendChild(btn);
       });
     }
-
-    function nextQuiz() {
-      const target = words[Math.floor(Math.random() * words.length)];
-      document.getElementById('quizWord').textContent = target.en;
-      makeOptions(target, 'quizOptions');
+    function nextQuiz() { const t = words[Math.floor(Math.random() * words.length)]; document.getElementById('quizWord').textContent = t.en; makeOptions(t, 'quizOptions'); }
+    function nextSpell() { spellTarget = words[Math.floor(Math.random() * words.length)]; document.getElementById('spellRu').textContent = spellTarget.ru; document.getElementById('spellInput').value = ''; document.getElementById('spellMsg').textContent = ''; }
+    function hintSpell() { document.getElementById('spellMsg').style.color = 'var(--primary)'; document.getElementById('spellMsg').textContent = `Подсказка: начинается на «${spellTarget.en[0]}...» (${spellTarget.en.length} букв)`; }
+    function checkSpell() {
+      const val = document.getElementById('spellInput').value.trim().toLowerCase(), msg = document.getElementById('spellMsg');
+      if (val === spellTarget.en.toLowerCase()) {
+        msg.style.color = 'var(--success)'; msg.textContent = '✓ Верно!';
+        spellTarget.learned = true; saveWords(); say(spellTarget.en); recordSuccess(true);
+      } else {
+        msg.style.color = 'var(--danger)'; msg.textContent = `✕ Неверно. Правильно: ${spellTarget.en}`; recordFail(true);
+      }
     }
+    function nextListen() { listenTarget = words[Math.floor(Math.random() * words.length)]; makeOptions(listenTarget, 'listenOptions'); say(listenTarget.en); }
+    function playListen() { say(listenTarget.en); }
 
-    function nextSpell() {
+    function renderDict() {
+      const list = document.getElementById('wordList'); list.innerHTML = '';
+      words.forEach((w, idx) => {
+        const row = document.createElement('div'); row.className = 'word-item';
+        row.innerHTML = `<div><strong>${w.en}</strong><span>— ${w.ru}</span></div><div style="display:flex; gap:0.5rem; align-items:center;">${w.learned ? '<span class="badge-learned">Выучено</span>' : ''}<button class="btn btn-outline" style="padding:0.25rem 0.6rem; font-size:0.8rem;" onclick="deleteWord(${idx})">✕</button></div>`;
+        list.appendChild(row);
+      });
+    }
+    function addWord(e) {
+      e.preventDefault(); const en = document.getElementById('newEn').value.trim(), ru = document.getElementById('newRu').value.trim();
+      if (!en || !ru) return; words.unshift({ en, ru, learned: false });
+      document.getElementById('newEn').value = ''; document.getElementById('newRu').value = ''; saveWords(); renderDict();
+    }
+    function deleteWord(idx) {
+      if (words.length <= 1) return; words.splice(idx, 1); if (currentIndex >= words.length) currentIndex = 0; saveWords(); renderDict(); renderCard();
+    }
+    function switchTab(name) {
+      ['cards', 'quiz', 'spell', 'listen', 'dict', 'pets'].forEach(t => document.getElementById('tab-' + t).classList.toggle('hidden', t !== name));
+      document.querySelectorAll('.tabs .chip-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      if (name === 'quiz') nextQuiz(); if (name === 'spell') nextSpell(); if (name === 'listen') nextListen(); if (name === 'dict') renderDict(); if (name === 'pets') renderPets();
+    }
+    function scrollToGrades() { document.getElementById('gradesSection').scrollIntoView({ behavior: 'smooth' }); }
+    function closeBookScreen() { document.getElementById('bookScreen').classList.add('hidden'); document.getElementById('gradesSection').classList.remove('hidden'); }
+    function openLesson(g, mIdx, lIdx) {
+      const book = gradesData.find(x => x.grade === g); if (!book) return;
+      const les = book.modules[mIdx].lessons[lIdx];
+      words = les.words.map(w => ({ en: w.en, ru: w.ru, learned: false })); currentIndex = 0;
+      saveWords(); renderCard(); switchTab('cards');
+      document.getElementById('bookStatsBadge').textContent = `✓ Загружен: ${les.name}`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function selectGrade(g) {
+      const book = gradesData.find(x => x.grade === g); if (!book) return;
+      activeGrade = g; localStorage.setItem('englibears_grade', g); renderGrades();
+      document.getElementById('gradesSection').classList.add('hidden');
+      const screen = document.getElementById('bookScreen'); screen.classList.remove('hidden');
+      document.getElementById('bookHeroBanner').style.background = book.sky;
+      document.getElementById('bookHeroTitle').textContent = `${g} класс · Spotlight ${g}`;
+      document.getElementById('bookHeroSub').textContent = `${book.count} · Выбери модуль и урок`;
+      const container = document.getElementById('modulesContainer'); container.innerHTML = '';
+      book.modules.forEach((mod, mIdx) => {
+        const mCard = document.createElement('div'); mCard.className = 'module-card';
+        let lHtml = mod.lessons.map((les, lIdx) => `<button class="lesson-btn" onclick="openLesson(${g}, ${mIdx}, ${lIdx})"><strong>${les.name}</strong><span>Слов: ${les.words.length} · Начать →</span></button>`).join('');
+        mCard.innerHTML = `<div class="module-header"><span>📖 ${mod.title}</span><span class="fc-sub">${mod.lessons.length} ур.</span></div><div class="lessons-list">${lHtml}</div>`;
+        container.appendChild(mCard);
+      });
+      screen.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function renderGrades() {
+      const grid = document.getElementById('gradesGrid'); grid.innerHTML = '';
+      gradesData.forEach(item => {
+        const isCur = activeGrade === item.grade, card = document.createElement('button');

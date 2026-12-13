@@ -3,810 +3,282 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EngliBears — Умный тренажёр английских слов</title>
+  <title>EngliBears — Тренажёр слов</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23fef3c7'/%3E%3Ccircle cx='26' cy='31' r='15' fill='%23b46936'/%3E%3Ccircle cx='74' cy='31' r='15' fill='%23b46936'/%3E%3Cpath d='M50 26 C69 26 85 39 85 57 C85 75 70 86 50 86 C30 86 15 75 15 57 C15 39 31 26 50 26 Z' fill='%23c67d46'/%3E%3C/svg%3E">
   <style>
     :root {
-      --bg: #f4f5f7; --surface: #ffffff; --text: #111827; --muted: #6b7280;
-      --primary: #2563eb; --primary-hover: #1d4ed8; --accent-bg: #eff6ff;
-      --accent-border: #bfdbfe; --border: #e5e7eb;
-      --banner-grad: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
-      --success: #10b981; --danger: #ef4444;
-      --shadow: 0 10px 28px rgba(0, 0, 0, 0.07); --radius: 1.2rem;
+      --bg: #f4f5f7; --card: #ffffff; --text: #111827; --muted: #6b7280;
+      --primary: #2563eb; --accent: #eff6ff; --border: #e5e7eb;
+      --ok: #10b981; --err: #ef4444;
     }
-
-    /* Светлые темы */
-    body[data-theme="main"]:not(.dark-mode) {
-      --bg: #f4f4f5; --surface: #ffffff; --text: #09090b; --muted: #52525b;
-      --primary: #18181b; --primary-hover: #000000; --accent-bg: #fef9c3;
-      --accent-border: #eab308; --border: #d4d4d8;
-      --banner-grad: linear-gradient(135deg, #18181b 0%, #3f3f46 100%);
+    body.dark {
+      --bg: #111115; --card: #1c1c22; --text: #f3f4f6; --muted: #9ca3af;
+      --primary: #3b82f6; --accent: #1e293b; --border: #2e2e36;
     }
-    body[data-theme="pink"]:not(.dark-mode) {
-      --bg: #fdf2f8; --primary: #db2777; --primary-hover: #be185d;
-      --accent-bg: #fce7f3; --accent-border: #fbcfe8; --border: #f5d0fe;
-      --banner-grad: linear-gradient(135deg, #db2777 0%, #ec4899 100%);
-    }
-    body[data-theme="lavender"]:not(.dark-mode) {
-      --bg: #f3e8ff; --primary: #7c3aed; --primary-hover: #6d28d9;
-      --accent-bg: #ede9fe; --accent-border: #ddd6fe; --border: #e9d5ff;
-      --banner-grad: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 100%);
-    }
-    body[data-theme="gold"]:not(.dark-mode) {
-      --bg: #fffbeb; --surface: #ffffff; --text: #451a03; --muted: #92400e;
-      --primary: #d97706; --primary-hover: #b45309; --accent-bg: #fef3c7;
-      --accent-border: #f59e0b; --border: #fde68a;
-      --banner-grad: linear-gradient(135deg, #b45309 0%, #f59e0b 100%);
-    }
-    body[data-theme="emerald"]:not(.dark-mode) {
-      --bg: #ecfdf5; --surface: #ffffff; --text: #064e3b; --muted: #047857;
-      --primary: #059669; --primary-hover: #047857; --accent-bg: #d1fae5;
-      --accent-border: #34d399; --border: #a7f3d0;
-      --banner-grad: linear-gradient(135deg, #047857 0%, #10b981 100%);
-    }
-
-    /* Тёмные темы */
-    body.dark-mode {
-      --bg: #09090b; --surface: #141418; --text: #f8fafc; --muted: #9ca3af;
-      --primary: #3b82f6; --primary-hover: #60a5fa; --accent-bg: #172554;
-      --accent-border: #1e40af; --border: #27272a;
-      --banner-grad: linear-gradient(135deg, #1e1b4b 0%, #1e3a8a 100%);
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
-    }
-    body.dark-mode[data-theme="cyberpunk"] {
-      --bg: #0b0514; --surface: #160b29; --text: #fdf4ff; --muted: #d8b4fe;
-      --primary: #d946ef; --primary-hover: #e879f9; --accent-bg: #3b0764;
-      --accent-border: #a21caf; --border: #4a044e;
-      --banner-grad: linear-gradient(135deg, #701a75 0%, #2563eb 100%);
-    }
-    body.dark-mode[data-theme="amethyst"] {
-      --bg: #0d0717; --surface: #180e29; --text: #f3e8ff; --muted: #b3a4cc;
-      --primary: #a855f7; --primary-hover: #9333ea; --accent-bg: #2a1647;
-      --accent-border: #581c87; --border: #321c52;
-      --banner-grad: linear-gradient(135deg, #3b0764 0%, #581c87 100%);
-    }
-    /* Кастомные курсоры (исправлен xmlns) */
-    html[data-cursor="bear"], html[data-cursor="bear"] * {
-      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='24' height='24' viewBox='0 0 32 32'%3E%3Ccircle cx='8' cy='9' r='5' fill='%23b46936'/%3E%3Ccircle cx='24' cy='9' r='5' fill='%23b46936'/%3E%3Ccircle cx='16' cy='18' r='11' fill='%23c67d46'/%3E%3C/svg%3E") 6 4, auto !important;
-    }
-    html[data-cursor="tree"], html[data-cursor="tree"] * {
-      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='24' height='24' viewBox='0 0 32 32'%3E%3Cpolygon points='16,2 6,14 11,14 4,23 28,23 21,14 26,14' fill='%2310b981'/%3E%3C/svg%3E") 12 2, auto !important;
-    }
-    html[data-cursor="neon"], html[data-cursor="neon"] * {
-      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='24' height='24' viewBox='0 0 32 32'%3E%3Cpath d='M5 3 L25 15 L15 18 L11 28 Z' fill='%233b82f6'/%3E%3C/svg%3E") 4 2, auto !important;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    html { font-size: 16px; scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 4.5rem; overflow-x: hidden; transition: background 0.25s, color 0.25s; }
-    body:not(.smooth-ui) *:not(.snowflake) { transition: none !important; animation: none !important; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 1rem; max-width: 720px; margin: 0 auto; }
     .hidden { display: none !important; }
 
-    /* Шапка */
-    header {
-      background: var(--surface); border-bottom: 1px solid var(--border);
-      padding: 0.75rem 1.25rem; position: sticky; top: 0; z-index: 40;
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
-    }
-    .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 800; font-size: 1.2rem; }
-    .brand-icon {
-      width: 38px; height: 38px; border-radius: 11px;
-      background: #fef3c7; border: 1px solid #fde68a;
-      display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
-    }
-    .header-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
-    .badge-pill {
-      display: inline-flex; align-items: center; gap: 0.35rem;
-      padding: 0.35rem 0.8rem; border-radius: 999px; font-weight: 800; font-size: 0.85rem;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text);
-    }
-    .badge-fire { background: #ffedd5; color: #9a3412; border-color: #fb923c; }
-    .badge-lvl { background: var(--accent-bg); color: var(--primary); border-color: var(--accent-border); }
-    .badge-gem { background: #fef08a; color: #713f12; border-color: #facc15; cursor: pointer; }
-    .burger-btn {
-      width: 40px; height: 40px; border-radius: 11px;
-      background: var(--accent-bg); border: 1px solid var(--accent-border);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4.5px; cursor: pointer;
-    }
-    .burger-btn span { width: 19px; height: 2.5px; background: var(--primary); border-radius: 2px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1rem; margin-bottom: 1rem; }
+    h2 { font-size: 1.05rem; margin-bottom: 0.7rem; }
 
-    /* Контейнер и баннер */
-    .container { max-width: 980px; margin: 1.35rem auto; padding: 0 1rem; }
-    .hero-banner {
-      background: var(--banner-grad); color: #ffffff; border-radius: 1.4rem;
-      padding: 1.5rem 1.7rem; display: flex; align-items: center; justify-content: space-between; gap: 1.2rem;
-      box-shadow: var(--shadow); margin-bottom: 1.4rem;
-    }
-    @media (max-width: 560px) { .hero-banner { flex-direction: column-reverse; text-align: center; } }
-    .hero-kicker { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; opacity: 0.85; margin-bottom: 0.35rem; }
-    .hero-banner h1 { font-size: 1.65rem; font-weight: 800; line-height: 1.15; margin-bottom: 0.5rem; }
-    .cta-btn {
-      background: #a3e635; color: #1a2e05; border: none; border-radius: 0.9rem;
-      padding: 0.7rem 1.35rem; font-weight: 800; font-size: 0.98rem; cursor: pointer;
-      box-shadow: 0 6px 18px rgba(163, 230, 53, 0.35); margin-top: 0.8rem; transition: transform 0.15s;
-    }
-    .cta-btn:hover { transform: translateY(-2px); }
-    .mascot-box {
-      width: 120px; height: 120px; border-radius: 50%; background: rgba(255,255,255,0.16);
-      display: flex; align-items: center; justify-content: center; font-size: 4rem; flex-shrink: 0;
-    }
-
-    /* Карточки, кнопки, сетки */
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 1.25rem; margin-bottom: 1.1rem; box-shadow: var(--shadow);
-    }
-    .section-title { font-size: 1.15rem; font-weight: 800; margin-bottom: 0.85rem; }
-    .grades-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 0.55rem; }
-    .grade-btn {
-      padding: 0.75rem 0.4rem; border-radius: 0.85rem; border: 1px solid var(--border);
-      background: var(--surface); color: var(--text); font-weight: 800; cursor: pointer; text-align: center;
-      transition: all 0.15s;
-    }
-    .grade-btn.active, .grade-btn:hover { background: var(--accent-bg); border-color: var(--primary); color: var(--primary); }
-    select, textarea, input[type="text"] {
-      width: 100%; padding: 0.65rem 0.8rem; border-radius: 0.8rem; border: 1px solid var(--border);
-      background: var(--surface); color: var(--text); font-size: 0.95rem;
-    }
     .btn {
-      background: var(--primary); color: #fff; border: none; border-radius: 0.8rem;
-      padding: 0.6rem 1rem; font-weight: 700; cursor: pointer; font-size: 0.9rem; transition: background 0.15s;
+      background: var(--primary); color: #fff; border: none; border-radius: 8px;
+      padding: 0.55rem 0.9rem; font-weight: 600; cursor: pointer; font-size: 0.9rem;
     }
-    .btn:hover { background: var(--primary-hover); }
-    .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
-    .btn-outline:hover { background: var(--accent-bg); border-color: var(--primary); color: var(--primary); }
-    .word-controls { display: flex; gap: 0.45rem; flex-wrap: wrap; margin: 0.8rem 0; }
-    .word-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.5rem; }
-    .word-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
-      padding: 0.55rem 0.75rem; border: 1px solid var(--border); border-radius: 0.75rem; font-size: 0.92rem;
-    }
-    .word-item.has-error { border-color: var(--danger); background: rgba(239, 68, 68, 0.07); }
+    .btn-alt { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .btn-alt.active, .btn-alt:hover { border-color: var(--primary); background: var(--accent); }
 
-    .mode-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.65rem; }
-    .mode-btn {
-      display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem;
-      padding: 0.95rem; border-radius: 0.95rem; border: 1px solid var(--border);
-      background: var(--surface); color: var(--text); cursor: pointer; text-align: left; transition: all 0.15s;
+    select, textarea, input {
+      width: 100%; padding: 0.6rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 0.95rem;
     }
-    .mode-btn:hover { border-color: var(--primary); background: var(--accent-bg); }
+    .words { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0.45rem; margin-top: 0.7rem; }
+    .word {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.45rem 0.7rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem;
+    }
+    .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+    @media (max-width: 500px) { .modes { grid-template-columns: 1fr; } }
 
-    /* Игровой экран и модалки */
-    .game-box { text-align: center; padding: 1.2rem 0.5rem; }
-    .big-word { font-size: 2rem; font-weight: 800; margin: 0.9rem 0; }
-    .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; max-width: 520px; margin: 1rem auto; }
-    @media (max-width: 500px) { .options-grid { grid-template-columns: 1fr; } }
-    .opt-btn {
-      padding: 0.85rem; border-radius: 0.85rem; border: 1px solid var(--border);
-      background: var(--surface); color: var(--text); font-weight: 700; cursor: pointer; font-size: 1rem;
-      transition: all 0.15s;
+    .game { text-align: center; padding: 0.5rem 0; }
+    .big { font-size: 1.8rem; font-weight: 800; margin: 0.7rem 0; }
+    .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.8rem; }
+    .opt { padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-weight: 600; cursor: pointer; }
+    .opt.ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .opt.err { background: var(--err); color: #fff; border-color: var(--err); }
+    .tile {
+      display: inline-block; padding: 0.45rem 0.8rem; margin: 0.2rem; border-radius: 6px;
+      background: var(--accent); border: 1px solid var(--primary); font-weight: 700; cursor: pointer;
     }
-    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--accent-bg); }
-    .opt-btn.correct { background: var(--success); color: #fff; border-color: var(--success); }
-    .opt-btn.wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
-    .letter-tile {
-      display: inline-block; padding: 0.55rem 0.9rem; margin: 0.25rem; border-radius: 0.65rem;
-      background: var(--accent-bg); border: 1px solid var(--primary); font-weight: 800; cursor: pointer;
-      user-select: none;
-    }
-    .letter-tile.used { opacity: 0.35; pointer-events: none; }
-
-    .overlay, .drawer-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 1rem; }
-    .modal-card { background: var(--surface); border-radius: 1.2rem; padding: 1.5rem; max-width: 440px; width: 100%; display: flex; flex-direction: column; gap: 0.85rem; box-shadow: var(--shadow); }
-    .side-drawer {
-      position: fixed; top: 0; right: 0; width: 310px; max-width: 88vw; height: 100%;
-      background: var(--surface); z-index: 60; padding: 1.2rem; display: flex; flex-direction: column; gap: 1rem; overflow-y: auto;
-      box-shadow: -8px 0 24px rgba(0,0,0,0.15);
-    }
-    .swatches { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
-    .swatch-btn {
-      padding: 0.45rem 0.7rem; border-radius: 0.65rem; border: 1px solid var(--border);
-      background: var(--surface); color: var(--text); cursor: pointer; font-size: 0.82rem; font-weight: 700;
-    }
-    .swatch-btn.active { border-color: var(--primary); background: var(--accent-bg); color: var(--primary); }
-    .snowflake { position: fixed; top: -20px; color: #93c5fd; pointer-events: none; z-index: 99; animation: fall linear forwards; }
-    @keyframes fall { to { transform: translateY(105vh); } }
-
-    @media print {
-      header, .no-print { display: none !important; }
-      body { background: #fff; color: #000; padding: 0; }
-      .card { box-shadow: none; border: none; }
-    }
+    .tile.used { opacity: 0.3; pointer-events: none; }
   </style>
 </head>
-<body class="smooth-ui">
-  <!-- Шапка -->
+<body>
+
   <header>
-    <div class="brand">
-      <div class="brand-icon">🐻</div>
-      <span>EngliBears</span>
-    </div>
-    <div class="header-actions">
-      <div class="badge-pill badge-fire" title="Ударный режим (дней подряд)">🔥 <span id="streakCount">1</span></div>
-      <div class="badge-pill badge-lvl" title="Ваш уровень">⭐ Ур. <span id="lvlCount">1</span></div>
-      <div class="badge-pill badge-gem" id="openShopBtn" title="Нажмите, чтобы открыть магазин тем">🍯 <span id="gemCount">50</span></div>
-      <button class="burger-btn" id="openDrawerBtn" aria-label="Меню настроек">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
+    <h3>🐻 EngliBears</h3>
+    <button class="btn btn-alt" id="darkBtn">🌙 Тема</button>
   </header>
 
-  <main class="container">
-    <!-- Главный баннер -->
-    <section class="hero-banner no-print">
-      <div>
-        <div class="hero-kicker">УМНЫЙ ТРЕНАЖЁР АНГЛИЙСКИХ СЛОВ</div>
-        <h1>Учи слова легко вместе с EngliBears!</h1>
-        <p style="opacity: 0.9; font-size: 0.95rem;">Выбирай класс, тренируйся в мини-играх и собирай баночки мёда за правильные ответы.</p>
-        <button class="cta-btn" id="quickStartBtn">🚀 Начать тренировку</button>
-      </div>
-      <div class="mascot-box" id="mascotDisplay">🐻</div>
-    </section>
+  <section class="card">
+    <h2>1. Тема слов</h2>
+    <select id="topicSelect"></select>
+  </section>
 
-    <!-- Выбор класса и темы -->
-    <section class="card no-print">
-      <div class="section-title">1. Выбери класс и модуль</div>
-      <div class="grades-grid" id="gradesGrid"></div>
-      <div style="margin-top: 0.9rem;">
-        <select id="moduleSelect" aria-label="Выбор модуля"></select>
-      </div>
-    </section>
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h2 style="margin:0;">2. Словарь (<span id="count">0</span>)</h2>
+      <button class="btn btn-alt" id="addToggle">➕ Свои слова</button>
+    </div>
+    <div id="addBox" class="hidden" style="margin-top:0.7rem;">
+      <textarea id="customInput" rows="3" placeholder="apple - яблоко&#10;forest - лес"></textarea>
+      <button class="btn" id="saveWords" style="margin-top:0.4rem;">Добавить</button>
+    </div>
+    <div class="words" id="wordList"></div>
+  </section>
 
-    <!-- Словарь -->
-    <section class="card">
-      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
-        <div class="section-title" style="margin-bottom: 0;">2. Словарь модуля (<span id="wordCounter">0</span>)</div>
-        <div class="word-controls no-print" style="margin: 0;">
-          <button class="btn btn-outline" id="toggleImportBtn">➕ Свои слова</button>
-          <button class="btn btn-outline" id="errorsOnlyBtn">⚠️ Ошибки (<span id="errCounter">0</span>)</button>
-          <button class="btn btn-outline" onclick="window.print()">🖨️ Печать</button>
+  <section class="card" id="menuBox">
+    <h2>3. Тренировка</h2>
+    <div class="modes">
+      <button class="btn btn-alt" data-m="quiz">🇬🇧 → 🇷🇺 Тест</button>
+      <button class="btn btn-alt" data-m="tiles">🧩 По буквам</button>
+      <button class="btn btn-alt" data-m="write">⌨️ Написать</button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="gameBox">
+    <div style="display:flex; justify-content:space-between;">
+      <span id="prog" style="color:var(--muted); font-weight:600;">1 / 5</span>
+      <button class="btn btn-alt" id="exitBtn" style="padding:0.25rem 0.6rem;">✕</button>
+    </div>
+    <div class="game">
+      <div class="big" id="qWord">Word</div>
+      <button class="btn btn-alt" id="speakBtn" style="font-size:0.8rem;">🔊 Слушать</button>
+
+      <div class="opts hidden" id="optsBox"></div>
+
+      <div class="hidden" id="tilesBox" style="margin-top:0.8rem;">
+        <div id="built" style="min-height:36px; border-bottom:2px solid var(--primary); font-size:1.3rem; font-weight:700; letter-spacing:3px; margin-bottom:0.6rem;"></div>
+        <div id="pool"></div>
+        <div style="margin-top:0.6rem;">
+          <button class="btn btn-alt" id="clearTiles">Сброс</button>
+          <button class="btn" id="checkTiles">Проверить</button>
         </div>
       </div>
 
-      <!-- Блок добавления своих слов -->
-      <div id="importBox" class="hidden no-print" style="margin-top: 0.85rem; padding-top: 0.85rem; border-top: 1px solid var(--border);">
-        <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 0.4rem;">Введи пары слов с новой строки через тире (например: <b>apple - яблоко</b>):</p>
-        <textarea id="customWordsInput" rows="3" placeholder="bear - медведь&#10;forest - лес"></textarea>
-        <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
-          <button class="btn" id="saveCustomWordsBtn">Сохранить в текущий модуль</button>
-          <button class="btn btn-outline" id="cancelImportBtn">Отмена</button>
-        </div>
+      <div class="hidden" id="writeBox" style="margin-top:0.8rem;">
+        <input type="text" id="writeInp" placeholder="Ответ на английском..." style="text-align:center;">
+        <button class="btn" id="checkWrite" style="margin-top:0.5rem; width:100%;">Ответить</button>
       </div>
 
-      <div class="word-list" id="wordList" style="margin-top: 0.9rem;"></div>
-    </section>
-    <!-- Выбор режима игры -->
-    <section class="card no-print" id="modesSection">
-      <div class="section-title">3. Выбери режим тренировки</div>
-      <div class="mode-grid">
-        <button class="mode-btn" data-mode="en-ru">
-          <span style="font-size: 1.4rem;">🇬🇧 → 🇷🇺</span>
-          <strong>Выбор перевода</strong>
-          <span style="font-size: 0.82rem; color: var(--muted);">Выбери верный перевод из 4 вариантов</span>
-        </button>
-        <button class="mode-btn" data-mode="ru-en">
-          <span style="font-size: 1.4rem;">🇷🇺 → 🇬🇧</span>
-          <strong>Обратный перевод</strong>
-          <span style="font-size: 0.82rem; color: var(--muted);">Найди английское слово по русскому</span>
-        </button>
-        <button class="mode-btn" data-mode="tiles">
-          <span style="font-size: 1.4rem;">🧩</span>
-          <strong>Собери по буквам</strong>
-          <span style="font-size: 0.82rem; color: var(--muted);">Составь слово из перемешанных букв</span>
-        </button>
-        <button class="mode-btn" data-mode="write">
-          <span style="font-size: 1.4rem;">⌨️</span>
-          <strong>Правописание</strong>
-          <span style="font-size: 0.82rem; color: var(--muted);">Напиши английское слово с клавиатуры</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- Игровой экран -->
-    <section class="card hidden no-print" id="gameSection">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-        <span style="font-weight: 700; color: var(--muted);" id="gameProgress">Вопрос 1 из 5</span>
-        <button class="btn btn-outline" id="exitGameBtn" style="padding: 0.4rem 0.8rem; font-size: 0.82rem;">✕ Завершить</button>
-      </div>
-      <div class="game-box">
-        <div style="font-size: 0.85rem; color: var(--muted);" id="gamePrompt">Переведи слово:</div>
-        <div class="big-word" id="gameWord">Word</div>
-        <button class="btn btn-outline" id="speakWordBtn" style="margin-bottom: 0.5rem; font-size: 0.82rem;">🔊 Озвучить</button>
-
-        <!-- Контейнер для вариантов (тест) -->
-        <div class="options-grid hidden" id="optionsGrid"></div>
-
-        <!-- Контейнер для плиток букв -->
-        <div class="hidden" id="tilesArea" style="margin: 1rem auto; max-width: 520px;">
-          <div id="builtWordBox" style="min-height: 46px; padding: 0.5rem; border-bottom: 2px solid var(--primary); font-size: 1.4rem; font-weight: 800; letter-spacing: 0.12em; margin-bottom: 0.8rem;"></div>
-          <div id="letterTilesPool"></div>
-          <div style="margin-top: 0.8rem; display: flex; gap: 0.5rem; justify-content: center;">
-            <button class="btn btn-outline" id="clearTilesBtn">Очистить</button>
-            <button class="btn" id="checkTilesBtn">Проверить</button>
-          </div>
-        </div>
-
-        <!-- Контейнер для ручного ввода -->
-        <div class="hidden" id="writeArea" style="margin: 1rem auto; max-width: 380px;">
-          <input type="text" id="writeInput" placeholder="Введи слово на английском..." autocomplete="off" style="text-align: center; font-weight: 700; font-size: 1.1rem;">
-          <button class="btn" id="checkWriteBtn" style="margin-top: 0.75rem; width: 100%;">Ответить</button>
-        </div>
-
-        <div id="gameFeedback" style="margin-top: 0.85rem; font-weight: 800; min-height: 24px;"></div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Модальное окно (итоги / магазин) -->
-  <div class="overlay hidden" id="modalOverlay">
-    <div class="modal-card">
-      <div style="display: flex; justify-content: space-between; align-items: center;">
-        <h3 id="modalTitle" style="font-size: 1.2rem; font-weight: 800;">Заголовок</h3>
-        <button class="btn btn-outline" id="closeModalBtn" style="padding: 0.3rem 0.65rem;">✕</button>
-      </div>
-      <div id="modalBody" style="font-size: 0.95rem; line-height: 1.5;"></div>
-      <button class="btn" id="modalOkBtn">Отлично!</button>
+      <div id="msg" style="margin-top:0.7rem; font-weight:700; min-height:22px;"></div>
     </div>
-  </div>
-
-  <!-- Боковая панель настроек -->
-  <div class="drawer-bg hidden" id="drawerBg"></div>
-  <aside class="side-drawer hidden" id="sideDrawer">
-    <div style="display: flex; justify-content: space-between; align-items: center;">
-      <strong style="font-size: 1.1rem;">⚙️ Настройки EngliBears</strong>
-      <button class="btn btn-outline" id="closeDrawerBtn" style="padding: 0.3rem 0.65rem;">✕</button>
-    </div>
-
-    <div>
-      <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 0.4rem;">Режим экрана</div>
-      <div class="swatches">
-        <button class="swatch-btn active" id="lightModeBtn">☀️ Светлый</button>
-        <button class="swatch-btn" id="darkModeBtn">🌙 Тёмный</button>
-      </div>
-    </div>
-
-    <div>
-      <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 0.4rem;">Цветовая тема</div>
-      <div class="swatches" id="themeSwatches">
-        <button class="swatch-btn active" data-t="default">Синяя</button>
-        <button class="swatch-btn" data-t="main">Строгая</button>
-        <button class="swatch-btn" data-t="pink">Розовая</button>
-        <button class="swatch-btn" data-t="lavender">Лаванда</button>
-        <button class="swatch-btn" data-t="gold">Золотая</button>
-        <button class="swatch-btn" data-t="emerald">Изумруд</button>
-        <button class="swatch-btn" data-t="cyberpunk">Киберпанк (тёмн.)</button>
-        <button class="swatch-btn" data-t="amethyst">Аметист (тёмн.)</button>
-      </div>
-    </div>
-
-    <div>
-      <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 0.4rem;">Курсор мыши</div>
-      <div class="swatches" id="cursorSwatches">
-        <button class="swatch-btn active" data-c="default">Обычный</button>
-        <button class="swatch-btn" data-c="bear">🐻 Мишка</button>
-        <button class="swatch-btn" data-c="tree">🌲 Ёлочка</button>
-        <button class="swatch-btn" data-c="neon">⚡ Неон</button>
-      </div>
-    </div>
-
-    <div style="display: flex; flex-direction: column; gap: 0.5rem; border-top: 1px solid var(--border); padding-top: 0.8rem;">
-      <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; cursor: pointer;">
-        <input type="checkbox" id="smoothUiToggle" checked> Плавные анимации
-      </label>
-      <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; cursor: pointer;">
-        <input type="checkbox" id="snowToggle"> ❄️ Зимний снегопад
-      </label>
-    </div>
-  </aside>
-
+  </section>
   <script>
-    // База слов по классам и модулям
-    const WORDS_DB = {
-      "2 класс": {
-        "Модуль 1: Семья и животные": [
-          { en: "bear", ru: "медведь" }, { en: "cat", ru: "кот" }, { en: "dog", ru: "собака" },
-          { en: "family", ru: "семья" }, { en: "mother", ru: "мама" }, { en: "father", ru: "папа" }
-        ],
-        "Модуль 2: Цвета и числа": [
-          { en: "red", ru: "красный" }, { en: "blue", ru: "синий" }, { en: "green", ru: "зелёный" },
-          { en: "yellow", ru: "жёлтый" }, { en: "one", ru: "один" }, { en: "five", ru: "пять" }
-        ]
-      },
-      "3 класс": {
-        "Модуль 1: Школа": [
-          { en: "school", ru: "школа" }, { en: "book", ru: "книга" }, { en: "pen", ru: "ручка" },
-          { en: "pencil", ru: "карандаш" }, { en: "desk", ru: "парта" }, { en: "teacher", ru: "учитель" }
-        ],
-        "Модуль 2: Еда": [
-          { en: "apple", ru: "яблоко" }, { en: "milk", ru: "молоко" }, { en: "bread", ru: "хлеб" },
-          { en: "cheese", ru: "сыр" }, { en: "honey", ru: "мёд" }, { en: "water", ru: "вода" }
-        ]
-      },
-      "4 класс": {
-        "Модуль 1: Профессии и город": [
-          { en: "doctor", ru: "врач" }, { en: "baker", ru: "пекарь" }, { en: "hospital", ru: "больница" },
-          { en: "station", ru: "станция" }, { en: "street", ru: "улица" }, { en: "cinema", ru: "кинотеатр" }
-        ]
-      },
-      "5 класс": {
-        "Модуль 1: Путешествия и природа": [
-          { en: "forest", ru: "лес" }, { en: "mountain", ru: "гора" }, { en: "island", ru: "остров" },
-          { en: "journey", ru: "путешествие" }, { en: "weather", ru: "погода" }, { en: "adventure", ru: "приключение" }
-        ]
-      }
+    const DB = {
+      "2 класс: Животные и семья": [
+        { en: "bear", ru: "медведь" }, { en: "cat", ru: "кот" }, { en: "dog", ru: "собака" },
+        { en: "family", ru: "семья" }, { en: "mother", ru: "мама" }, { en: "father", ru: "папа" }
+      ],
+      "3 класс: Школа и еда": [
+        { en: "school", ru: "школа" }, { en: "book", ru: "книга" }, { en: "apple", ru: "яблоко" },
+        { en: "milk", ru: "молоко" }, { en: "honey", ru: "мёд" }, { en: "water", ru: "вода" }
+      ],
+      "4 класс: Город и природа": [
+        { en: "forest", ru: "лес" }, { en: "river", ru: "река" }, { en: "doctor", ru: "врач" },
+        { en: "street", ru: "улица" }, { en: "cinema", ru: "кино" }, { en: "island", ru: "остров" }
+      ]
     };
 
-    // Состояние приложения
-    let state = JSON.parse(localStorage.getItem("englibears_state")) || {
-      grade: "2 класс",
-      module: "Модуль 1: Семья и животные",
-      gems: 50,
-      xp: 0,
-      streak: 1,
-      errors: [],
-      customWords: {},
-      theme: "default",
-      dark: false,
-      cursor: "default",
-      smooth: true,
-      snow: false,
-      mascot: "🐻"
-    };
+    let topic = Object.keys(DB)[0];
+    let custom = JSON.parse(localStorage.getItem("eb_custom") || "{}");
+    let g = { mode: "", list: [], idx: 0, ok: 0, lock: false, letters: [] };
 
-    let showErrorsOnly = false;
-    let snowInterval = null;
-
-    function saveState() {
-      localStorage.setItem("englibears_state", JSON.stringify(state));
-      updateHeaderUI();
-    }
-
-    function updateHeaderUI() {
-      document.getElementById("gemCount").textContent = state.gems;
-      document.getElementById("streakCount").textContent = state.streak;
-      document.getElementById("lvlCount").textContent = Math.floor(state.xp / 50) + 1;
-      document.getElementById("mascotDisplay").textContent = state.mascot;
-    }
-
-    // Озвучка английского слова
-    function speakWord(text) {
+    const $ = id => document.getElementById(id);
+    const getWords = () => [...DB[topic], ...(custom[topic] || [])];
+    const speak = t => {
       if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "en-US";
-      utter.rate = 0.92;
-      window.speechSynthesis.speak(utter);
-    }
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(t);
+      u.lang = "en-US";
+      speechSynthesis.speak(u);
+    };
 
-    // Получение слов текущего модуля
-    function getCurrentWords() {
-      const base = (WORDS_DB[state.grade] && WORDS_DB[state.grade][state.module]) || [];
-      const key = `${state.grade}|${state.module}`;
-      const extra = state.customWords[key] || [];
-      return [...base, ...extra];
-    }
-
-    // Отрисовка кнопок классов и списка модулей
-    function renderGradesAndModules() {
-      const gradesGrid = document.getElementById("gradesGrid");
-      const moduleSelect = document.getElementById("moduleSelect");
-      gradesGrid.innerHTML = "";
-
-      Object.keys(WORDS_DB).forEach(grade => {
-        const btn = document.createElement("button");
-        btn.className = "grade-btn" + (state.grade === grade ? " active" : "");
-        btn.textContent = grade;
-        btn.onclick = () => {
-          state.grade = grade;
-          state.module = Object.keys(WORDS_DB[grade])[0];
-          saveState();
-          renderGradesAndModules();
-          renderWords();
-        };
-        gradesGrid.appendChild(btn);
+    function init() {
+      const sel = $("topicSelect");
+      Object.keys(DB).forEach(k => {
+        const o = document.createElement("option");
+        o.value = o.textContent = k;
+        sel.appendChild(o);
       });
-
-      moduleSelect.innerHTML = "";
-      const modules = Object.keys(WORDS_DB[state.grade]);
-      if (!modules.includes(state.module)) state.module = modules[0];
-
-      modules.forEach(mod => {
-        const opt = document.createElement("option");
-        opt.value = mod;
-        opt.textContent = mod;
-        if (mod === state.module) opt.selected = true;
-        moduleSelect.appendChild(opt);
-      });
-
-      moduleSelect.onchange = (e) => {
-        state.module = e.target.value;
-        saveState();
-        renderWords();
-      };
-    }
-
-    // Отрисовка списка слов
-    function renderWords() {
-      const list = document.getElementById("wordList");
-      let words = getCurrentWords();
-      document.getElementById("wordCounter").textContent = words.length;
-
-      const moduleErrors = words.filter(w => state.errors.includes(w.en));
-      document.getElementById("errCounter").textContent = moduleErrors.length;
-
-      if (showErrorsOnly) words = moduleErrors;
-      list.innerHTML = "";
-
-      if (words.length === 0) {
-        list.innerHTML = `<p style="color: var(--muted); font-size: 0.9rem;">Список пуст. Добавьте слова или отключите фильтр ошибок.</p>`;
-        return;
-      }
-
-      words.forEach(w => {
-        const isErr = state.errors.includes(w.en);
-        const item = document.createElement("div");
-        item.className = "word-item" + (isErr ? " has-error" : "");
-        item.innerHTML = `
-          <div>
-            <strong>${w.en}</strong> — <span style="color: var(--muted);">${w.ru}</span>
-          </div>
-          <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" title="Озвучить">🔊</button>
-        `;
-        item.querySelector("button").onclick = () => speakWord(w.en);
-        list.appendChild(item);
-      });
-    }
-    // Игровая логика
-    let game = { mode: null, queue: [], index: 0, score: 0, locked: false, builtLetters: [] };
-
-    function startGame(mode) {
-      let pool = getCurrentWords();
-      if (showErrorsOnly) {
-        const errPool = pool.filter(w => state.errors.includes(w.en));
-        if (errPool.length > 0) pool = errPool;
-      }
-      if (pool.length < 2) {
-        showModal("Мало слов", "Для начала тренировки в модуле должно быть хотя бы 2 слова.");
-        return;
-      }
-
-      game.mode = mode;
-      game.queue = [...pool].sort(() => Math.random() - 0.5).slice(0, 8);
-      game.index = 0;
-      game.score = 0;
-
-      document.getElementById("modesSection").classList.add("hidden");
-      document.getElementById("gameSection").classList.remove("hidden");
-      nextQuestion();
-    }
-
-    function nextQuestion() {
-      if (game.index >= game.queue.length) {
-        finishGame();
-        return;
-      }
-
-      game.locked = false;
-      const current = game.queue[game.index];
-      document.getElementById("gameProgress").textContent = `Вопрос ${game.index + 1} из ${game.queue.length}`;
-      document.getElementById("gameFeedback").textContent = "";
-
-      const optionsGrid = document.getElementById("optionsGrid");
-      const tilesArea = document.getElementById("tilesArea");
-      const writeArea = document.getElementById("writeArea");
-      optionsGrid.classList.add("hidden");
-      tilesArea.classList.add("hidden");
-      writeArea.classList.add("hidden");
-
-      const speakBtn = document.getElementById("speakWordBtn");
-      speakBtn.onclick = () => speakWord(current.en);
-
-      if (game.mode === "en-ru" || game.mode === "ru-en") {
-        optionsGrid.classList.remove("hidden");
-        optionsGrid.innerHTML = "";
-        const isEnRu = game.mode === "en-ru";
-
-        document.getElementById("gamePrompt").textContent = isEnRu ? "Выбери перевод слова:" : "Как это будет по-английски?";
-        document.getElementById("gameWord").textContent = isEnRu ? current.en : current.ru;
-        speakBtn.classList.toggle("hidden", !isEnRu);
-        if (isEnRu) speakWord(current.en);
-
-        const allWords = getCurrentWords();
-        const distractors = allWords.filter(w => w.en !== current.en).sort(() => Math.random() - 0.5).slice(0, 3);
-        const variants = [current, ...distractors].sort(() => Math.random() - 0.5);
-
-        variants.forEach(v => {
-          const btn = document.createElement("button");
-          btn.className = "opt-btn";
-          btn.textContent = isEnRu ? v.ru : v.en;
-          btn.onclick = () => handleOptionAnswer(btn, v.en === current.en, current);
-          optionsGrid.appendChild(btn);
-        });
-      } else if (game.mode === "tiles") {
-        tilesArea.classList.remove("hidden");
-        speakBtn.classList.add("hidden");
-        document.getElementById("gamePrompt").textContent = "Собери английское слово по буквам:";
-        document.getElementById("gameWord").textContent = current.ru;
-
-        game.builtLetters = [];
-        document.getElementById("builtWordBox").textContent = "";
-        const poolBox = document.getElementById("letterTilesPool");
-        poolBox.innerHTML = "";
-
-        const letters = current.en.toLowerCase().split("").sort(() => Math.random() - 0.5);
-        letters.forEach((ch, idx) => {
-          const tile = document.createElement("span");
-          tile.className = "letter-tile";
-          tile.textContent = ch;
-          tile.dataset.idx = idx;
-          tile.onclick = () => {
-            if (game.locked || tile.classList.contains("used")) return;
-            tile.classList.add("used");
-            game.builtLetters.push(ch);
-            document.getElementById("builtWordBox").textContent = game.builtLetters.join("");
-          };
-          poolBox.appendChild(tile);
-        });
-      } else if (game.mode === "write") {
-        writeArea.classList.remove("hidden");
-        speakBtn.classList.add("hidden");
-        document.getElementById("gamePrompt").textContent = "Напиши слово на английском:";
-        document.getElementById("gameWord").textContent = current.ru;
-        const inp = document.getElementById("writeInput");
-        inp.value = "";
-        inp.focus();
-      }
-    }
-
-    function handleOptionAnswer(btn, isCorrect, wordObj) {
-      if (game.locked) return;
-      game.locked = true;
-      const fb = document.getElementById("gameFeedback");
-
-      if (isCorrect) {
-        btn.classList.add("correct");
-        fb.style.color = "var(--success)";
-        fb.textContent = "✅ Верно! +5 🍯";
-        recordResult(wordObj, true);
-      } else {
-        btn.classList.add("wrong");
-        fb.style.color = "var(--danger)";
-        fb.textContent = `❌ Ошибка! Правильно: ${wordObj.en} — ${wordObj.ru}`;
-        recordResult(wordObj, false);
-      }
-
-      speakWord(wordObj.en);
-      setTimeout(() => { game.index++; nextQuestion(); }, 1300);
-    }
-
-    function checkTextResult(userStr) {
-      if (game.locked) return;
-      game.locked = true;
-      const current = game.queue[game.index];
-      const fb = document.getElementById("gameFeedback");
-      const clean = userStr.trim().toLowerCase();
-      const target = current.en.trim().toLowerCase();
-
-      if (clean === target) {
-        fb.style.color = "var(--success)";
-        fb.textContent = "✅ Отлично! +5 🍯";
-        recordResult(current, true);
-      } else {
-        fb.style.color = "var(--danger)";
-        fb.textContent = `❌ Неверно! Правильно: ${current.en}`;
-        recordResult(current, false);
-      }
-
-      speakWord(current.en);
-      setTimeout(() => { game.index++; nextQuestion(); }, 1400);
-    }
-
-    function recordResult(wordObj, isCorrect) {
-      if (isCorrect) {
-        game.score++;
-        state.gems += 5;
-        state.xp += 10;
-        state.errors = state.errors.filter(e => e !== wordObj.en);
-      } else {
-        if (!state.errors.includes(wordObj.en)) state.errors.push(wordObj.en);
-      }
-      saveState();
+      sel.onchange = e => { topic = e.target.value; renderWords(); };
       renderWords();
     }
 
-    function finishGame() {
-      document.getElementById("gameSection").classList.add("hidden");
-      document.getElementById("modesSection").classList.remove("hidden");
-      showModal(
-        "Тренировка завершена! 🎉",
-        `<p>Правильных ответов: <b>${game.score} из ${game.queue.length}</b></p>
-         <p>Заработано мёда: <b>+${game.score * 5} 🍯</b></p>`
-      );
-    }
-
-    // Модальное окно и магазин маскотов
-    function showModal(title, htmlContent) {
-      document.getElementById("modalTitle").textContent = title;
-      document.getElementById("modalBody").innerHTML = htmlContent;
-      document.getElementById("modalOverlay").classList.remove("hidden");
-    }
-
-    function openMascotShop() {
-      const pets = [
-        { icon: "🐻", name: "Бурый мишка", price: 0 },
-        { icon: "🐼", name: "Панда", price: 30 },
-        { icon: "🐨", name: "Коала", price: 50 },
-        { icon: "🦊", name: "Лисёнок", price: 80 },
-        { icon: "🦁", name: "Львёнок", price: 120 }
-      ];
-
-      let html = `<p style="margin-bottom: 0.6rem;">Твой баланс: <b>${state.gems} 🍯</b>. Выбери помощника на баннер:</p><div style="display: grid; gap: 0.45rem;">`;
-      pets.forEach(p => {
-        const active = state.mascot === p.icon;
-        html += `
-          <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: 0.75rem;">
-            <span><b style="font-size: 1.3rem;">${p.icon}</b> ${p.name}</span>
-            <button class="btn ${active ? 'btn-outline' : ''}" onclick="buyMascot('${p.icon}', ${p.price})">
-              ${active ? "Выбран" : (p.price === 0 ? "Бесплатно" : p.price + " 🍯")}
-            </button>
-          </div>`;
+    function renderWords() {
+      const words = getWords();
+      $("count").textContent = words.length;
+      $("wordList").innerHTML = "";
+      words.forEach(w => {
+        const d = document.createElement("div");
+        d.className = "word";
+        d.innerHTML = `<span><b>${w.en}</b> — ${w.ru}</span><button class="btn btn-alt" style="padding:2px 6px;">🔊</button>`;
+        d.querySelector("button").onclick = () => speak(w.en);
+        $("wordList").appendChild(d);
       });
-      html += `</div>`;
-      showModal("Магазин маскотов 🏪", html);
+    }
+    function start(mode) {
+      const words = getWords();
+      if (words.length < 2) return alert("Нужно минимум 2 слова!");
+      g = { mode, list: [...words].sort(() => Math.random() - 0.5), idx: 0, ok: 0, lock: false, letters: [] };
+      $("menuBox").classList.add("hidden");
+      $("gameBox").classList.remove("hidden");
+      next();
     }
 
-    window.buyMascot = function(icon, price) {
-      if (state.mascot === icon) return;
-      if (state.gems < price) {
-        alert("Недостаточно баночек мёда! Решай задания, чтобы заработать больше.");
-        return;
+    function next() {
+      if (g.idx >= g.list.length) {
+        $("gameBox").classList.add("hidden");
+        $("menuBox").classList.remove("hidden");
+        return alert(`Готово! Правильно: ${g.ok} из ${g.list.length}`);
       }
-      state.gems -= price;
-      state.mascot = icon;
-      saveState();
-      openMascotShop();
+      g.lock = false;
+      const cur = g.list[g.idx];
+      $("prog").textContent = `${g.idx + 1} / ${g.list.length}`;
+      $("msg").textContent = "";
+      ["optsBox", "tilesBox", "writeBox"].forEach(id => $(id).classList.add("hidden"));
+
+      if (g.mode === "quiz") {
+        $("optsBox").classList.remove("hidden");
+        $("speakBtn").classList.remove("hidden");
+        $("qWord").textContent = cur.en;
+        speak(cur.en);
+        $("speakBtn").onclick = () => speak(cur.en);
+
+        const wrong = getWords().filter(w => w.en !== cur.en).sort(() => Math.random() - 0.5).slice(0, 3);
+        $("optsBox").innerHTML = "";
+        [cur, ...wrong].sort(() => Math.random() - 0.5).forEach(item => {
+          const b = document.createElement("button");
+          b.className = "opt";
+          b.textContent = item.ru;
+          b.onclick = () => answer(item.en === cur.en, cur, b);
+          $("optsBox").appendChild(b);
+        });
+      } else if (g.mode === "tiles") {
+        $("tilesBox").classList.remove("hidden");
+        $("speakBtn").classList.add("hidden");
+        $("qWord").textContent = cur.ru;
+        g.letters = [];
+        $("built").textContent = "";
+        $("pool").innerHTML = "";
+        cur.en.toLowerCase().split("").sort(() => Math.random() - 0.5).forEach(ch => {
+          const s = document.createElement("span");
+          s.className = "tile";
+          s.textContent = ch;
+          s.onclick = () => {
+            if (g.lock || s.classList.contains("used")) return;
+            s.classList.add("used");
+            g.letters.push(ch);
+            $("built").textContent = g.letters.join("");
+          };
+          $("pool").appendChild(s);
+        });
+      } else {
+        $("writeBox").classList.remove("hidden");
+        $("speakBtn").classList.add("hidden");
+        $("qWord").textContent = cur.ru;
+        $("writeInp").value = "";
+        $("writeInp").focus();
+      }
+    }
+
+    function answer(isOk, cur, btn = null) {
+      if (g.lock) return;
+      g.lock = true;
+      if (isOk) {
+        g.ok++;
+        if (btn) btn.classList.add("ok");
+        $("msg").style.color = "var(--ok)";
+        $("msg").textContent = "✅ Верно!";
+      } else {
+        if (btn) btn.classList.add("err");
+        $("msg").style.color = "var(--err)";
+        $("msg").textContent = `❌ Правильно: ${cur.en}`;
+      }
+      speak(cur.en);
+      setTimeout(() => { g.idx++; next(); }, 1100);
+    }
+
+    $("darkBtn").onclick = () => document.body.classList.toggle("dark");
+    $("addToggle").onclick = () => $("addBox").classList.toggle("hidden");
+    $("saveWords").onclick = () => {
+      const lines = $("customInput").value.trim().split("\n");
+      if (!custom[topic]) custom[topic] = [];
+      lines.forEach(l => {
+        const [en, ru] = l.split(/[-—–]/);
+        if (en && ru) custom[topic].push({ en: en.trim(), ru: ru.trim() });
+      });
+      localStorage.setItem("eb_custom", JSON.stringify(custom));
+      $("customInput").value = "";
+      $("addBox").classList.add("hidden");
+      renderWords();
     };
 
-    // Настройки: темы, курсоры, снег
-    function applyVisualSettings() {
-      document.body.classList.toggle("dark-mode", state.dark);
-      if (state.theme === "default") document.body.removeAttribute("data-theme");
-      else document.body.setAttribute("data-theme", state.theme);
+    document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => start(b.dataset.m));
+    $("exitBtn").onclick = () => { $("gameBox").classList.add("hidden"); $("menuBox").classList.remove("hidden"); };
+    $("clearTiles").onclick = () => {
+      if (g.lock) return;
+      g.letters = [];
+      $("built").textContent = "";
+      document.querySelectorAll(".tile").forEach(t => t.classList.remove("used"));
+    };
+    $("checkTiles").onclick = () => answer(g.letters.join("") === g.list[g.idx].en.toLowerCase(), g.list[g.idx]);
+    $("checkWrite").onclick = () => answer($("writeInp").value.trim().toLowerCase() === g.list[g.idx].en.toLowerCase(), g.list[g.idx]);
+    $("writeInp").onkeydown = e => { if (e.key === "Enter") $("checkWrite").click(); };
 
-      if (state.cursor === "default") document.documentElement.removeAttribute("data-cursor");
-      else document.documentElement.setAttribute("data-cursor", state.cursor);
-
-      document.body.classList.toggle("smooth-ui", state.smooth);
-      document.getElementById("smoothUiToggle").checked = state.smooth;
-      document.getElementById("snowToggle").checked = state.snow;
-
-      document.getElementById("lightModeBtn").classList.toggle("active", !state.dark);
-      document.getElementById("darkModeBtn").classList.toggle("active", state.dark);
-
-      document.querySelectorAll("#themeSwatches .swatch-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.t === state.theme);
-      });
-      document.querySelectorAll("#cursorSwatches .swatch-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.c === state.cursor);
-      });
-
-      toggleSnowEffect(state.snow);
-    }
-
-    function toggleSnowEffect(enable) {
-      if (snowInterval) clearInterval(snowInterval);
-      if (!enable) return;
-      snowInterval = setInterval(() => {
-        const flake = document.createElement("div");
-        flake.className = "snowflake";
-        flake.textContent = "❄";
-        flake.style.left = Math.random() * 100 + "vw";
-        flake.style.fontSize = (Math.random() * 10 + 10) + "px";
-        flake.style.animationDuration = (Math.random() * 3 + 3) + "s";
-        document.body.appendChild(flake);
-        setTimeout(() => flake.remove(), 6000);
-      }, 350);
-    }
-
-    // Привязка событий
+    init();
+  </script>
+</body>
+</html>
